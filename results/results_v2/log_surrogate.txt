@@ -1,0 +1,161 @@
+[Parallel(n_jobs=10)]: Using backend LokyBackend with 10 concurrent workers.
+[Parallel(n_jobs=10)]: Done  52 tasks      | elapsed:  2.6min
+[Parallel(n_jobs=10)]: Done 142 tasks      | elapsed:  3.4min
+[Parallel(n_jobs=10)]: Done 268 tasks      | elapsed:  5.2min
+[Parallel(n_jobs=10)]: Done 320 out of 320 | elapsed:  6.1min finished
+320 jobs, n_jobs=10
+compute time 367s
+DATASETS: banknote, blood, breast_cancer, circles, digits17, digits38, digits49, haberman, ilpd, ionosphere, iris, moons, pima, sonar, spambase, wine
+tie rule = middle, grid = [0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0]
+
+POOLED PAIRED ACCURACY DIFFERENCE (corrected resampled t, 95% CI; non-inferior if lo > -0.02)
+         kernel       method reference    mean      lo      hi  noninferior  equivalent_95ci
+ angle/fidelity    full_grid tuned_rbf  0.0011 -0.0055  0.0078         True             True
+ angle/fidelity   metric_map full_grid -0.0114 -0.0214 -0.0014        False            False
+ angle/fidelity   metric_map tuned_rbf -0.0102 -0.0209  0.0005        False            False
+ angle/fidelity nystrom_0.25 full_grid -0.0001 -0.0014  0.0011         True             True
+ angle/fidelity nystrom_0.25 tuned_rbf  0.0010 -0.0053  0.0073         True             True
+ angle/fidelity  nystrom_0.5 full_grid  0.0000  0.0000  0.0000         True             True
+ angle/fidelity  nystrom_0.5 tuned_rbf  0.0011 -0.0055  0.0078         True             True
+ angle/fidelity      rbf_map full_grid -0.0114 -0.0214 -0.0014        False            False
+ angle/fidelity      rbf_map tuned_rbf -0.0102 -0.0209  0.0005        False            False
+angle/projected    full_grid tuned_rbf  0.0023 -0.0052  0.0099         True             True
+angle/projected   metric_map full_grid -0.0102 -0.0200 -0.0005         True             True
+angle/projected   metric_map tuned_rbf -0.0079 -0.0191  0.0033         True             True
+angle/projected      rbf_map full_grid -0.0102 -0.0200 -0.0005         True             True
+angle/projected      rbf_map tuned_rbf -0.0079 -0.0191  0.0033         True             True
+   iqp/fidelity        angle full_grid -0.0299 -0.0428 -0.0169        False            False
+   iqp/fidelity        angle tuned_rbf -0.0300 -0.0426 -0.0175        False            False
+   iqp/fidelity    full_grid tuned_rbf -0.0002 -0.0058  0.0055         True             True
+   iqp/fidelity   metric_map full_grid -0.0646 -0.0797 -0.0494        False            False
+   iqp/fidelity   metric_map tuned_rbf -0.0647 -0.0828 -0.0467        False            False
+   iqp/fidelity nystrom_0.25 full_grid -0.0012 -0.0049  0.0025         True             True
+   iqp/fidelity nystrom_0.25 tuned_rbf -0.0014 -0.0076  0.0049         True             True
+   iqp/fidelity  nystrom_0.5 full_grid -0.0002 -0.0010  0.0006         True             True
+   iqp/fidelity  nystrom_0.5 tuned_rbf -0.0003 -0.0059  0.0052         True             True
+   iqp/fidelity      rbf_map full_grid -0.0646 -0.0797 -0.0494        False            False
+   iqp/fidelity      rbf_map tuned_rbf -0.0647 -0.0828 -0.0467        False            False
+  iqp/projected        angle full_grid -0.0354 -0.0519 -0.0190        False            False
+  iqp/projected        angle tuned_rbf -0.0371 -0.0523 -0.0219        False            False
+  iqp/projected    full_grid tuned_rbf -0.0017 -0.0076  0.0043         True             True
+  iqp/projected   metric_map full_grid -0.0822 -0.1042 -0.0602        False            False
+  iqp/projected   metric_map tuned_rbf -0.0839 -0.1084 -0.0594        False            False
+  iqp/projected      rbf_map full_grid -0.0829 -0.1052 -0.0605        False            False
+  iqp/projected      rbf_map tuned_rbf -0.0845 -0.1094 -0.0597        False            False
+    zz/fidelity        angle full_grid -0.0628 -0.0759 -0.0496        False            False
+    zz/fidelity        angle tuned_rbf -0.0660 -0.0794 -0.0527        False            False
+    zz/fidelity    full_grid tuned_rbf -0.0033 -0.0102  0.0037         True             True
+    zz/fidelity   metric_map full_grid -0.0041 -0.0153  0.0071         True             True
+    zz/fidelity   metric_map tuned_rbf -0.0074 -0.0182  0.0034         True             True
+    zz/fidelity nystrom_0.25 full_grid -0.0010 -0.0037  0.0017         True             True
+    zz/fidelity nystrom_0.25 tuned_rbf -0.0042 -0.0108  0.0023         True             True
+    zz/fidelity  nystrom_0.5 full_grid -0.0005 -0.0017  0.0006         True             True
+    zz/fidelity  nystrom_0.5 tuned_rbf -0.0038 -0.0109  0.0034         True             True
+    zz/fidelity      rbf_map full_grid -0.0926 -0.1067 -0.0786        False            False
+    zz/fidelity      rbf_map tuned_rbf -0.0959 -0.1139 -0.0779        False            False
+   zz/projected        angle full_grid -0.1082 -0.1280 -0.0884        False            False
+   zz/projected        angle tuned_rbf -0.1133 -0.1330 -0.0937        False            False
+   zz/projected    full_grid tuned_rbf -0.0051 -0.0105  0.0003         True             True
+   zz/projected   metric_map full_grid -0.0068 -0.0141  0.0005         True             True
+   zz/projected   metric_map tuned_rbf -0.0119 -0.0210 -0.0028        False            False
+   zz/projected      rbf_map full_grid -0.1408 -0.1567 -0.1250        False            False
+   zz/projected      rbf_map tuned_rbf -0.1459 -0.1626 -0.1293        False            False
+
+SHARE OF DATASETS NON-INFERIOR TO FULL-GRID TUNING
+kernel           method      
+angle/fidelity   metric_map      0.500
+                 nystrom_0.25    0.938
+                 nystrom_0.5     1.000
+                 rbf_map         0.500
+angle/projected  metric_map      0.375
+                 rbf_map         0.375
+iqp/fidelity     angle           0.375
+                 metric_map      0.250
+                 nystrom_0.25    0.938
+                 nystrom_0.5     1.000
+                 rbf_map         0.250
+iqp/projected    angle           0.188
+                 metric_map      0.188
+                 rbf_map         0.188
+zz/fidelity      angle           0.062
+                 metric_map      0.438
+                 nystrom_0.25    0.875
+                 nystrom_0.5     0.938
+                 rbf_map         0.125
+zz/projected     angle           0.125
+                 metric_map      0.500
+                 rbf_map         0.062
+
+CIRCUITS (median cell): tuning + final Gram matrix
+         kernel       method  M_train  n_test  grid_size  tuning_circuits  final_gram_circuits  total_circuits  saving_vs_full_grid
+ angle/fidelity    full_grid    387.5    43.5         12         898612.5              91740.6        990353.1                  1.0
+ angle/fidelity   metric_map    387.5    43.5         12          74884.4              91740.6        166625.0                  5.9
+ angle/fidelity nystrom_0.25    387.5    43.5         12         898612.5              36887.1        935499.6                  1.1
+ angle/fidelity  nystrom_0.5    387.5    43.5         12         898612.5              64580.6        963193.1                  1.0
+ angle/fidelity      rbf_map    387.5    43.5         12          74884.4              91740.6        166625.0                  5.9
+angle/projected    full_grid    387.5    43.5         12          13950.0               1293.0         15243.0                  1.0
+angle/projected   metric_map    387.5    43.5         12           1162.5               1293.0          2455.5                  6.2
+angle/projected      rbf_map    387.5    43.5         12           1162.5               1293.0          2455.5                  6.2
+   iqp/fidelity        angle    387.5    43.5         12          74884.4              91740.6        166625.0                  5.9
+   iqp/fidelity    full_grid    387.5    43.5         12         898612.5              91740.6        990353.1                  1.0
+   iqp/fidelity   metric_map    387.5    43.5         12          74884.4              91740.6        166625.0                  5.9
+   iqp/fidelity nystrom_0.25    387.5    43.5         12         898612.5              36887.1        935499.6                  1.1
+   iqp/fidelity  nystrom_0.5    387.5    43.5         12         898612.5              64580.6        963193.1                  1.0
+   iqp/fidelity      rbf_map    387.5    43.5         12          74884.4              91740.6        166625.0                  5.9
+  iqp/projected        angle    387.5    43.5         12           1162.5               1293.0          2455.5                  6.2
+  iqp/projected    full_grid    387.5    43.5         12          13950.0               1293.0         15243.0                  1.0
+  iqp/projected   metric_map    387.5    43.5         12           1162.5               1293.0          2455.5                  6.2
+  iqp/projected      rbf_map    387.5    43.5         12           1162.5               1293.0          2455.5                  6.2
+    zz/fidelity        angle    387.5    43.5         12          74884.4              91740.6        166625.0                  5.9
+    zz/fidelity    full_grid    387.5    43.5         12         898612.5              91740.6        990353.1                  1.0
+    zz/fidelity   metric_map    387.5    43.5         12          74884.4              91740.6        166625.0                  5.9
+    zz/fidelity nystrom_0.25    387.5    43.5         12         898612.5              36887.1        935499.6                  1.1
+    zz/fidelity  nystrom_0.5    387.5    43.5         12         898612.5              64580.6        963193.1                  1.0
+    zz/fidelity      rbf_map    387.5    43.5         12          74884.4              91740.6        166625.0                  5.9
+   zz/projected        angle    387.5    43.5         12           1162.5               1293.0          2455.5                  6.2
+   zz/projected    full_grid    387.5    43.5         12          13950.0               1293.0         15243.0                  1.0
+   zz/projected   metric_map    387.5    43.5         12           1162.5               1293.0          2455.5                  6.2
+   zz/projected      rbf_map    387.5    43.5         12           1162.5               1293.0          2455.5                  6.2
+
+MEDIAN BANDWIDTH USED
+kernel           method      
+angle/fidelity   full_grid       1.0000
+                 metric_map      1.0000
+                 nystrom_0.25    1.0000
+                 nystrom_0.5     1.0000
+                 rbf_map         1.0000
+angle/projected  full_grid       0.5000
+                 metric_map      1.0000
+                 rbf_map         1.0000
+classical/rbf    full_grid       0.5000
+iqp/fidelity     angle           1.0000
+                 full_grid       0.2500
+                 metric_map      1.0000
+                 nystrom_0.25    0.2500
+                 nystrom_0.5     0.2500
+                 rbf_map         1.0000
+iqp/projected    angle           0.5000
+                 full_grid       0.2500
+                 metric_map      1.0000
+                 rbf_map         1.0000
+zz/fidelity      angle           1.0000
+                 full_grid       0.1000
+                 metric_map      0.0824
+                 nystrom_0.25    0.1000
+                 nystrom_0.5     0.1000
+                 rbf_map         1.0000
+zz/projected     angle           0.5000
+                 full_grid       0.1000
+                 metric_map      0.0824
+                 rbf_map         1.0000
+
+CONSISTENCY WITH mds_cells.csv (full-grid cells)
+                 cells  same_s  mean_acc_here  mean_acc_mds
+kernel                                                     
+angle/fidelity   320.0     1.0         0.8943        0.8943
+angle/projected  320.0     1.0         0.8955        0.8955
+classical/rbf    320.0     1.0         0.8932        0.8932
+iqp/fidelity     320.0     1.0         0.8930        0.8930
+iqp/projected    320.0     1.0         0.8915        0.8915
+zz/fidelity      320.0     1.0         0.8899        0.8899
+zz/projected     320.0     1.0         0.8881        0.8881

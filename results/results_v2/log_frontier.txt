@@ -1,0 +1,13 @@
+ kernel  accuracy  twoq_per_circuit  circuits_per_gram  shots_per_circuit  circuit_executions  twoq_gate_executions  median_eps    unit
+Angle-F  0.894309               0.0               9950               17.0            169150.0                   0.0    0.094296 quantum
+Angle-P  0.895468               0.0                450              100.0             45000.0                   0.0    0.091356 quantum
+  IQP-F  0.892997              64.0               9950               58.5            582075.0            37252800.0    0.039074 quantum
+  IQP-P  0.891511              33.0                450              200.0             90000.0             2970000.0    0.046807 quantum
+   ZZ-F  0.889914              64.0               9950               14.0            139300.0             8915200.0    0.098378 quantum
+   ZZ-P  0.888058              33.0                450              400.0            180000.0             5940000.0    0.096561 quantum
+                         kernel  accuracy  classical_ops  ops_per_entry
+                    RBF (tuned)  0.893165         129350             13
+                         Linear  0.851231          79600              8
+Angle-F closed form (classical)  0.894309         159200             16
+shots from mds_shots.csv, accuracy from mds
+Written: frontier.csv, frontier_classical.csv, frontier_sensitivity.csv, tab_frontier.tex, fig_frontier.pdf/png

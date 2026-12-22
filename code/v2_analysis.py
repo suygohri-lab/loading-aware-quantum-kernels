@@ -1,4 +1,4 @@
-"""Additional analysis of the main study (reads the outputs of multi_dataset_study.py; computes nothing new on data).
+"""Revision analysis of the main study (reads the outputs of multi_dataset_study.py; computes nothing new on data).
 
 1. Per-dataset equivalence: for every quantum kernel and dataset, the corrected-t 95% interval of the paired
    difference to the tuned RBF (already in mds_paired_vs_rbf.csv) is classified as
@@ -12,7 +12,7 @@
    CKA to the tuned RBF and kernel-target alignment, as median over cells, with sqrt(N_train) for reference
    (Huang et al.: a prediction advantage of K_Q over K_RBF needs g of order sqrt(N)).
 
-4. Post-hoc pooled analysis of the reduction study (H1), from reduction_cells.csv: for every reduction setting that
+4. Post-hoc pooled analysis of the reduction study (H2), from reduction_cells.csv: for every reduction setting that
    exists on at least two datasets, the paired accuracy change of the amplitude kernel against the unreduced amplitude
    kernel is averaged over datasets within each resample, then tested with the corrected resampled t (non-inferiority
    at -delta).  Pooled over all datasets and over the three real datasets only.  This is a post-hoc re-analysis; the

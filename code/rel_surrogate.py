@@ -1,7 +1,7 @@
 """Surrogate tuning where it matters: on the engineered labels of the positive control, where IQP and ZZ beat the RBF
 kernel.  Does a surrogate-chosen bandwidth keep the advantage at 1/12 of the tuning circuits?
 
-DESIGN (added after the main analysis, 2026-11-01; the surrogates are those of surrogate_study.py, unchanged)
+DESIGN (added in revision, 2026-11-01, after reviewer-style audit; the surrogates are those of surrogate_study.py, unchanged)
 Same engineered labels, datasets, n, resamples and preprocessing as relabel_study.py.  For each IQP and ZZ kernel
 (fidelity and projected), the bandwidth is set by
   metric_map : s = s*_RBF / kappa_k   (kappa from surrogate_study.kappa2)

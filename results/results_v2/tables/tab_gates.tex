@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\footnotesize\setlength{\tabcolsep}{6pt}\renewcommand{\arraystretch}{1.15}
+\caption{Two-qubit gates per circuit for IQP and ZZ embeddings ($L=2$; IQP and ZZ give the same counts; the angle embedding needs none). Median over transpiler seeds; basis $\{\mathrm{cx},\mathrm{rz},\mathrm{sx},\mathrm{x}\}$; routed = heavy-hex coupling map of the stored FakeSherbrooke snapshot; O1/O3 = optimisation level.}
+\label{tab:gates}
+\begin{tabular}{rrrrrrr}
+\toprule
+$n$ & \multicolumn{3}{c}{State circuit} & \multicolumn{3}{c}{Fidelity circuit} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+ & all-to-all & routed O1 & routed O3 & all-to-all & routed O1 & routed O3 \\
+\midrule
+4 & 24 & 42 & 33 & 46 & 84 & 64 \\
+6 & 60 & 123 & 107 & 118 & 246 & 212 \\
+8 & 112 & 244 & 204 & 222 & 500 & 428 \\
+10 & 180 & 408 & 343 & 358 & 825 & 665 \\
+12 & 264 & 630 & 498 & 526 & 1251 & 1014 \\
+\bottomrule
+\end{tabular}
+\end{table}

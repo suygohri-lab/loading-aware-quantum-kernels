@@ -1,0 +1,31 @@
+Lever 1: more training data at a fixed loading budget, via the Nystrom approximation.
+
+Question: the main study caps every dataset at 500 points, because an exact fidelity kernel needs about N^2/2
+circuits.  At the SAME number of loading circuits, is it better to build an exact kernel on few points or a Nystrom
+kernel (m landmark points) on many points?  And how far does more data move the quantum and the classical kernel?
+
+PRE-SPECIFIED DESIGN (written to ds_design.txt at the start of every run, before any result is computed)
+------------------------------------------------------------------------------------------------------
+Datasets: those with more than 500 points: spambase (4601), banknote (1372), pima (768), blood (748), ilpd (583),
+  breast_cancer (569).  No 500-point cap here.
+Splits: R = 5 repetitions (--repeats); in each, a stratified test set of 20% of the dataset (at most 500 points) and,
+  from the rest, nested stratified training subsets of size N in {100, 200, 400, 800, 1600, 3200} (sizes larger than
+  the available pool are skipped; the largest available pool is always added).
+Features: standardise, PCA to 4 components, per-component min-max to [0, pi] (main-study convention), fitted on the
+  training subset only.  Quantum encoding: angle fidelity kernel, 4 qubits (qkcommon.py).
+Models at each N (all tuned on the bandwidth grid S_WIDE x C grid, inner 3-fold CV, tie rule QK_TIE):
+  q_exact      exact quantum kernel on all N training points
+  q_nys_m      Nystrom quantum kernel, m in {25, 50, 100, 200} landmarks (m < N), drawn stratified at random from
+               the training subset; K ~ K_nm K_mm^+ K_mn, used as a precomputed SVM kernel
+  rbf_exact    exact RBF on the same 4 features (classical reference; no loading cost)
+Loading cost (fidelity circuits; shots and gates per circuit are the same for every quantum model here):
+  exact   : |grid| * N(N-1)/2 (training block at every bandwidth) + N_test * N (test block, chosen bandwidth)
+  Nystrom : |grid| * (N*m - m(m+1)/2) + N_test * m
+Endpoints:
+  (a) learning curves: accuracy against N for q_exact, best q_nys_m and rbf_exact;
+  (b) matched budget: for each exact model q_exact(N0), the most accurate Nystrom model with N > N0 whose circuit
+      count does not exceed that of q_exact(N0); paired difference over repetitions (and datasets, pooled), with the
+      corrected resampled t (ratio n_test/n_train of the split);
+  (c) q_exact - rbf_exact at every N (does the quantum-classical gap change with more data?).
+
+RUN: datasets = ['spambase', 'banknote', 'pima', 'blood', 'ilpd', 'breast_cancer'], repetitions = 5, sizes = [100, 200, 400, 800, 1600, 3200], landmarks = [25, 50, 100, 200], tie rule = middle, grid = [0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0]

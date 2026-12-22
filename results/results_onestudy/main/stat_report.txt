@@ -1,0 +1,25 @@
+Stationarity index (0 = stationary); 300 pairs per cell, shift U(-0.5, 0.5) per feature
+
+                              count    25%    50%    75%  median_s
+kernel             bandwidth                                      
+amplitude/fidelity none       400.0  0.199  0.239  0.282       NaN
+angle/fidelity     s=1        400.0  0.000  0.000  0.000       1.0
+                   tuned      400.0  0.000  0.000  0.000       1.0
+angle/projected    s=1        400.0  0.000  0.000  0.000       1.0
+                   tuned      400.0  0.000  0.000  0.000       1.0
+iqp/fidelity       s=1        400.0  0.458  0.545  0.649       1.0
+                   tuned      400.0  0.148  0.184  0.244       0.5
+iqp/projected      s=1        400.0  0.849  0.973  1.065       1.0
+                   tuned      400.0  0.129  0.182  0.263       0.5
+zz/fidelity        s=1        400.0  0.893  1.034  1.144       1.0
+                   tuned      400.0  0.136  0.190  0.287       0.1
+zz/projected       s=1        400.0  1.200  1.261  1.314       1.0
+                   tuned      400.0  0.237  0.411  0.525       0.1
+
+EXPLORATORY: Spearman correlation over cells, index at tuned s vs accuracy difference to tuned RBF
+            kernel  cells  spearman_r      p
+amplitude/fidelity    400      0.2416 0.0000
+      iqp/fidelity    400     -0.0899 0.0724
+     iqp/projected    400      0.0007 0.9893
+       zz/fidelity    400      0.0475 0.3429
+      zz/projected    400     -0.0171 0.7326

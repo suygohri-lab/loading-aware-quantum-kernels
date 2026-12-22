@@ -121,9 +121,12 @@ def evaluate_split(name, ri, Xtr_raw, Xte_raw, ytr, yte, extra, n_max=4, diagnos
                  "classical/mlp": (MLPClassifier(hidden_layer_sizes=(16,), max_iter=2000, random_state=seed),
                                    {"alpha": [1e-4, 1e-2, 1.0]})}
         for k, (est, grid) in specs.items():
-            gs = GridSearchCV(est, grid, cv=folds).fit(Xtr, ytr)
+            from gram_spread import tune_metric
+            scoring = "balanced_accuracy" if tune_metric() == "bacc" else None
+            gs = GridSearchCV(est, grid, cv=folds, scoring=scoring).fit(Xtr, ytr)
+            pred_te = gs.predict(Xte)
             rows.append(dict(dataset=name, resample=ri, kernel=k, s_star=np.nan, C_star=np.nan, cv_acc=gs.best_score_,
-                             test_acc=float(gs.score(Xte, yte)),
+                             test_acc=float((pred_te == yte).mean()),
                              test_bacc=float(balanced_accuracy_score(yte, gs.predict(Xte))),
                              test_f1=float(f1_score(yte, gs.predict(Xte), average="macro")), at_lower_edge=False, at_upper_edge=False,
                              offdiag_mean=np.nan, offdiag_sd=np.nan, n_qubits=n))

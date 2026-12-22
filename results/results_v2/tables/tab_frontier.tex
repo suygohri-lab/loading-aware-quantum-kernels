@@ -1,0 +1,22 @@
+\begin{table}[t]
+\centering
+\footnotesize\setlength{\tabcolsep}{6pt}\renewcommand{\arraystretch}{1.15}
+\caption{Accuracy and kernel-evaluation cost of one Gram matrix ($M=100$ training, 50 test points, $n=4$). Accuracy is the 16-dataset mean (20 resamples). Shots per circuit are the median over the same 16-dataset cells (shots per circuit so that the standard error equals half the SD of the off-diagonal entries). Executions = circuits $\times$ shots; 2q-gate exec. = executions $\times$ two-qubit gates per circuit (routed, optimisation level 3). Classical costs are counted in arithmetic operations and are not comparable in unit.}
+\label{tab:frontier}
+\begin{tabular}{lrrrrrr}
+\toprule
+Kernel & Acc. & 2q/circ. & Circuits & Shots & Executions & 2q-gate exec. \\
+\midrule
+Angle-F & 0.894 & 0 & 9950 & 17 & $1.69\times10^{5}$ & 0 \\
+Angle-P & 0.895 & 0 & 450 & 100 & $4.50\times10^{4}$ & 0 \\
+IQP-F & 0.893 & 64 & 9950 & 58 & $5.82\times10^{5}$ & $3.73\times10^{7}$ \\
+IQP-P & 0.892 & 33 & 450 & 200 & $9.00\times10^{4}$ & $2.97\times10^{6}$ \\
+ZZ-F & 0.890 & 64 & 9950 & 14 & $1.39\times10^{5}$ & $8.92\times10^{6}$ \\
+ZZ-P & 0.888 & 33 & 450 & 400 & $1.80\times10^{5}$ & $5.94\times10^{6}$ \\
+\midrule
+RBF (tuned) & 0.893 & \multicolumn{4}{c}{13 operations per entry} & $1.29\times10^{5}$ ops \\
+Linear & 0.851 & \multicolumn{4}{c}{8 operations per entry} & $7.96\times10^{4}$ ops \\
+Angle-F closed form (classical) & 0.894 & \multicolumn{4}{c}{16 operations per entry} & $1.59\times10^{5}$ ops \\
+\bottomrule
+\end{tabular}
+\end{table}

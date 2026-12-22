@@ -1,0 +1,4 @@
+{'dataset': 'pneumonia', 'n_full': 5856, 'n_used': 500, 'n_features': 784, 'n_classes': 2, 'majority_share': 0.73}
+{'dataset': 'breast_us', 'n_full': 780, 'n_used': 500, 'n_features': 784, 'n_classes': 2, 'majority_share': 0.73}
+{'dataset': 'ecg200', 'n_full': 200, 'n_used': 200, 'n_features': 96, 'n_classes': 2, 'majority_share': 0.665}
+{'dataset': 'forda', 'n_full': 4921, 'n_used': 500, 'n_features': 500, 'n_classes': 2, 'majority_share': 0.514}

@@ -1,0 +1,16 @@
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+wrote fig_pipeline
+wrote fig_motivation
+wrote fig_forest
+wrote fig_heatmap
+wrote fig_qubits
+wrote fig_gates
+wrote fig_reduction
+wrote fig_shots
+wrote fig_device
+wrote fig_frontier
+wrote fig_loading
+wrote fig_surrogate
+wrote fig_positive
+wrote fig_dose

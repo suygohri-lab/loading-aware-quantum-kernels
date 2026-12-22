@@ -1,0 +1,98 @@
+PART 1 SHOTS: 20 datasets x 20 resamples, N in [100, 1000, 2000, 3000, 5000, 10000, 20000, 50000, 100000]; metric bacc; time 730s
+(loss = ideal accuracy - accuracy with shot-noisy Gram, hyper-parameters fixed from ideal tuning)
+
+         kernel  shots  acc_ideal  acc_shots    loss  gram_rms_err  gram_rel_frob
+ angle/fidelity    100     0.8315     0.7267  0.1048        0.0197         0.0432
+ angle/fidelity   1000     0.8315     0.7643  0.0672        0.0064         0.0138
+ angle/fidelity   2000     0.8315     0.7707  0.0607        0.0045         0.0098
+ angle/fidelity   3000     0.8315     0.7797  0.0517        0.0037         0.0080
+ angle/fidelity   5000     0.8315     0.7926  0.0388        0.0029         0.0062
+ angle/fidelity  10000     0.8315     0.7936  0.0378        0.0021         0.0044
+ angle/fidelity  20000     0.8315     0.8019  0.0295        0.0015         0.0031
+ angle/fidelity  50000     0.8315     0.8098  0.0217        0.0009         0.0020
+ angle/fidelity 100000     0.8315     0.8181  0.0133        0.0007         0.0014
+angle/projected    100     0.8315     0.7787  0.0529        0.0634         0.0972
+angle/projected   1000     0.8315     0.8203  0.0112        0.0143         0.0236
+angle/projected   2000     0.8315     0.8266  0.0049        0.0098         0.0162
+angle/projected   3000     0.8315     0.8266  0.0049        0.0079         0.0132
+angle/projected   5000     0.8315     0.8291  0.0024        0.0060         0.0101
+angle/projected  10000     0.8315     0.8290  0.0025        0.0042         0.0071
+angle/projected  20000     0.8315     0.8308  0.0008        0.0030         0.0050
+angle/projected  50000     0.8315     0.8318 -0.0003        0.0019         0.0032
+angle/projected 100000     0.8315     0.8315  0.0000        0.0013         0.0022
+   iqp/fidelity    100     0.8313     0.7204  0.1108        0.0197         0.0466
+   iqp/fidelity   1000     0.8313     0.7656  0.0656        0.0065         0.0151
+   iqp/fidelity   2000     0.8313     0.7754  0.0559        0.0046         0.0108
+   iqp/fidelity   3000     0.8313     0.7782  0.0531        0.0038         0.0088
+   iqp/fidelity   5000     0.8313     0.7901  0.0412        0.0030         0.0069
+   iqp/fidelity  10000     0.8313     0.7976  0.0337        0.0021         0.0049
+   iqp/fidelity  20000     0.8313     0.8047  0.0266        0.0015         0.0035
+   iqp/fidelity  50000     0.8313     0.8125  0.0188        0.0010         0.0022
+   iqp/fidelity 100000     0.8313     0.8177  0.0136        0.0007         0.0016
+  iqp/projected    100     0.8299     0.7658  0.0641        0.0757         0.1300
+  iqp/projected   1000     0.8299     0.8173  0.0126        0.0176         0.0321
+  iqp/projected   2000     0.8299     0.8250  0.0049        0.0121         0.0221
+  iqp/projected   3000     0.8299     0.8259  0.0040        0.0098         0.0179
+  iqp/projected   5000     0.8299     0.8277  0.0022        0.0075         0.0138
+  iqp/projected  10000     0.8299     0.8276  0.0023        0.0053         0.0097
+  iqp/projected  20000     0.8299     0.8299  0.0000        0.0037         0.0068
+  iqp/projected  50000     0.8299     0.8299 -0.0000        0.0023         0.0043
+  iqp/projected 100000     0.8299     0.8289  0.0010        0.0016         0.0030
+    zz/fidelity    100     0.8302     0.7279  0.1024        0.0224         0.0580
+    zz/fidelity   1000     0.8302     0.7605  0.0697        0.0074         0.0189
+    zz/fidelity   2000     0.8302     0.7674  0.0628        0.0053         0.0134
+    zz/fidelity   3000     0.8302     0.7753  0.0549        0.0043         0.0110
+    zz/fidelity   5000     0.8302     0.7806  0.0496        0.0034         0.0086
+    zz/fidelity  10000     0.8302     0.7905  0.0397        0.0024         0.0061
+    zz/fidelity  20000     0.8302     0.7974  0.0328        0.0017         0.0044
+    zz/fidelity  50000     0.8302     0.8098  0.0204        0.0011         0.0028
+    zz/fidelity 100000     0.8302     0.8138  0.0164        0.0008         0.0020
+   zz/projected    100     0.8222     0.7104  0.1118        0.1752         0.2975
+   zz/projected   1000     0.8222     0.7902  0.0320        0.0341         0.0632
+   zz/projected   2000     0.8222     0.8032  0.0190        0.0220         0.0416
+   zz/projected   3000     0.8222     0.8081  0.0140        0.0171         0.0329
+   zz/projected   5000     0.8222     0.8150  0.0072        0.0128         0.0248
+   zz/projected  10000     0.8222     0.8184  0.0038        0.0087         0.0171
+   zz/projected  20000     0.8222     0.8218  0.0003        0.0061         0.0120
+   zz/projected  50000     0.8222     0.8205  0.0017        0.0038         0.0075
+   zz/projected 100000     0.8222     0.8219  0.0002        0.0027         0.0053
+
+PAIRED LOSS DIFFERENCE vs ANGLE (pooled; positive = embedding loses more accuracy than angle)
+ shots      cons           contrast    mean      lo     hi      p
+   100  fidelity iqp - angle (loss)  0.0061 -0.0202 0.0324 0.6352
+   100  fidelity  zz - angle (loss) -0.0024 -0.0246 0.0198 0.8206
+   100 projected iqp - angle (loss)  0.0113 -0.0131 0.0357 0.3456
+   100 projected  zz - angle (loss)  0.0589  0.0332 0.0847 0.0001
+  1000  fidelity iqp - angle (loss) -0.0015 -0.0160 0.0129 0.8248
+  1000  fidelity  zz - angle (loss)  0.0025 -0.0210 0.0261 0.8229
+  1000 projected iqp - angle (loss)  0.0014 -0.0086 0.0115 0.7686
+  1000 projected  zz - angle (loss)  0.0208  0.0073 0.0343 0.0045
+  2000  fidelity iqp - angle (loss) -0.0049 -0.0230 0.0133 0.5818
+  2000  fidelity  zz - angle (loss)  0.0021 -0.0222 0.0263 0.8591
+  2000 projected iqp - angle (loss)  0.0000 -0.0070 0.0070 0.9980
+  2000 projected  zz - angle (loss)  0.0141  0.0023 0.0258 0.0212
+  3000  fidelity iqp - angle (loss)  0.0014 -0.0235 0.0262 0.9102
+  3000  fidelity  zz - angle (loss)  0.0032 -0.0144 0.0207 0.7106
+  3000 projected iqp - angle (loss) -0.0009 -0.0095 0.0077 0.8287
+  3000 projected  zz - angle (loss)  0.0092  0.0002 0.0181 0.0446
+  5000  fidelity iqp - angle (loss)  0.0024 -0.0132 0.0180 0.7520
+  5000  fidelity  zz - angle (loss)  0.0108 -0.0015 0.0230 0.0818
+  5000 projected iqp - angle (loss) -0.0002 -0.0068 0.0064 0.9523
+  5000 projected  zz - angle (loss)  0.0048 -0.0047 0.0142 0.3024
+ 10000  fidelity iqp - angle (loss) -0.0042 -0.0222 0.0138 0.6331
+ 10000  fidelity  zz - angle (loss)  0.0019 -0.0198 0.0235 0.8588
+ 10000 projected iqp - angle (loss) -0.0002 -0.0059 0.0054 0.9344
+ 10000 projected  zz - angle (loss)  0.0012 -0.0046 0.0071 0.6645
+ 20000  fidelity iqp - angle (loss) -0.0029 -0.0177 0.0118 0.6810
+ 20000  fidelity  zz - angle (loss)  0.0033 -0.0144 0.0210 0.7029
+ 20000 projected iqp - angle (loss) -0.0007 -0.0059 0.0045 0.7727
+ 20000 projected  zz - angle (loss) -0.0004 -0.0073 0.0065 0.9000
+ 50000  fidelity iqp - angle (loss) -0.0029 -0.0180 0.0122 0.6934
+ 50000  fidelity  zz - angle (loss) -0.0013 -0.0174 0.0148 0.8685
+ 50000 projected iqp - angle (loss)  0.0003 -0.0033 0.0038 0.8652
+ 50000 projected  zz - angle (loss)  0.0020 -0.0027 0.0067 0.3839
+100000  fidelity iqp - angle (loss)  0.0002 -0.0145 0.0150 0.9760
+100000  fidelity  zz - angle (loss)  0.0030 -0.0095 0.0156 0.6195
+100000 projected iqp - angle (loss)  0.0010 -0.0023 0.0043 0.5248
+100000 projected  zz - angle (loss)  0.0002 -0.0040 0.0044 0.9225
+

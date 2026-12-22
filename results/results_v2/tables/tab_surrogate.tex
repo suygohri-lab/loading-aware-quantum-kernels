@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\scriptsize\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.15}
+\providecommand{\mstack}[1]{\begin{tabular}[c]{@{}c@{}}#1\end{tabular}}
+\caption{Surrogate tuning: accuracy change against full-grid tuning (16 datasets, 20 resamples, pooled, 95\% interval; bold: non-inferior, lower bound $>-0.02$). A surrogate builds one quantum Gram matrix instead of 12. Bandwidths are medians over cells. The angle transfer is the identity for the angle kernels.}
+\label{tab:surrogate}
+\begin{tabular}{lrrccc}
+\toprule
+Kernel & \mstack{$s^*$ (full\\grid)} & \mstack{$s$ metric-\\matched} & RBF map & Metric-matched & Angle transfer \\
+\midrule
+Angle-F & 1.00 & 1.000 & \mstack{$-$0.011\\[-1pt][$-$0.021, $-$0.001]} & \mstack{$-$0.011\\[-1pt][$-$0.021, $-$0.001]} & -- \\
+Angle-P & 0.50 & 1.000 & \mstack{\textbf{$-$0.010}\\[-1pt][$-$0.020, +0.000]} & \mstack{\textbf{$-$0.010}\\[-1pt][$-$0.020, +0.000]} & -- \\
+IQP-F & 0.25 & 1.000 & \mstack{$-$0.065\\[-1pt][$-$0.080, $-$0.049]} & \mstack{$-$0.065\\[-1pt][$-$0.080, $-$0.049]} & \mstack{$-$0.030\\[-1pt][$-$0.043, $-$0.017]} \\
+IQP-P & 0.25 & 1.000 & \mstack{$-$0.083\\[-1pt][$-$0.105, $-$0.061]} & \mstack{$-$0.082\\[-1pt][$-$0.104, $-$0.060]} & \mstack{$-$0.035\\[-1pt][$-$0.052, $-$0.019]} \\
+ZZ-F & 0.10 & 0.082 & \mstack{$-$0.093\\[-1pt][$-$0.107, $-$0.079]} & \mstack{\textbf{$-$0.004}\\[-1pt][$-$0.015, +0.007]} & \mstack{$-$0.063\\[-1pt][$-$0.076, $-$0.050]} \\
+ZZ-P & 0.10 & 0.082 & \mstack{$-$0.141\\[-1pt][$-$0.157, $-$0.125]} & \mstack{\textbf{$-$0.007}\\[-1pt][$-$0.014, +0.001]} & \mstack{$-$0.108\\[-1pt][$-$0.128, $-$0.088]} \\
+\bottomrule
+\end{tabular}
+\end{table}

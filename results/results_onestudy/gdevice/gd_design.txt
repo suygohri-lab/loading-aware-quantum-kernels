@@ -1,0 +1,27 @@
+Device-model replay of graph-guided entanglement: does the entanglement graph, a pure cost lever in noise-free
+simulation, become an accuracy lever under device noise?
+
+PRE-SPECIFIED DESIGN (written to gd_design.txt before any result is computed)
+------------------------------------------------------------------------------------------------------
+Encoding and features: exactly graph_guided_study.py (ZZ map, L = 2, RZZ only on the edges of a graph; train-only
+  standardisation, mutual-information selection of n = 8 features, min-max to [0, pi]).
+Graphs: none (0 edges), chain (7), corr_top (8 edges with the largest |Spearman| on the training part), full (28).
+Replay: the method of the Part-1 replay (shots_device_study.py --part device): Aer density-matrix simulation with the
+  noise models of the stored calibration snapshots FakeFez (low-error Heron) and FakeSherbrooke (median Eagle) -
+  replays, NOT hardware; fidelity circuit transpiled once per backend and graph (optimisation level 3, routed,
+  initial layout on the first 8 qubits) and bound per pair; entry = frequency of the all-zero string; 1000 shots;
+  stratified subset of 40 training and 20 test points; s*, C* re-tuned on the exact kernel of the same subset
+  (gram_spread.tune, as in Part 1); training block PSD-clipped.
+Datasets: breast_cancer, digits17, ionosphere, wine (Part-1 replay datasets with >= 8 features); 5 resamples each
+  by default (fewer than Part 1's 10 because 8-qubit density matrices are slow: one resample x one backend took
+  13 min in a timing test; --R sets the number).
+Per cell: ideal, shot-only (same shots, no device noise) and device accuracy and balanced accuracy; routed two-qubit
+  gates and depth of the transpiled fidelity circuit.
+Endpoints per backend (pooled over datasets per resample; corrected resampled t, ratio n_test/n_train = 0.5):
+  primary   device accuracy  full - chain        (does a dense graph lose more under noise?)
+            device accuracy  corr_top - chain    (does the data-guided graph cost accuracy under noise?)
+  secondary device accuracy  full - none, chain - none; noise part of the change (device - shot-only) per graph;
+            Spearman correlation across graph x dataset x resample cells between routed two-qubit gates and the
+            noise part of the change; balanced accuracy.
+
+RUN: datasets = ['breast_cancer', 'digits17', 'ionosphere', 'wine'], R = 5, backends = ['FakeFez', 'FakeSherbrooke'], timing = False

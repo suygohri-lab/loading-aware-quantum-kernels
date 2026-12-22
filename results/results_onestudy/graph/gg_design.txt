@@ -1,0 +1,41 @@
+Graph-guided entanglement for the ZZ feature map: does the CHOICE of entangled feature pairs matter?
+
+Added experiment (pilot first, then optionally the full design).  Simulation only, no hardware.
+
+PRE-SPECIFIED DESIGN (written to gg_design.txt at the start of every run, before any result is computed)
+------------------------------------------------------------------------------------------------------
+Data and resampling: datasets_cv.py (cap 500, repeated stratified 10-fold).  Pilot: pima, breast_cancer, ionosphere,
+  wine, 10 folds x 1 repeat.  Full (--full): all 16 datasets, 10 folds x 2 repeats (same as the main study).
+Preprocessing (fitted on the training part of each resample only): standardise; drop zero-variance columns; if more
+  than n = 8 features remain, keep the n features with the largest mutual information with the label
+  (sklearn mutual_info_classif, fixed seed) - FEATURE SELECTION, NOT PCA, so that the original features keep their
+  correlations; min-max to [0, pi].  Datasets with <= 8 features use all of them (n = number of features).
+Encoding: the ZZ feature map of qkcommon.py (L = 2 layers, H, RZ(2 s x_i), RZZ(2 (pi - s x_i)(pi - s x_j))), except
+  that the RZZ terms are applied only on the edges E of a graph G.  With G = all pairs it equals qkcommon's ZZ
+  exactly (checked by --selftest).
+Graphs (k = n edges for the sparse data-driven graphs, at most n(n-1)/2):
+  none        no edges (product state, 0 two-qubit gates)
+  chain       (0,1), (1,2), ..., (n-2,n-1) in selected-feature order
+  full        all n(n-1)/2 pairs (the standard ZZ map of the paper)
+  corr_top    the k pairs with the largest |Spearman correlation| on the training part   <- the data-guided graph
+  corr_bottom the k pairs with the smallest |Spearman correlation| (control: same size, "wrong" pairs)
+  random      k pairs drawn uniformly at random, seed fixed per resample (control: same size, no information)
+Models, all tuned identically (bandwidth grid S_WIDE from QK_S_GRID x C grid, inner 3-fold CV, tie rule QK_TIE):
+  zz_<graph>  quantum fidelity kernel of the graph-ZZ encoding (statevector, exact Gram matrix)
+  sur_<graph> matched classical surrogate exp(-s^2 (x-x')^T g_G (x-x')), where g_G is the small-bandwidth metric of
+              the graph-ZZ encoding: 1 - K(x, x + d) = s^2 d^T g_G d + O(s^3), computed numerically at s x = 0
+              (data-free).  It is the matrix version of the scalar kappa of surrogate_study.py.
+  rbf         tuned isotropic RBF exp(-s^2 ||x - x'||^2) on the same selected features.
+Cost: two-qubit gates per embedding = 2 L |E| (RZZ = 2 CNOT, as in gate_counts.py); per fidelity circuit 2x that.
+  If Qiskit is installed, the CX count after routing the embedding to a LINE of n qubits (optimization_level 1) is
+  also recorded (routing cost of non-neighbouring pairs).
+Endpoints (pooled over datasets per resample, corrected resampled t with n_test/n_train = 1/9, 95% CI):
+  primary   zz_corr_top - zz_full     (does the data-guided sparse graph keep the accuracy of the full map?)
+            zz_corr_top - zz_random   (does the choice of pairs matter beyond their number?)
+  secondary zz_<g> - rbf, zz_<g> - sur_<g> (quantum minus its own classical surrogate), zz_corr_top - zz_corr_bottom,
+            balanced accuracy, macro-F1, two-qubit gate counts, Spearman correlation between data distances and
+            kernel distances sqrt(2 - 2K) (structure preservation), off-diagonal SD of the Gram matrix (concentration).
+Non-inferiority / equivalence margin: 0.02 (as in the main study).
+
+
+RUN: datasets = ['pima', 'ilpd', 'wine', 'breast_cancer', 'ionosphere', 'sonar', 'spambase', 'digits17', 'digits38', 'digits49', 'pneumonia', 'breast_us', 'ecg200', 'forda'], folds = 10, repeats = 2, quick = False, n_qubits = 8, k_edges = n, tie rule = middle, grid = [0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0]

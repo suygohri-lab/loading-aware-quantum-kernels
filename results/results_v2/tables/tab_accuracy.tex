@@ -1,0 +1,57 @@
+\begin{table}[t]
+\centering
+\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.15}
+\caption{Test accuracy per dataset (mean over 20 paired resamples; best per row in bold). Intervals for every dataset are in Online Resource 1.}
+\label{tab:acc}
+\textit{(a) Quantum kernels and tuned RBF}\\[0.4ex]
+\begin{tabular}{lrrrrrrr}
+\toprule
+Dataset & Angle-F & Angle-P & IQP-F & IQP-P & ZZ-F & ZZ-P & RBF (tuned) \\
+\midrule
+banknote & 0.998 & 0.999 & \textbf{1.000} & \textbf{1.000} & \textbf{1.000} & \textbf{1.000} & 0.999 \\
+blood transf. & 0.779 & \textbf{0.785} & 0.756 & 0.768 & 0.765 & 0.768 & 0.780 \\
+breast cancer & 0.954 & 0.958 & 0.956 & 0.957 & 0.955 & 0.953 & 0.957 \\
+circles & \textbf{0.993} & 0.990 & 0.992 & \textbf{0.993} & \textbf{0.993} & 0.988 & 0.992 \\
+digits 1/7 & \textbf{1.000} & \textbf{1.000} & \textbf{1.000} & \textbf{1.000} & 0.997 & 0.997 & \textbf{1.000} \\
+digits 3/8 & \textbf{0.970} & 0.966 & 0.969 & 0.959 & 0.966 & 0.968 & \textbf{0.971} \\
+digits 4/9 & 0.994 & 0.994 & 0.992 & 0.993 & 0.986 & 0.986 & 0.996 \\
+Haberman & 0.717 & 0.727 & 0.726 & 0.722 & 0.727 & 0.729 & 0.732 \\
+ILPD & 0.710 & \textbf{0.714} & 0.704 & 0.708 & 0.705 & 0.701 & 0.709 \\
+ionosphere & \textbf{0.893} & 0.885 & 0.880 & 0.872 & 0.876 & 0.875 & 0.883 \\
+iris & \textbf{0.960} & 0.957 & 0.957 & 0.953 & 0.953 & 0.950 & 0.950 \\
+moons & 0.980 & 0.978 & \textbf{0.981} & 0.980 & 0.978 & 0.979 & 0.977 \\
+Pima & 0.724 & 0.729 & 0.729 & 0.729 & 0.724 & 0.724 & 0.726 \\
+sonar & 0.812 & 0.812 & 0.812 & 0.791 & 0.786 & 0.760 & 0.803 \\
+spambase & 0.857 & 0.864 & 0.865 & \textbf{0.872} & 0.857 & 0.857 & 0.853 \\
+wine & 0.966 & 0.969 & 0.969 & 0.966 & 0.969 & \textbf{0.975} & 0.963 \\
+\midrule
+Mean & 0.894 & 0.895 & 0.893 & 0.892 & 0.890 & 0.888 & 0.893 \\
+\bottomrule
+\end{tabular}
+\medskip
+\textit{(b) Other classical kernels and the amplitude encoding}\\[0.4ex]
+\begin{tabular}{lrrrr}
+\toprule
+Dataset & RBF (def.) & Linear & Poly-2 (tuned) & Amplitude-F \\
+\midrule
+banknote & 0.999 & 0.986 & 0.931 & 0.931 \\
+blood transf. & 0.773 & 0.760 & 0.774 & 0.772 \\
+breast cancer & 0.957 & \textbf{0.959} & 0.942 & 0.943 \\
+circles & 0.992 & 0.514 & 0.927 & 0.925 \\
+digits 1/7 & 0.999 & \textbf{1.000} & 0.981 & 0.981 \\
+digits 3/8 & 0.968 & 0.949 & 0.859 & 0.857 \\
+digits 4/9 & \textbf{0.999} & 0.988 & 0.970 & 0.968 \\
+Haberman & 0.734 & \textbf{0.735} & 0.724 & 0.727 \\
+ILPD & \textbf{0.714} & \textbf{0.714} & \textbf{0.714} & \textbf{0.714} \\
+ionosphere & 0.883 & 0.869 & 0.798 & 0.775 \\
+iris & \textbf{0.960} & 0.953 & 0.820 & 0.830 \\
+moons & 0.980 & 0.869 & 0.925 & 0.921 \\
+Pima & \textbf{0.740} & 0.737 & 0.715 & 0.718 \\
+sonar & \textbf{0.817} & 0.753 & 0.666 & 0.668 \\
+spambase & 0.862 & 0.870 & 0.869 & 0.867 \\
+wine & 0.963 & 0.963 & 0.929 & 0.929 \\
+\midrule
+Mean & 0.896 & 0.851 & 0.846 & 0.845 \\
+\bottomrule
+\end{tabular}
+\end{table}

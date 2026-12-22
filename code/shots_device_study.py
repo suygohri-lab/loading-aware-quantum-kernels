@@ -39,7 +39,8 @@ from sklearn.svm import SVC
 
 from datasets_cv import BASE_SEED, load_full, preprocess, resamples
 from extended_study import S_WIDE, corrected
-from gram_spread import tune
+from gram_spread import tune, tune_metric
+from sklearn.metrics import balanced_accuracy_score
 from qkcommon import KINDS, bloch, embed_circuit, fidelity_gram, projected_gamma, projected_gram, states
 
 SHOTS = [100, 1000, 10000]
@@ -72,7 +73,12 @@ def ideal_models(Xtr, Xte, ytr, seed, s_values=S_WIDE):
 
 
 def acc_of(Ktr, Kte, C, ytr, yte):
-    return float(SVC(kernel="precomputed", C=C).fit(Ktr, ytr).score(Kte, yte))
+    """Test score of an SVM on precomputed Grams: plain accuracy, or balanced accuracy when QK_METRIC=bacc
+    (the same metric that tune() uses to select s and C)."""
+    pred = SVC(kernel="precomputed", C=C).fit(Ktr, ytr).predict(Kte)
+    if tune_metric() == "bacc":
+        return float(balanced_accuracy_score(yte, pred))
+    return float(np.mean(pred == yte))
 
 
 def psd_clip(A):
@@ -92,7 +98,7 @@ def gram_err(Kh, K):
 
 
 # --------------------------------------------------------------------------- PART 1
-def shots_job(name, ri, Xtr_raw, Xte_raw, ytr, yte):
+def shots_job(name, ri, Xtr_raw, Xte_raw, ytr, yte, shots=None):
     Xtr, Xte = preprocess(Xtr_raw, Xte_raw)
     ntr = len(ytr)
     seed = BASE_SEED + ri
@@ -102,7 +108,7 @@ def shots_job(name, ri, Xtr_raw, Xte_raw, ytr, yte):
     for kname, m in models.items():
         K = m["K"]
         acc0 = acc_of(K[:ntr, :ntr], K[ntr:, :ntr], m["C"], ytr, yte)
-        for N in SHOTS:
+        for N in (shots or SHOTS):
             if m["cons"] == "fidelity":
                 Ktr = psd_clip(sym_from_triu(ntr, rng.binomial(N, np.clip(K[:ntr, :ntr][np.triu_indices(ntr, 1)], 0, 1)) / N))
                 Kte = rng.binomial(N, np.clip(K[ntr:, :ntr], 0, 1)) / N
@@ -355,6 +361,7 @@ def main():
     ap.add_argument("--n-train", type=int, default=40)
     ap.add_argument("--n-test", type=int, default=20)
     ap.add_argument("--device-shots", type=int, default=1000)
+    ap.add_argument("--shots", nargs="+", type=int, default=SHOTS, help="shot counts for the shot study")
     ap.add_argument("--shot-datasets", nargs="+", default=SHOT_DATASETS)
     ap.add_argument("--backends", nargs="+", default=BACKENDS)
     ap.add_argument("--device-datasets", nargs="+", default=DEVICE_DATASETS)
@@ -374,7 +381,7 @@ def main():
     if a.part in ("shots", "both"):
         jobs = [j for d in a.shot_datasets for j in get_splits(d, a.R)]
         t0 = time.time()
-        res = Parallel(n_jobs=a.n_jobs, verbose=5 if a.n_jobs != 1 else 0)(delayed(shots_job)(*j) for j in jobs)
+        res = Parallel(n_jobs=a.n_jobs, verbose=5 if a.n_jobs != 1 else 0)(delayed(shots_job)(*j, shots=a.shots) for j in jobs)
         cells = pd.DataFrame([r for rs in res for r in rs])
         cells.to_csv(out / "shots_cells.csv", index=False)
         cells["loss"] = cells.acc_ideal - cells.acc_shots
@@ -384,7 +391,7 @@ def main():
         summ.to_csv(out / "shots_summary.csv", index=False)
         pt = paired_table(cells, "acc_shots", ["shots"], ratio, "shots")
         pt.to_csv(out / "shots_paired.csv", index=False)
-        lines += [f"PART 1 SHOTS: {len(set(cells.dataset))} datasets x {a.R} resamples, N in {SHOTS}; time {time.time() - t0:.0f}s",
+        lines += [f"PART 1 SHOTS: {len(set(cells.dataset))} datasets x {a.R} resamples, N in {a.shots}; metric {tune_metric()}; time {time.time() - t0:.0f}s",
                   "(loss = ideal accuracy - accuracy with shot-noisy Gram, hyper-parameters fixed from ideal tuning)", "",
                   summ.round(4).to_string(index=False), "",
                   "PAIRED LOSS DIFFERENCE vs ANGLE (pooled; positive = embedding loses more accuracy than angle)",

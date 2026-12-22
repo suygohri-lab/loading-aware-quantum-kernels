@@ -1,0 +1,79 @@
+[Parallel(n_jobs=10)]: Using backend LokyBackend with 10 concurrent workers.
+[Parallel(n_jobs=10)]: Done  52 tasks      | elapsed:  1.4min
+[Parallel(n_jobs=10)]: Done 142 tasks      | elapsed:  2.9min
+[Parallel(n_jobs=10)]: Done 268 tasks      | elapsed:  4.8min
+[Parallel(n_jobs=10)]: Done 430 tasks      | elapsed:  6.7min
+[Parallel(n_jobs=10)]: Done 628 tasks      | elapsed:  8.7min
+[Parallel(n_jobs=10)]: Done 862 tasks      | elapsed: 10.2min
+[Parallel(n_jobs=10)]: Done 1132 tasks      | elapsed: 13.4min
+[Parallel(n_jobs=10)]: Done 1438 tasks      | elapsed: 18.1min
+[Parallel(n_jobs=10)]: Done 1780 tasks      | elapsed: 23.6min
+[Parallel(n_jobs=10)]: Done 1920 out of 1920 | elapsed: 25.8min finished
+1920 jobs, tie rule middle
+Finer bandwidth search on engineered labels (labels of bandwidth_labels.py)
+
+COST of one tuned fidelity model (M = 100, 50 test points)
+search  bandwidths  circuits  factor_vs_coarse
+coarse          12     64400              1.00
+refine          16     84200              1.31
+  fine          36    183200              2.84
+oracle           1      9950              0.15
+
+PAIRED DIFFERENCES (pooled over datasets, 95% interval)
+                                   oracle - coarse            fine - coarse         refine - coarse            oracle - fine          oracle - refine
+labeller s_label n_qubits                                                                                                                            
+iqp      0.15    4         -0.069 [-0.082, -0.056]    -0.002 [-0.01, 0.006]  -0.002 [-0.007, 0.003]  -0.067 [-0.084, -0.051]   -0.067 [-0.08, -0.055]
+                 6         -0.057 [-0.075, -0.038]    0.004 [-0.006, 0.014]     0.0 [-0.008, 0.008]  -0.061 [-0.078, -0.043]  -0.057 [-0.075, -0.039]
+         0.30    4           0.003 [-0.009, 0.016]    0.002 [-0.006, 0.011]    0.001 [-0.01, 0.013]    0.001 [-0.007, 0.009]     0.002 [-0.006, 0.01]
+                 6          -0.008 [-0.019, 0.004]    0.003 [-0.006, 0.013]   0.002 [-0.008, 0.011]   -0.011 [-0.024, 0.002]   -0.009 [-0.022, 0.003]
+         0.70    4              0.011 [0.0, 0.021]     0.008 [0.001, 0.016]   0.009 [-0.001, 0.019]     0.002 [-0.005, 0.01]    0.002 [-0.004, 0.008]
+                 6            0.064 [0.051, 0.076]     0.039 [0.027, 0.051]    0.047 [0.031, 0.062]      0.024 [0.01, 0.039]     0.017 [0.001, 0.033]
+         1.00    4                  0.0 [0.0, 0.0]  -0.024 [-0.037, -0.012]  -0.002 [-0.006, 0.003]     0.024 [0.012, 0.037]    0.002 [-0.003, 0.006]
+                 6                  0.0 [0.0, 0.0]  -0.037 [-0.056, -0.018]   0.001 [-0.002, 0.004]     0.037 [0.018, 0.056]   -0.001 [-0.004, 0.002]
+zz       0.15    4             0.012 [0.005, 0.02]     0.009 [-0.001, 0.02]   0.007 [-0.003, 0.016]    0.003 [-0.004, 0.009]      0.006 [-0.0, 0.011]
+                 6            0.051 [0.036, 0.066]     0.046 [0.029, 0.063]     0.052 [0.034, 0.07]    0.005 [-0.003, 0.013]    -0.001 [-0.01, 0.007]
+         0.30    4            0.041 [0.027, 0.055]      0.03 [0.014, 0.046]     0.03 [0.016, 0.044]    0.011 [-0.001, 0.023]    0.011 [-0.004, 0.025]
+                 6            0.069 [0.044, 0.093]        0.06 [0.04, 0.08]     0.048 [0.026, 0.07]    0.009 [-0.009, 0.026]     0.021 [0.002, 0.039]
+         0.70    4            0.188 [0.152, 0.224]     0.092 [0.066, 0.117]    0.018 [0.001, 0.036]      0.096 [0.062, 0.13]     0.169 [0.135, 0.204]
+                 6            0.176 [0.133, 0.219]     0.078 [0.041, 0.115]   0.024 [-0.008, 0.057]      0.098 [0.06, 0.136]     0.152 [0.109, 0.195]
+         1.00    4           0.001 [-0.005, 0.007]   -0.094 [-0.127, -0.06]    -0.0 [-0.007, 0.007]     0.094 [0.061, 0.128]     0.001 [-0.008, 0.01]
+                 6           0.002 [-0.005, 0.009]  -0.087 [-0.121, -0.054]      -0.0 [-0.01, 0.01]        0.09 [0.06, 0.12]    0.002 [-0.009, 0.013]
+
+RECOVERY (pre-specified rule) AND ADVANTAGE AGAINST AN RBF KERNEL WITH THE SAME SEARCH
+labeller  s_label  n_qubits  oracle_minus_coarse  gap_detected  fine_gain  fine_recovers  fine_share  fine_adv_vs_rbf  fine_adv_detected  refine_gain  refine_recovers  refine_share  refine_adv_vs_rbf  refine_adv_detected  coarse_adv_vs_rbf  coarse_adv_detected
+     iqp     0.15         4               -0.069         False     -0.002          False         NaN           -0.007              False       -0.002            False           NaN             -0.007                False             -0.006                False
+     iqp     0.15         6               -0.057         False      0.004          False         NaN           -0.005              False        0.000            False           NaN             -0.008                False             -0.006                False
+     iqp     0.30         4                0.003         False      0.002          False         NaN           -0.003              False        0.001            False           NaN             -0.003                False             -0.008                False
+     iqp     0.30         6               -0.008         False      0.003          False         NaN            0.007              False        0.002            False           NaN              0.004                False              0.002                False
+     iqp     0.70         4                0.011          True      0.008           True        0.79            0.013               True        0.009            False          0.84              0.019                 True              0.010                False
+     iqp     0.70         6                0.064          True      0.039           True        0.62            0.093               True        0.047             True          0.73              0.099                 True              0.048                 True
+     iqp     1.00         4                0.000         False     -0.024          False         NaN            0.044               True       -0.002            False           NaN              0.066                 True              0.073                 True
+     iqp     1.00         6                0.000         False     -0.037          False         NaN            0.159               True        0.001            False           NaN              0.199                 True              0.200                 True
+      zz     0.15         4                0.012          True      0.009          False        0.77            0.043               True        0.007            False          0.55              0.042                 True              0.036                 True
+      zz     0.15         6                0.051          True      0.046           True        0.91            0.158               True        0.052             True          1.03              0.164                 True              0.114                 True
+      zz     0.30         4                0.041          True      0.030           True        0.73            0.083               True        0.030             True          0.73              0.079                 True              0.051                 True
+      zz     0.30         6                0.069          True      0.060           True        0.87            0.204               True        0.048             True          0.70              0.191                 True              0.143                 True
+      zz     0.70         4                0.188          True      0.092           True        0.49            0.097               True        0.018             True          0.10              0.029                False              0.010                False
+      zz     0.70         6                0.176          True      0.078           True        0.44            0.102               True        0.024            False          0.14              0.043                 True              0.018                False
+      zz     1.00         4                0.001         False     -0.094          False         NaN            0.066               True       -0.000            False           NaN              0.157                 True              0.165                 True
+      zz     1.00         6                0.002         False     -0.087          False         NaN            0.102               True       -0.000            False           NaN              0.184                 True              0.178                 True
+
+MEDIAN CHOSEN BANDWIDTH
+model                      coarse   fine  refine
+labeller s_label n_qubits                       
+iqp      0.15    4           0.50  0.466   0.500
+                 6           0.25  0.367   0.391
+         0.30    4           0.50  0.367   0.400
+                 6           0.50  0.367   0.400
+         0.70    4           0.50  0.748   0.625
+                 6           0.50  0.748   0.625
+         1.00    4           1.00  0.948   1.000
+                 6           1.00  0.948   1.000
+zz       0.15    4           0.10  0.142   0.156
+                 6           0.10  0.142   0.156
+         0.30    4           0.25  0.290   0.312
+                 6           0.25  0.290   0.312
+         0.70    4           0.50  0.748   0.625
+                 6           0.50  0.748   0.640
+         1.00    4           1.00  0.948   1.000
+                 6           1.00  0.948   1.000

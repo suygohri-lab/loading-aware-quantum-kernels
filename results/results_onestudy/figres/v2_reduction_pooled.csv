@@ -1,0 +1,27 @@
+setting,scope,n_datasets,datasets,mean,lo,hi,noninferior,lower,median_gate_saving
+"no dimension reduction, kmeans 0.25 of points",all datasets,6,breast_cancer digits38 synth_r16 synth_r4 synth_r64 wine,-0.020743371029901668,-0.03280634583999232,-0.008680396219811018,False,True,10.436143332776247
+"no dimension reduction, kmeans 0.25 of points",real datasets,3,breast_cancer wine digits38,-0.009235673683734954,-0.018421460971548717,-4.988639592119065e-05,True,True,10.418241303331774
+"no dimension reduction, kmeans 0.5 of points",all datasets,6,breast_cancer digits38 synth_r16 synth_r4 synth_r64 wine,-0.008961942719529733,-0.017491387075094008,-0.0004324983639654584,True,True,3.3914382828244
+"no dimension reduction, kmeans 0.5 of points",real datasets,3,breast_cancer wine digits38,-0.0029740991142731526,-0.010265117462818985,0.00431691923427268,True,False,3.396695474236455
+"no dimension reduction, uniform 0.25 of points",all datasets,6,breast_cancer digits38 synth_r16 synth_r4 synth_r64 wine,-0.03452171128298881,-0.04766972014881755,-0.021373702417160072,False,True,10.436143332776247
+"no dimension reduction, uniform 0.25 of points",real datasets,3,breast_cancer wine digits38,-0.023421627694182746,-0.03942166406805541,-0.007421591320310082,False,True,10.418241303331774
+"no dimension reduction, uniform 0.5 of points",all datasets,6,breast_cancer digits38 synth_r16 synth_r4 synth_r64 wine,-0.010124828943882926,-0.02008785831722756,-0.0001617995705382909,False,True,3.3914382828244
+"no dimension reduction, uniform 0.5 of points",real datasets,3,breast_cancer wine digits38,-0.009621452759560735,-0.022886893454172316,0.003643987935050849,False,False,3.396695474236455
+pca k=16,all datasets,5,breast_cancer digits38 synth_r16 synth_r4 synth_r64,-0.02771256352318909,-0.041946537896180254,-0.013478589150197923,False,True,5.1818181818181825
+pca k=16,real datasets,2,breast_cancer digits38,-0.01376698573104966,-0.029368366046165224,0.0018343945840659046,False,False,3.7727272727272734
+pca k=32,all datasets,4,digits38 synth_r16 synth_r4 synth_r64,-0.033084499285544196,-0.047471047750056033,-0.018697950821032358,False,True,2.1923076923076925
+"pca k=32, kmeans 0.25 of points",all datasets,4,digits38 synth_r16 synth_r4 synth_r64,-0.06438854406472441,-0.08894961957844771,-0.039827468551001104,False,True,22.918484063330038
+"pca k=32, kmeans 0.5 of points",all datasets,4,digits38 synth_r16 synth_r4 synth_r64,-0.051065194920748326,-0.06573049855015162,-0.03639989129134504,False,True,7.435076235422724
+"pca k=32, uniform 0.25 of points",all datasets,4,digits38 synth_r16 synth_r4 synth_r64,-0.07125904563917333,-0.08978017058592752,-0.05273792069241914,False,True,22.918484063330038
+"pca k=32, uniform 0.5 of points",all datasets,4,digits38 synth_r16 synth_r4 synth_r64,-0.0480353515056495,-0.06072250699569648,-0.03534819601560252,False,True,7.435076235422724
+pca k=4,all datasets,2,breast_cancer wine,-0.030961657335543152,-0.061798198397332596,-0.00012511627375370524,False,True,18.5
+pca k=4,real datasets,2,breast_cancer wine,-0.030961657335543152,-0.061798198397332596,-0.00012511627375370524,False,True,18.5
+pca k=8,all datasets,6,breast_cancer digits38 synth_r16 synth_r4 synth_r64 wine,-0.03320608733486212,-0.049163694156981255,-0.017248480512742987,False,True,14.25
+pca k=8,real datasets,3,breast_cancer wine digits38,-0.00997093535348492,-0.02832439876575877,0.008382528058788927,False,False,6.5
+randproj k=16,all datasets,5,breast_cancer digits38 synth_r16 synth_r4 synth_r64,-0.12471617600111307,-0.1515845067142142,-0.09784784528801194,False,True,5.1818181818181825
+randproj k=16,real datasets,2,breast_cancer digits38,-0.03379204256688528,-0.05712904909447719,-0.010455036039293372,False,True,3.7727272727272734
+randproj k=32,all datasets,4,digits38 synth_r16 synth_r4 synth_r64,-0.07383958399486648,-0.0960244858983186,-0.05165468209141436,False,True,2.1923076923076925
+randproj k=4,all datasets,2,breast_cancer wine,-0.17070594202239472,-0.238365171344335,-0.10304671270045447,False,True,18.5
+randproj k=4,real datasets,2,breast_cancer wine,-0.17070594202239472,-0.238365171344335,-0.10304671270045447,False,True,18.5
+randproj k=8,all datasets,6,breast_cancer digits38 synth_r16 synth_r4 synth_r64 wine,-0.1679192901575835,-0.19561870141210683,-0.14021987890306017,False,True,14.25
+randproj k=8,real datasets,3,breast_cancer wine digits38,-0.07861635809294479,-0.10950148800050999,-0.04773122818537959,False,True,6.5

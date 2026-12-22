@@ -1,0 +1,52 @@
+
+$ C:\Users\ASUS\AppData\Local\Programs\Python\Python313\python.exe fixed_bandwidth_study.py --out C:\Users\ASUS\Desktop\Data-Loading Cost\code\results_onestudy\main --datasets moons circles breast_cancer iris wine digits38 digits17 digits49 ionosphere sonar banknote pima blood haberman ilpd spambase pneumonia breast_us ecg200 forda --n-jobs 8
+[Parallel(n_jobs=8)]: Using backend LokyBackend with 8 concurrent workers.
+[Parallel(n_jobs=8)]: Done   2 tasks      | elapsed:    4.6s
+[Parallel(n_jobs=8)]: Done  56 tasks      | elapsed:    9.4s
+[Parallel(n_jobs=8)]: Done 146 tasks      | elapsed:   13.9s
+[Parallel(n_jobs=8)]: Done 272 tasks      | elapsed:   23.7s
+[Parallel(n_jobs=8)]: Done 400 out of 400 | elapsed:   36.6s finished
+[Parallel(n_jobs=8)]: Using backend LokyBackend with 8 concurrent workers.
+[Parallel(n_jobs=8)]: Done   2 tasks      | elapsed:    0.0s
+[Parallel(n_jobs=8)]: Done  78 tasks      | elapsed:   21.5s
+[Parallel(n_jobs=8)]: Done 120 out of 120 | elapsed:   38.1s finished
+compute time 75s
+FIXED-BANDWIDTH REFERENCE (s = 1, only C tuned): 20 datasets, 400 splits, time 76s
+
+SELECTION METRIC bacc; REPORTED METRIC test_bacc
+
+MEAN TEST SCORE, fixed vs tuned (mean over all splits) and POOLED GAIN (tuned - fixed)
+         kernel  fixed_mean  tuned_mean    mean      lo     hi      p
+ angle/fidelity      0.8295      0.8315  0.0020 -0.0033 0.0073 0.4498
+angle/projected      0.8323      0.8315 -0.0008 -0.0062 0.0045 0.7522
+   iqp/fidelity      0.8132      0.8313  0.0181  0.0091 0.0271 0.0005
+  iqp/projected      0.7860      0.8299  0.0439  0.0303 0.0576 0.0000
+    zz/fidelity      0.7167      0.8302  0.1135  0.1002 0.1268 0.0000
+   zz/projected      0.6422      0.8222  0.1799  0.1621 0.1977 0.0000
+
+FIXED-BANDWIDTH KERNEL MINUS TUNED RBF (pooled)
+                                 kernel    mean      lo      hi      p  equivalent_95ci
+ angle/fidelity [fixed s=1] - tuned RBF -0.0065 -0.0182  0.0051 0.2541             True
+angle/projected [fixed s=1] - tuned RBF -0.0037 -0.0128  0.0054 0.4039             True
+   iqp/fidelity [fixed s=1] - tuned RBF -0.0229 -0.0335 -0.0123 0.0002            False
+  iqp/projected [fixed s=1] - tuned RBF -0.0500 -0.0657 -0.0343 0.0000            False
+    zz/fidelity [fixed s=1] - tuned RBF -0.1193 -0.1373 -0.1014 0.0000            False
+   zz/projected [fixed s=1] - tuned RBF -0.1938 -0.2097 -0.1779 0.0000            False
+
+OFF-DIAGONAL OF THE FIDELITY GRAM AT s = 1 (training block)
+ n  kind  offdiag_mean  offdiag_sd   haar  cells
+ 4 angle        0.5975      0.2465 0.0588     24
+ 4   iqp        0.2303      0.2081 0.0588     24
+ 4    zz        0.0930      0.1051 0.0588     24
+ 6 angle        0.5281      0.2431 0.0154     24
+ 6   iqp        0.0953      0.1122 0.0154     24
+ 6    zz        0.0258      0.0400 0.0154     24
+ 8 angle        0.4733      0.2345 0.0039     24
+ 8   iqp        0.0488      0.0672 0.0039     24
+ 8    zz        0.0081      0.0182 0.0039     24
+10 angle        0.4319      0.2272 0.0010     24
+10   iqp        0.0274      0.0438 0.0010     24
+10    zz        0.0033      0.0114 0.0010     24
+12 angle        0.3880      0.2183 0.0002     24
+12   iqp        0.0152      0.0284 0.0002     24
+12    zz        0.0017      0.0082 0.0002     24

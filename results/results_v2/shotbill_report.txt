@@ -1,0 +1,31 @@
+Loading bill at an accuracy-preserving shot count (rule: upper bound of pooled loss < 0.02)
+
+POOLED LOSS acc_ideal - acc_shots (corrected resampled t, 95% interval)
+ kernel  shots  datasets  resamples  loss_mean  loss_lo  loss_hi  preserving
+Angle-F    100         6         10     0.0689   0.0406   0.0972       False
+Angle-F   1000         6         10     0.0253   0.0132   0.0374       False
+Angle-F  10000         6         10     0.0059   0.0005   0.0112        True
+Angle-P    100         6         10     0.0708   0.0450   0.0965       False
+Angle-P   1000         6         10     0.0268   0.0039   0.0497       False
+Angle-P  10000         6         10     0.0061  -0.0029   0.0152        True
+  IQP-F    100         6         10     0.0952   0.0641   0.1264       False
+  IQP-F   1000         6         10     0.0391   0.0114   0.0667       False
+  IQP-F  10000         6         10     0.0068  -0.0035   0.0171        True
+  IQP-P    100         6         10     0.0982   0.0593   0.1370       False
+  IQP-P   1000         6         10     0.0216   0.0068   0.0364       False
+  IQP-P  10000         6         10    -0.0025  -0.0107   0.0057        True
+   ZZ-F    100         6         10     0.0951   0.0628   0.1274       False
+   ZZ-F   1000         6         10     0.0359   0.0145   0.0574       False
+   ZZ-F  10000         6         10     0.0170   0.0072   0.0267       False
+   ZZ-P    100         6         10     0.1848   0.1415   0.2281       False
+   ZZ-P   1000         6         10     0.0677   0.0258   0.1095       False
+   ZZ-P  10000         6         10     0.0234   0.0092   0.0376       False
+
+BILL (M = 100, 50 test points, 12 bandwidths)
+ kernel  shots_rule  shots_matched                                bound  shot_factor  circuits_model  twoq_per_circuit  circuit_executions_rule  circuit_executions_matched  twoq_executions_rule  twoq_executions_matched
+Angle-F        17.0          10000 upper bound (between 1000 and 10000)   588.235294         64400.0               0.0                1094800.0                 644000000.0                   0.0             0.000000e+00
+Angle-P       100.0          10000 upper bound (between 1000 and 10000)   100.000000          3750.0               0.0                 375000.0                  37500000.0                   0.0             0.000000e+00
+  IQP-F        58.5          10000 upper bound (between 1000 and 10000)   170.940171         64400.0              64.0                3767400.0                 644000000.0           241113600.0             4.121600e+10
+  IQP-P       200.0          10000 upper bound (between 1000 and 10000)    50.000000          3750.0              33.0                 750000.0                  37500000.0            24750000.0             1.237500e+09
+   ZZ-F        14.0          10000                lower bound (> 10000)   714.285714         64400.0              64.0                 901600.0                 644000000.0            57702400.0             4.121600e+10
+   ZZ-P       400.0          10000                lower bound (> 10000)    25.000000          3750.0              33.0                1500000.0                  37500000.0            49500000.0             1.237500e+09

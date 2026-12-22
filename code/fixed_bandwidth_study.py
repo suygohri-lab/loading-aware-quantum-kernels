@@ -80,11 +80,12 @@ def main():
     ap.add_argument("--conc-resamples", type=int, default=3)
     ap.add_argument("--csv-dir", default=None)
     ap.add_argument("--cache", default="data_cache")
+    ap.add_argument("--datasets", nargs="+", default=list(ALL_DATASETS))
     ap.add_argument("--quick", action="store_true")
     a = ap.parse_args()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    names = ALL_DATASETS
+    names = list(a.datasets)
     ns = NS
     if a.quick:
         names, ns, a.folds, a.repeats, a.conc_resamples = names[:3], [4, 6], 2, 1, 1
@@ -137,12 +138,15 @@ def main():
                                          haar=("haar", "first"), cells=("dataset", "size")).reset_index()
     cc.to_csv(out / "fb_concentration.csv", index=False)
 
-    acc = gdf[(gdf.metric == "test_acc") & (gdf.dataset == "POOLED") & ~gdf.kernel.str.contains("fixed")]
-    vs = gdf[(gdf.metric == "test_acc") & (gdf.dataset == "POOLED") & gdf.kernel.str.contains("fixed")]
+    from gram_spread import tune_metric
+    _m = "test_bacc" if tune_metric() == "bacc" else "test_acc"
+    acc = gdf[(gdf.metric == _m) & (gdf.dataset == "POOLED") & ~gdf.kernel.str.contains("fixed")]
+    vs = gdf[(gdf.metric == _m) & (gdf.dataset == "POOLED") & gdf.kernel.str.contains("fixed")]
     lines = [f"FIXED-BANDWIDTH REFERENCE (s = 1, only C tuned): {len(names)} datasets, {len(jobs)} splits, time {time.time() - t0:.0f}s", "",
-             "MEAN TEST ACCURACY, fixed vs tuned (mean over all splits) and POOLED GAIN (tuned - fixed), accuracy",
+             f"SELECTION METRIC {tune_metric()}; REPORTED METRIC {_m}", "",
+             "MEAN TEST SCORE, fixed vs tuned (mean over all splits) and POOLED GAIN (tuned - fixed)",
              acc[["kernel", "fixed_mean", "tuned_mean", "mean", "lo", "hi", "p"]].round(4).to_string(index=False), "",
-             "FIXED-BANDWIDTH KERNEL MINUS TUNED RBF (pooled, accuracy)",
+             "FIXED-BANDWIDTH KERNEL MINUS TUNED RBF (pooled)",
              vs[["kernel", "mean", "lo", "hi", "p", "equivalent_95ci"]].round(4).to_string(index=False), "",
              "OFF-DIAGONAL OF THE FIDELITY GRAM AT s = 1 (training block)", cc.round(4).to_string(index=False)]
     (out / "fb_report.txt").write_text("\n".join(lines) + "\n")

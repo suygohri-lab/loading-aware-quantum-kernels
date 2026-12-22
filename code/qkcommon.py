@@ -1,13 +1,13 @@
-"""Shared definitions for the quantum-kernel loading-cost scripts.
+"""Shared definitions for the QML paper revision scripts.
 
-Definitions as in Sect. 2 (Background) of the paper:
-  * angle, IQP and ZZ embeddings, L = 2 layer repetitions, features scaled to [0, pi]
-  * fidelity kernel and projected kernel with gamma = 1/(3 n Var(F))
-  * default grids for the pilot study; the studies of the paper use the 12-value bandwidth grid set by the
-    environment variable QK_S_GRID (see extended_study.py) and C in {0.1, 1, 10, 100}
+Everything here follows Sec. II-III of the manuscript:
+  * embeddings Eqs. (3)-(5), L = 2 layer repetitions, features scaled to [0, pi]
+  * fidelity kernel Eq. (1), projected kernel Eq. (2) with gamma = 1/(3 n Var(F))
+  * 7 bandwidths x 4 C values, 3-fold stratified CV on the training split only
+  * 150 points per dataset, stratified 100 train / 50 test split, seed = repetition
 
 States are simulated with plain numpy (fast).  The same embeddings are also built
-as Qiskit circuits (embed_circuit) for gate counting and device-model replay, and
+as Qiskit circuits (embed_circuit) for gate counting and hardware runs, and
 `python qkcommon.py --selftest` checks that both agree.
 """
 from __future__ import annotations

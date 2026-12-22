@@ -1,10 +1,10 @@
-"""Joint accuracy-vs-cost frontier for all tested kernels.
+"""Joint accuracy-vs-cost frontier for all tested kernels (Roadmap step 1).
 
-Inputs (all produced by this package):
+Inputs (all produced by this package or by the original paper run):
   results/gate_counts.csv        from gate_counts.py        (two-qubit gates per circuit)
   results/circuits_per_gram.csv  from gate_counts.py        (circuits per train+test Gram)
-  results/mds_shots.csv          from multi_dataset_study.py --diagnostics (shots per circuit, per rule)
-  results/mds_cells.csv          from multi_dataset_study.py (test accuracy of every model)
+  results/shots.csv              from gram_spread.py        (shots per circuit, per rule)
+  <paper supplement>/tab_accuracy_tuned.csv                 (published mean tuned accuracies)
 
 Cost definition (stated once, used everywhere):
   circuit executions per Gram = circuits per Gram x shots per circuit
@@ -15,11 +15,12 @@ Cost definition (stated once, used everywhere):
   search repetitions (x84 for every model alike), compilation time, classical post-processing.
 
 Usage:
-  python cost_frontier.py --results results --acc-source mds --shots-file mds_shots.csv
+  python cost_frontier.py --results results --paper-supplement "C:/Users/ASUS/Downloads/qml_paper_package/paper/supplement"
 """
 from __future__ import annotations
 
 import argparse
+import re
 from pathlib import Path
 
 import matplotlib
@@ -31,15 +32,26 @@ import pandas as pd
 
 NAMES = {"angle/fidelity": "Angle-F", "angle/projected": "Angle-P", "iqp/fidelity": "IQP-F",
          "iqp/projected": "IQP-P", "zz/fidelity": "ZZ-F", "zz/projected": "ZZ-P"}
+PAPER_KERNELS = {"Angle-F": "angle/fidelity", "Angle-P": "angle/projected", "IQP-F": "iqp/fidelity",
+                 "IQP-P": "iqp/projected", "ZZ-F": "zz/fidelity", "ZZ-P": "zz/projected",
+                 "RBF (tuned)": "classical/rbf", "Linear": "classical/linear"}
+
+
+def first_float(x):
+    m = re.search(r"-?\d+\.\d+", str(x))
+    return float(m.group()) if m else np.nan
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--results", default="results")
+    ap.add_argument("--paper-supplement", default=None, help="only needed with --acc-source paper")
     ap.add_argument("--shots-file", default="shots.csv",
                     help="shots per circuit, long format: shots.csv (six-dataset gram_spread.py run) or mds_shots.csv "
                          "(16-dataset run of multi_dataset_study.py --diagnostics, same cells as the accuracy)")
     ap.add_argument("--n", type=int, default=4, help="qubits / features of the main study")
-    ap.add_argument("--acc-source", default="mds", choices=["rerun", "mds"],
-                    help="mds = mean test accuracy in <results>/mds_cells.csv; rerun = mean test accuracy in <results>/cells.csv")
+    ap.add_argument("--acc-source", default="paper", choices=["paper", "rerun", "mds"],
+                    help="paper = published tab_accuracy_tuned.csv; rerun = mean test accuracy in <results>/cells.csv")
     ap.add_argument("--mode", default="routed", choices=["routed", "all_to_all"])
     ap.add_argument("--opt-level", type=int, default=3)
     ap.add_argument("--rule", default="spread", choices=["spread", "fixed"])
@@ -52,7 +64,13 @@ def main():
     gc = pd.read_csv(res / "gate_counts.csv")
     cg = pd.read_csv(res / "circuits_per_gram.csv").set_index("construction")
     sh = pd.read_csv(res / a.shots_file)
-    if a.acc_source == "rerun":
+    if a.acc_source == "paper":
+        if not a.paper_supplement:
+            raise SystemExit("--acc-source paper needs --paper-supplement")
+        acc = pd.read_csv(Path(a.paper_supplement) / "tab_accuracy_tuned.csv")
+        acc["k"] = acc["Kernel"].map(PAPER_KERNELS)
+        acc_mean = acc.dropna(subset=["k"]).set_index("k")["Mean"].apply(first_float)
+    elif a.acc_source == "rerun":
         acc_mean = pd.read_csv(res / "cells.csv").groupby("kernel").test_acc.mean()
     elif a.acc_source == "mds":  # larger study: mean over datasets of the per-dataset mean test accuracy
         acc_mean = pd.read_csv(res / "mds_cells.csv").groupby(["dataset", "kernel"]).test_acc.mean().groupby("kernel").mean()

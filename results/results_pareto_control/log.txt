@@ -1,0 +1,7 @@
+240 resamples
+[Parallel(n_jobs=8)]: Using backend LokyBackend with 8 concurrent workers.
+[Parallel(n_jobs=8)]: Done   2 tasks      | elapsed:  3.4min
+[Parallel(n_jobs=8)]: Done  56 tasks      | elapsed: 22.3min
+[Parallel(n_jobs=8)]: Done 146 tasks      | elapsed: 47.8min
+[Parallel(n_jobs=8)]: Done 240 out of 240 | elapsed: 79.6min finished
+done in 79.6 min -> results_pareto_control\pc_report.txt

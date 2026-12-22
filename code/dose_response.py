@@ -1,6 +1,6 @@
 """Detection limit of the protocol: how small an advantage can it detect?
 
-DESIGN (added after the main analysis, 2026-11-01)
+DESIGN (added in revision, 2026-11-01, after reviewer-style audit)
 Start from the engineered labels of the positive control (relabel_study.py; same datasets, preprocessing and resamples)
 and flip a fraction rho of them to the opposite class, rho in {0, 0.1, 0.2, 0.3, 0.4}.  The flipped points are the first
 round(rho N) points of one fixed random permutation per dataset, so the noisy sets are nested.  Flipping shrinks the

@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering
+\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.15}
+\caption{Stored calibration snapshots used by the device-model replay (medians over the device). These are fake-backend snapshots shipped with \texttt{qiskit-ibm-runtime}; no job was sent to a real device.}
+\label{tab:calib}
+\begin{tabular}{lrllrrrr}
+\toprule
+Backend & Qubits & Snapshot & 2q gate & $T_1$ ($\mu$s) & $T_2$ ($\mu$s) & Readout err. (\%) & 2q err. (\%) \\
+\midrule
+FakeFez & 156 & 2025-02-26 & cz & 145 & 88 & 0.76 & 0.38 \\
+FakeSherbrooke & 127 & 2025-02-26 & ecr & 278 & 170 & 1.98 & 0.75 \\
+FakeCusco & 127 & 2025-02-26 & ecr & 131 & 80 & 6.03 & 2.17 \\
+\bottomrule
+\end{tabular}
+\end{table}

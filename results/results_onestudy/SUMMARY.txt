@@ -1,0 +1,16 @@
+ONE-STUDY RERUN (selection by balanced accuracy)
+started 2026-12-21 22:05, last update 2026-12-22 04:46
+ALL STEPS FINISHED; total 6.7 h
+
+main       OK         31.1 min   results_onestudy\main
+fixed      OK          1.3 min   results_onestudy\main
+amp        OK          8.3 min   results_onestudy\amp
+graph      OK         27.3 min   results_onestudy\graph
+dense      OK          6.1 min   results_onestudy\dense
+reduce     OK          9.1 min   results_onestudy\reduce
+reup       OK         23.1 min   results_onestudy\reup
+reupc      OK         23.2 min   results_onestudy\reupc
+pls        OK         44.9 min   results_onestudy\pls
+datasize   OK          6.3 min   results_onestudy\datasize
+qubits     OK        149.4 min   results_onestudy\qubits
+gdevice    OK         63.3 min   results_onestudy\gdevice

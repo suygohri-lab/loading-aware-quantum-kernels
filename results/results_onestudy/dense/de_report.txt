@@ -1,0 +1,118 @@
+Dense encoding / re-uploading study.  tie rule = middle, grid = [0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0]
+datasets: breast_cancer, breast_us, digits17, digits38, digits49, ecg200, forda, ilpd, ionosphere, pima, pneumonia, sonar, spambase, wine; resamples per dataset: {'breast_cancer': 20, 'breast_us': 20, 'digits17': 20, 'digits38': 20, 'digits49': 20, 'ecg200': 20, 'forda': 20, 'ilpd': 20, 'ionosphere': 20, 'pima': 20, 'pneumonia': 20, 'sonar': 20, 'spambase': 20, 'wine': 20}; run time 5.9 min
+
+POOLED PAIRED DIFFERENCES (model - reference; corrected resampled t, 95% CI; margin 0.02)
+   metric         model     reference  n_resamples    mean      lo      hi      p  noninferior  equivalent_95ci
+ test_acc      q_dense4      q_angle4           20  0.0116  0.0019  0.0212 0.0217         True            False
+ test_acc       q_reup4      q_angle4           20  0.0139  0.0055  0.0224 0.0027         True            False
+ test_acc q_reup4_noent      q_angle4           20  0.0134  0.0038  0.0230 0.0090         True            False
+ test_acc      q_dense4          rbf8           20 -0.0092 -0.0236  0.0051 0.1936        False            False
+ test_acc       q_reup4          rbf8           20 -0.0069 -0.0199  0.0061 0.2827         True             True
+ test_acc q_reup4_noent          rbf8           20 -0.0074 -0.0203  0.0055 0.2457        False            False
+ test_acc       q_reup4 q_reup4_noent           20  0.0005 -0.0065  0.0075 0.8814         True             True
+ test_acc       q_reup4      q_dense4           20  0.0024 -0.0064  0.0111 0.5811         True             True
+ test_acc      q_angle8          rbf8           20 -0.0056 -0.0144  0.0033 0.2033         True             True
+ test_acc      q_angle4          rbf4           20 -0.0013 -0.0119  0.0093 0.8015         True             True
+ test_acc          rbf8          rbf4           20  0.0195  0.0056  0.0334 0.0084         True            False
+ test_acc       rbf_all          rbf4           20  0.0353  0.0232  0.0474 0.0000         True            False
+ test_acc      q_dense4      q_angle8           20 -0.0037 -0.0163  0.0090 0.5517         True             True
+ test_acc       q_reup4      q_angle8           20 -0.0013 -0.0136  0.0110 0.8265         True             True
+test_bacc      q_dense4      q_angle4           20  0.0163  0.0064  0.0262 0.0028         True            False
+test_bacc       q_reup4      q_angle4           20  0.0208  0.0117  0.0300 0.0001         True            False
+test_bacc q_reup4_noent      q_angle4           20  0.0181  0.0074  0.0287 0.0021         True            False
+test_bacc      q_dense4          rbf8           20 -0.0155 -0.0310 -0.0001 0.0483        False            False
+test_bacc       q_reup4          rbf8           20 -0.0110 -0.0250  0.0030 0.1173        False            False
+test_bacc q_reup4_noent          rbf8           20 -0.0138 -0.0288  0.0012 0.0694        False            False
+test_bacc       q_reup4 q_reup4_noent           20  0.0028 -0.0054  0.0110 0.4845         True             True
+test_bacc       q_reup4      q_dense4           20  0.0045 -0.0050  0.0141 0.3327         True             True
+test_bacc      q_angle8          rbf8           20 -0.0061 -0.0165  0.0043 0.2320         True             True
+test_bacc      q_angle4          rbf4           20 -0.0090 -0.0220  0.0040 0.1640        False            False
+test_bacc          rbf8          rbf4           20  0.0229  0.0064  0.0393 0.0089         True            False
+test_bacc       rbf_all          rbf4           20  0.0410  0.0281  0.0539 0.0000         True            False
+test_bacc      q_dense4      q_angle8           20 -0.0094 -0.0234  0.0046 0.1750        False            False
+test_bacc       q_reup4      q_angle8           20 -0.0049 -0.0180  0.0082 0.4462         True             True
+  test_f1      q_dense4      q_angle4           20  0.0189  0.0089  0.0288 0.0008         True            False
+  test_f1       q_reup4      q_angle4           20  0.0228  0.0132  0.0325 0.0001         True            False
+  test_f1 q_reup4_noent      q_angle4           20  0.0205  0.0095  0.0315 0.0010         True            False
+  test_f1      q_dense4          rbf8           20 -0.0152 -0.0308  0.0003 0.0543        False            False
+  test_f1       q_reup4          rbf8           20 -0.0113 -0.0255  0.0030 0.1149        False            False
+  test_f1 q_reup4_noent          rbf8           20 -0.0136 -0.0287  0.0014 0.0738        False            False
+  test_f1       q_reup4 q_reup4_noent           20  0.0024 -0.0057  0.0104 0.5480         True             True
+  test_f1       q_reup4      q_dense4           20  0.0040 -0.0054  0.0133 0.3851         True             True
+  test_f1      q_angle8          rbf8           20 -0.0063 -0.0169  0.0042 0.2212         True             True
+  test_f1      q_angle4          rbf4           20 -0.0108 -0.0246  0.0031 0.1195        False            False
+  test_f1          rbf8          rbf4           20  0.0233  0.0073  0.0393 0.0065         True            False
+  test_f1       rbf_all          rbf4           20  0.0419  0.0289  0.0550 0.0000         True            False
+  test_f1      q_dense4      q_angle8           20 -0.0089 -0.0229  0.0051 0.1992        False            False
+  test_f1       q_reup4      q_angle8           20 -0.0049 -0.0181  0.0083 0.4459         True             True
+
+REDUCTION GAP: rbf_all - rbf4 = 0.0353 (pooled mean accuracy).  Share recovered by each model:
+               mean_acc  minus_rbf4  share_of_gap_recovered
+model                                                      
+q_angle4         0.8559     -0.0013                 -0.0366
+q_dense4         0.8675      0.0103                  0.2906
+q_reup4_noent    0.8693      0.0121                  0.3430
+q_reup4          0.8698      0.0126                  0.3573
+q_angle8         0.8711      0.0139                  0.3942
+rbf4             0.8572      0.0000                  0.0000
+rbf8             0.8767      0.0195                  0.5522
+rbf_all          0.8925      0.0353                  1.0000
+
+MEAN TEST ACCURACY PER DATASET
+model          q_angle4  q_dense4  q_reup4_noent  q_reup4  q_angle8  rbf4  rbf8  rbf_all
+dataset                                                                                 
+breast_cancer     0.959     0.973          0.973    0.973     0.977 0.955 0.974    0.967
+breast_us         0.727     0.746          0.755    0.750     0.757 0.719 0.768    0.804
+digits17          1.000     1.000          1.000    1.000     1.000 1.000 1.000    1.000
+digits38          0.970     0.986          0.975    0.985     0.979 0.972 0.983    0.999
+digits49          0.994     0.992          0.993    0.992     0.990 0.996 0.990    0.996
+ecg200            0.840     0.882          0.893    0.900     0.880 0.863 0.895    0.912
+forda             0.652     0.678          0.670    0.672     0.675 0.670 0.667    0.694
+ilpd              0.702     0.656          0.679    0.656     0.674 0.700 0.705    0.683
+ionosphere        0.887     0.899          0.897    0.903     0.925 0.880 0.904    0.932
+pima              0.716     0.777          0.773    0.784     0.788 0.727 0.789    0.789
+pneumonia         0.896     0.924          0.920    0.921     0.917 0.898 0.920    0.946
+sonar             0.817     0.791          0.798    0.805     0.781 0.805 0.819    0.882
+spambase          0.858     0.863          0.867    0.865     0.870 0.856 0.870    0.900
+wine              0.963     0.978          0.978    0.972     0.983 0.960 0.989    0.992
+
+COST: qubits, features loaded, two-qubit gates per embedding (fidelity circuit = 2x)
+               n_qubits  features_loaded  twoq_gates
+model                                               
+q_angle4            4.0              4.0         0.0
+q_dense4            4.0              8.0         0.0
+q_reup4_noent       4.0              8.0         0.0
+q_reup4             4.0              8.0         3.0
+q_angle8            8.0              8.0         0.0
+rbf4                0.0              4.0         0.0
+rbf8                0.0              8.0         0.0
+rbf_all             0.0            183.4         0.0
+
+GRAM CONCENTRATION (tuned training block) AND BANDWIDTH AT GRID EDGE (fraction of resamples)
+               offdiag_mean  offdiag_sd  at_lower_edge  at_upper_edge
+model                                                                
+q_angle4              0.643       0.173          0.000          0.004
+q_dense4              0.627       0.152          0.000          0.014
+q_reup4_noent         0.698       0.145          0.000          0.004
+q_reup4               0.652       0.151          0.000          0.007
+q_angle8              0.571       0.125          0.000          0.036
+rbf4                  0.495       0.157          0.000          0.064
+rbf8                  0.542       0.124          0.000          0.000
+rbf_all               0.450       0.135          0.000          0.000
+
+Dataset information
+      dataset  n_full  n_used  n_features  n_classes  majority_share status
+         pima     768     500           8          2        0.652000   used
+         ilpd     583     500          10          2        0.714000   used
+         wine     178     178          13          3        0.398876   used
+breast_cancer     569     500          30          2        0.628000   used
+   ionosphere     351     351          34          2        0.641026   used
+        sonar     208     208          60          2        0.533654   used
+     spambase    4601     500          57          2        0.606000   used
+     digits17     361     361          64          2        0.504155   used
+     digits38     357     357          64          2        0.512605   used
+     digits49     361     361          64          2        0.501385   used
+    pneumonia    5856     500         784          2        0.730000   used
+    breast_us     780     500         784          2        0.730000   used
+       ecg200     200     200          96          2        0.665000   used
+        forda    4921     500         500          2        0.514000   used

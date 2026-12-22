@@ -1,0 +1,18 @@
+
+$ C:\Users\ASUS\AppData\Local\Programs\Python\Python313\python.exe pls_reupload_study.py --out C:\Users\ASUS\Desktop\Data-Loading Cost\code\results_onestudy\pls --datasets pima ilpd wine breast_cancer ionosphere sonar spambase digits17 digits38 digits49 pneumonia breast_us ecg200 forda --n-jobs 8
+280 resamples; tie rule middle; grid [0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0]
+[Parallel(n_jobs=8)]: Using backend LokyBackend with 8 concurrent workers.
+[Parallel(n_jobs=8)]: Done   2 tasks      | elapsed:    7.9s
+[Parallel(n_jobs=8)]: Done  56 tasks      | elapsed:   33.3s
+[Parallel(n_jobs=8)]: Done 146 tasks      | elapsed: 16.4min
+[Parallel(n_jobs=8)]: Done 280 out of 280 | elapsed: 40.3min finished
+done in 40.3 min -> C:\Users\ASUS\Desktop\Data-Loading Cost\code\results_onestudy\pls\pr_report.txt
+
+$ C:\Users\ASUS\AppData\Local\Programs\Python\Python313\python.exe pls_reupload_metrics.py --results C:\Users\ASUS\Desktop\Data-Loading Cost\code\results_onestudy\pls --n-jobs 8
+280 resamples to refit
+[Parallel(n_jobs=8)]: Using backend LokyBackend with 8 concurrent workers.
+[Parallel(n_jobs=8)]: Done   2 tasks      | elapsed:   12.0s
+[Parallel(n_jobs=8)]: Done  56 tasks      | elapsed:  1.3min
+[Parallel(n_jobs=8)]: Done 146 tasks      | elapsed:  2.5min
+[Parallel(n_jobs=8)]: Done 280 out of 280 | elapsed:  4.2min finished
+reproduction mismatch 0.00%; done in 4.2 min -> C:\Users\ASUS\Desktop\Data-Loading Cost\code\results_onestudy\pls\pm_report.txt

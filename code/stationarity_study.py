@@ -96,7 +96,9 @@ def main():
     summ["median_s"] = cells.groupby(["kernel", "bandwidth"]).s.median()
     summ.to_csv(out / "stat_summary.csv")
 
-    acc = mds.pivot_table(index=["dataset", "resample"], columns="kernel", values="test_acc")
+    import os
+    _m = "test_bacc" if os.environ.get("QK_METRIC", "acc").strip().lower() == "bacc" and "test_bacc" in mds else "test_acc"
+    acc = mds.pivot_table(index=["dataset", "resample"], columns="kernel", values=_m)
     corr = []
     for k in sorted(cells.kernel.unique()):
         sub = cells[(cells.kernel == k) & (cells.bandwidth.isin(["tuned", "none"]))].set_index(["dataset", "resample"])

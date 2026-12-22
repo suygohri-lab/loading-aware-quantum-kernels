@@ -1,0 +1,11 @@
+Effective dimension (sum lambda)^2 / sum lambda^2, uncentred and centred, main-study training blocks (first resample)
+
+MEDIAN OVER DATASETS
+                n_train  s_star  eff_dim  eff_dim_centred  eff_dim_s1  eff_dim_centred_s1
+kernel                                                                                   
+angle/fidelity    387.0    0.50     1.44             3.93        2.76                4.82
+classical/rbf     387.0    0.38     1.68             4.09        7.41               10.08
+iqp/fidelity      387.0    0.25     1.16             3.87       12.89               18.68
+zz/fidelity       387.0    0.10     3.21             5.40       48.57               64.76
+
+check against rank_data.csv (uncentred, 48 rows): max |difference| = 1.35e-13

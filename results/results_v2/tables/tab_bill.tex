@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\scriptsize\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.15}
+\providecommand{\mstack}[1]{\begin{tabular}[c]{@{}c@{}}#1\end{tabular}}
+\caption{The loading bill of one tuned quantum-kernel model at the baseline ($n=4$, $M=100$ training and 50 test points, routed circuits at optimisation level 3, shot rule $c=2$). A tuned model builds the training block of the Gram matrix for each of the 12 bandwidths and the test block once; the factor in brackets is the increase over a single Gram matrix. Loads are circuits $\times$ shots; two-qubit (2q) gate executions are loads $\times$ gates per circuit.}
+\label{tab:bill}
+\begin{tabular}{lrrrrrr}
+\toprule
+Kernel & \mstack{2q gates\\per circuit} & \mstack{Circuits per\\Gram matrix} & \mstack{Circuits per\\tuned model} & \mstack{Shots per\\circuit} & Loads & \mstack{2q gate\\executions} \\
+\midrule
+Angle-F & 0 & 9\,950 & 64\,400 (6.5$\times$) & 17 & $1.09\times10^{6}$ & 0 \\
+Angle-P & 0 & 450 & 3\,750 (8.3$\times$) & 100 & $3.75\times10^{5}$ & 0 \\
+IQP-F & 64 & 9\,950 & 64\,400 (6.5$\times$) & 58.5 & $3.77\times10^{6}$ & $2.41\times10^{8}$ \\
+IQP-P & 33 & 450 & 3\,750 (8.3$\times$) & 200 & $7.50\times10^{5}$ & $2.48\times10^{7}$ \\
+ZZ-F & 64 & 9\,950 & 64\,400 (6.5$\times$) & 14 & $9.02\times10^{5}$ & $5.77\times10^{7}$ \\
+ZZ-P & 33 & 450 & 3\,750 (8.3$\times$) & 400 & $1.50\times10^{6}$ & $4.95\times10^{7}$ \\
+\bottomrule
+\end{tabular}
+\end{table}

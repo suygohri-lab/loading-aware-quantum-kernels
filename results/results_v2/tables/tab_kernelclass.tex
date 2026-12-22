@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\scriptsize\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.15}
+\providecommand{\mstack}[1]{\begin{tabular}[c]{@{}c@{}}#1\end{tabular}}
+\caption{Kernel class at the tuned and at the unscaled bandwidth. Stationarity index: median [quartiles] over the 320 main-study cells of $\mathrm{mean}|K(\mathbf{x},\mathbf{z})-K(\mathbf{x}+\mathbf{t},\mathbf{z}+\mathbf{t})|$ relative to the spread of $K$ (0: stationary). Effective dimension $(\sum\lambda)^2/\sum\lambda^2$ of the fidelity Gram matrix on the same main-study training blocks (median over datasets, 387 points, first resample) at $s^*$ and at $s=1$.}
+\label{tab:kernelclass}
+\begin{tabular}{lcccc}
+\toprule
+Kernel & \mstack{Stationarity index\\tuned $s^*$} & \mstack{Stationarity index\\$s=1$} & \mstack{Eff. dimension\\tuned $s^*$} & \mstack{Eff. dimension\\$s=1$} \\
+\midrule
+Angle-F & 0.00 [0.00, 0.00] & 0.00 [0.00, 0.00] & 1.4 & 2.8 \\
+Angle-P & 0.00 [0.00, 0.00] & 0.00 [0.00, 0.00] & -- & -- \\
+IQP-F & 0.17 [0.12, 0.20] & 0.53 [0.45, 0.62] & 1.2 & 12.9 \\
+IQP-P & 0.15 [0.10, 0.23] & 0.94 [0.81, 1.03] & -- & -- \\
+ZZ-F & 0.18 [0.12, 0.22] & 1.02 [0.88, 1.13] & 3.2 & 48.6 \\
+ZZ-P & 0.37 [0.06, 0.49] & 1.26 [1.19, 1.31] & -- & -- \\
+Amplitude-F & \multicolumn{2}{c}{0.24 (no bandwidth)} & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}

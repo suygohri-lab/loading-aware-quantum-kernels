@@ -1,0 +1,98 @@
+Positive control for the loading-aware search (balanced accuracy). run time 104.1 min
+
+Labels
+label       dataset   n  positive_share   g_label
+  G41 breast_cancer 500        0.500000 15.049241
+  G81 breast_cancer 500        0.500000 11.041999
+ IQP4 breast_cancer 500        0.500000 25.424443
+  G41    ionosphere 351        0.498575 26.322995
+  G81    ionosphere 351        0.498575 23.119100
+ IQP4    ionosphere 351        0.498575 20.778008
+  G41         sonar 208        0.500000 14.018752
+  G81         sonar 208        0.500000  6.163349
+ IQP4         sonar 208        0.500000 16.146976
+  G41      spambase 500        0.500000  2.914634
+  G81      spambase 500        0.500000  4.439940
+ IQP4      spambase 500        0.500000 37.872673
+
+ENDPOINTS (pooled over datasets; corrected t, 95% CI)
+label                          endpoint  model         reference    mean      lo     hi      p detected noninferior
+  G41                                E1 oracle          rbf_best  0.1308  0.1017 0.1599 0.0000     True        None
+  G41                                E2 q_best          rbf_best  0.0184 -0.0147 0.0515 0.2597    False        None
+  G41                                E3 q_knee          rbf_best  0.0128 -0.0179 0.0436 0.3939    False        None
+  G41                                E4   q_sh          rbf_best  0.0153 -0.0177 0.0483 0.3448    False        None
+  G41                                E5 q_knee            q_best -0.0056 -0.0146 0.0035 0.2127     None        True
+  G41                                E6 q_best           rbf_ext  0.0183 -0.0162 0.0527 0.2806    False        None
+  G41            structure share q_best q_best           n=4,B=1  0.6875     NaN    NaN    NaN      NaN         NaN
+  G41         exact-kernel share q_best q_best    landmarks=full  0.1000     NaN    NaN    NaN      NaN         NaN
+  G41            structure share q_knee q_knee           n=4,B=1  0.7875     NaN    NaN    NaN      NaN         NaN
+  G41         exact-kernel share q_knee q_knee    landmarks=full  0.0250     NaN    NaN    NaN      NaN         NaN
+  G41 share of oracle gain kept, q_best q_best oracle - rbf_best  0.1405     NaN    NaN    NaN      NaN         NaN
+  G41 share of oracle gain kept, q_knee q_knee oracle - rbf_best  0.0980     NaN    NaN    NaN      NaN         NaN
+  G81                                E1 oracle          rbf_best  0.1020  0.0722 0.1319 0.0000     True        None
+  G81                                E2 q_best          rbf_best  0.0293 -0.0017 0.0604 0.0625    False        None
+  G81                                E3 q_knee          rbf_best  0.0342  0.0123 0.0562 0.0040     True        None
+  G81                                E4   q_sh          rbf_best  0.0291 -0.0026 0.0607 0.0697    False        None
+  G81                                E5 q_knee            q_best  0.0049 -0.0094 0.0191 0.4820     None        True
+  G81                                E6 q_best           rbf_ext  0.0279 -0.0034 0.0593 0.0776    False        None
+  G81            structure share q_best q_best           n=8,B=1  0.6375     NaN    NaN    NaN      NaN         NaN
+  G81         exact-kernel share q_best q_best    landmarks=full  0.3375     NaN    NaN    NaN      NaN         NaN
+  G81            structure share q_knee q_knee           n=8,B=1  0.6875     NaN    NaN    NaN      NaN         NaN
+  G81         exact-kernel share q_knee q_knee    landmarks=full  0.1125     NaN    NaN    NaN      NaN         NaN
+  G81 share of oracle gain kept, q_best q_best oracle - rbf_best  0.2877     NaN    NaN    NaN      NaN         NaN
+  G81 share of oracle gain kept, q_knee q_knee oracle - rbf_best  0.3356     NaN    NaN    NaN      NaN         NaN
+ IQP4                                E1 oracle          rbf_best  0.3279  0.2903 0.3655 0.0000     True        None
+ IQP4                                E2 q_best          rbf_best -0.0084 -0.0326 0.0158 0.4770    False        None
+ IQP4                                E3 q_knee          rbf_best -0.0072 -0.0356 0.0212 0.6031    False        None
+ IQP4                                E4   q_sh          rbf_best -0.0116 -0.0370 0.0137 0.3491    False        None
+ IQP4                                E5 q_knee            q_best  0.0012 -0.0163 0.0187 0.8867     None        True
+ IQP4                                E6 q_best           rbf_ext -0.0055 -0.0340 0.0230 0.6886    False        None
+ IQP4            structure share q_best q_best           n=4,B=0     NaN     NaN    NaN    NaN      NaN         NaN
+ IQP4         exact-kernel share q_best q_best    landmarks=full  0.1250     NaN    NaN    NaN      NaN         NaN
+ IQP4            structure share q_knee q_knee           n=4,B=0     NaN     NaN    NaN    NaN      NaN         NaN
+ IQP4         exact-kernel share q_knee q_knee    landmarks=full  0.0375     NaN    NaN    NaN      NaN         NaN
+ IQP4 share of oracle gain kept, q_best q_best oracle - rbf_best -0.0256     NaN    NaN    NaN      NaN         NaN
+ IQP4 share of oracle gain kept, q_knee q_knee oracle - rbf_best -0.0219     NaN    NaN    NaN      NaN         NaN
+
+MEAN BALANCED ACCURACY PER LABEL SET, DATASET AND RULE
+rule                 oracle  q_best  q_default  q_knee  q_sh  rbf_all  rbf_best  rbf_ext  rbf_pca4
+label dataset                                                                                     
+G41   breast_cancer   0.933   0.893      0.743   0.895 0.893    0.816     0.812    0.801     0.777
+      ionosphere      0.927   0.821      0.733   0.817 0.819    0.755     0.775    0.781     0.782
+      sonar           0.837   0.595      0.603   0.590 0.595    0.618     0.634    0.638     0.623
+      spambase        0.959   0.898      0.850   0.883 0.887    0.886     0.912    0.913     0.852
+G81   breast_cancer   0.875   0.828      0.753   0.821 0.828    0.785     0.793    0.781     0.783
+      ionosphere      0.817   0.802      0.682   0.798 0.805    0.746     0.731    0.739     0.729
+      sonar           0.710   0.506      0.552   0.541 0.506    0.585     0.482    0.487     0.534
+      spambase        0.948   0.923      0.868   0.919 0.919    0.906     0.936    0.941     0.859
+IQP4  breast_cancer   0.822   0.479      0.508   0.491 0.476    0.496     0.488    0.485     0.486
+      ionosphere      0.828   0.477      0.509   0.475 0.467    0.518     0.480    0.477     0.509
+      sonar           0.815   0.479      0.527   0.470 0.479    0.481     0.497    0.489     0.489
+      spambase        0.876   0.561      0.529   0.565 0.561    0.556     0.564    0.567     0.587
+
+MOST FREQUENT SELECTED DESIGNS
+label   rule            choice  times
+  G41 q_best   pca_n4_B1 m=100     18
+  G41 q_best    pca_n4_B1 m=50     14
+  G41 q_best   pca_n4_B1 m=200     13
+  G41 q_best    pls_n4_B1 m=50      7
+  G41 q_knee    pca_n4_B1 m=50     28
+  G41 q_knee    pls_n4_B1 m=50     16
+  G41 q_knee   pca_n4_B1 m=100     15
+  G41 q_knee   pls_n12_B1 m=50      6
+  G81 q_best  pca_n8_B1 m=full     20
+  G81 q_best   pca_n8_B1 m=100     11
+  G81 q_best   pca_n8_B1 m=200     10
+  G81 q_best pca_n12_B1 m=full      7
+  G81 q_knee    pca_n8_B1 m=50     23
+  G81 q_knee   pca_n8_B1 m=200     10
+  G81 q_knee   pca_n8_B1 m=100      9
+  G81 q_knee  pca_n8_B1 m=full      8
+ IQP4 q_best    pls_n4_B1 m=50     22
+ IQP4 q_best    pls_n8_B1 m=50     14
+ IQP4 q_best    pls_n4_B2 m=50     10
+ IQP4 q_best   pls_n12_B1 m=50      5
+ IQP4 q_knee    pls_n4_B1 m=50     35
+ IQP4 q_knee    pls_n8_B1 m=50     11
+ IQP4 q_knee    pls_n4_B2 m=50      7
+ IQP4 q_knee    pca_n4_B1 m=50      6

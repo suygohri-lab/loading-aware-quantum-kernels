@@ -1,0 +1,34 @@
+Loading more information into the same 4 qubits: dense angle encoding (F) and data re-uploading (G).
+
+Question: the main study reduces every dataset to 4 PCA components (4 qubits), and the headroom / high-dimensional
+checks show that this reduction costs accuracy.  Can more features be loaded into the SAME 4 qubits, and does the
+quantum kernel then recover part of the lost accuracy?  The fair check is a classical RBF on the same 8 features.
+
+PRE-SPECIFIED DESIGN (written to de_design.txt at the start of every run, before any result is computed)
+------------------------------------------------------------------------------------------------------
+Datasets: those with at least 8 features (where the reduction to 4 actually discards information): pima, ilpd,
+  wine, breast_cancer, ionosphere, sonar, spambase, digits17, digits38, digits49 (10 datasets).
+Resampling: datasets_cv.py (cap 500, repeated stratified 10-fold, 2 repeats = 20 resamples; --pilot: 4 datasets,
+  1 repeat).
+Preprocessing (train part only): standardise; PCA to k components if more than k features; min-max to [0, pi] per
+  component (the main-study convention).  k = 4 for the 4-feature models, k = 8 for the 8-feature models.  "all":
+  standardise + min-max on every feature (no reduction), used only by the classical ceiling rbf_all.
+Encodings (angle convention of qkcommon.py: rotation angle = s * x):
+  q_angle4      angle encoding, 4 qubits, PCA-4  (= main-study angle kernel; the baseline)
+  q_dense4  (F) dense angle encoding, 4 qubits, PCA-8: qubit q gets RY(s x_q) then RZ(s x_{q+4})  [0 two-qubit gates]
+  q_reup4_noent (G without entanglement) the dense layer applied twice (2 layers), no two-qubit gates
+  q_reup4   (G) the dense layer, a CZ chain on (0,1),(1,2),(2,3), the dense layer again        [3 two-qubit gates]
+  q_angle8      angle encoding, 8 qubits, PCA-8  (reference: spend qubits instead of packing them)
+Classical controls (same tuning): rbf4 (PCA-4), rbf8 (PCA-8, same information as F and G), rbf_all (all features:
+  the ceiling that the reduction is measured against).
+Tuning: every model on the bandwidth grid S_WIDE (QK_S_GRID) x C grid, inner 3-fold CV, tie rule QK_TIE; for the RBF
+  gamma = s^2, as in the main study.  Fidelity kernels from exact statevectors.
+Endpoints (pooled over datasets per resample; corrected resampled t, n_test/n_train = 1/9; margin 0.02):
+  primary   q_dense4 - q_angle4, q_reup4 - q_angle4      (does packing 8 features into 4 qubits help?)
+            q_dense4 - rbf8,     q_reup4 - rbf8          (quantum vs classical on the SAME 8 features)
+  secondary q_reup4 - q_reup4_noent (does the CZ chain add anything), q_angle8 - rbf8, rbf8 - rbf4, rbf_all - rbf4,
+            share of the reduction gap recovered = (model - rbf4) / (rbf_all - rbf4) on pooled means,
+            balanced accuracy, macro-F1, two-qubit gates per embedding.
+
+
+RUN: datasets = ['pima', 'ilpd', 'wine', 'breast_cancer', 'ionosphere', 'sonar', 'spambase', 'digits17', 'digits38', 'digits49', 'pneumonia', 'breast_us', 'ecg200', 'forda'], folds = 10, repeats = 2, quick = False, tie rule = middle, grid = [0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0]

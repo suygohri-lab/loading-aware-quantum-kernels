@@ -4,14 +4,15 @@ fidelity (compute-uncompute) and projected constructions.
 Writes (in --out):
   gate_counts.csv        n, embedding, circuit, mode, opt_level, 2q gates (min/median/max over seeds), depth
   circuits_per_gram.csv  circuits needed for one train+test Gram matrix, per construction
-  gate_counts_check.txt  self-check against the analytic two-qubit count
+  gate_counts_check.txt  self-checks (analytic count; comparison with manuscript Table X)
 
 mode = all_to_all : transpiled to {cx, rz, sx, x} with no connectivity constraint
 mode = routed     : transpiled to the coupling map / native basis of the hardware snapshot
-                    (FakeSherbrooke unless a snapshot is given)
+                    (or of FakeSherbrooke if no snapshot is given)
 
 Usage:
   python gate_counts.py --out results
+  python gate_counts.py --out results --snapshot results/hw_snapshot_<backend>_<utc>.json
 """
 from __future__ import annotations
 
@@ -127,6 +128,21 @@ def main():
     lines.append("Analytic check (state circuit, all-to-all, opt 1: IQP/ZZ = L*n*(n-1), angle = 0): "
                  + ("FAILED" if bad else "passed"))
 
+    lines.append("")
+    lines.append("Comparison with manuscript Table X (n=4, FakeSherbrooke, routed): "
+                 "IQP-F 84, ZZ-F 82 two-qubit gates (fidelity); IQP-P / ZZ-P 42 (projected state circuit).")
+    for kind, tf, tp in (("iqp", 84, 42), ("zz", 82, 42)):
+        for lv in a.opt_levels:
+            f = df[(df.n == 4) & (df.embedding == kind) & (df.circuit == "fidelity") & (df["mode"] == "routed")
+                   & (df.opt_level == lv)]
+            p = df[(df.n == 4) & (df.embedding == kind) & (df.circuit == "state") & (df["mode"] == "routed")
+                   & (df.opt_level == lv)]
+            if len(f) and len(p):
+                lines.append(f"  {kind} opt{lv}: fidelity {f.twoq_min.iloc[0]}-{f.twoq_max.iloc[0]} "
+                             f"(median {f.twoq_median.iloc[0]}; manuscript {tf}) | projected "
+                             f"{p.twoq_min.iloc[0]}-{p.twoq_max.iloc[0]} (median {p.twoq_median.iloc[0]}; manuscript {tp})")
+    lines.append("Routed counts depend on the transpiler seed, opt level and chosen qubits; "
+                 "a difference from Table X is a reporting issue to resolve, not an error of the analytic check.")
     (out / "gate_counts_check.txt").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
     if bad:

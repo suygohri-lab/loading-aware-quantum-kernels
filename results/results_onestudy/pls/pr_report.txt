@@ -1,0 +1,110 @@
+PLS + re-uploading study. scaling = common; tie rule = middle; grid = [0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0]
+datasets: breast_cancer, breast_us, digits17, digits38, digits49, ecg200, forda, ilpd, ionosphere, pima, pneumonia, sonar, spambase, wine; run time 40.3 min
+
+SUMMARY PER CONFIGURATION (means over the datasets each configuration ran on; share = share of the
+gap between RBF on 4 PCA features (0) and RBF on all features (1) that the model recovers)
+ qubits  features  twoq_gates  n_datasets  rbf_pca4  rbf_all  q_pls  q_pls_share  q_pca  q_pca_share  rbf_pls  rbf_pls_share  rbf_pca  rbf_pca_share
+      4         8           3          14    0.8572   0.8925 0.8679       0.3028 0.8679       0.3021   0.8689         0.3300   0.8762         0.5374
+      8        16           7          11    0.8740   0.9120 0.8865       0.3301 0.9009       0.7087   0.8918         0.4701   0.9075         0.8828
+     12        24          11          11    0.8740   0.9120 0.8912       0.4543 0.9106       0.9630   0.8924         0.4846   0.9118         0.9955
+
+POOLED PAIRED DIFFERENCES (corrected resampled t, 95% CI; margin 0.02)
+   metric      model  reference  n_datasets    mean      lo      hi      p  noninferior  equivalent_95ci
+ test_acc    q_pls_8    q_pca_8          14  0.0000 -0.0110  0.0110 0.9966         True             True
+ test_acc    q_pls_8  rbf_pls_8          14 -0.0010 -0.0084  0.0065 0.7892         True             True
+ test_acc    q_pca_8  rbf_pca_8          14 -0.0083 -0.0195  0.0029 0.1374         True             True
+ test_acc  rbf_pls_8  rbf_pca_8          14 -0.0073 -0.0177  0.0030 0.1549         True             True
+ test_acc    q_pls_8   rbf_pca4          14  0.0107 -0.0027  0.0241 0.1109         True            False
+ test_acc    q_pls_8    rbf_all          14 -0.0246 -0.0358 -0.0134 0.0002        False            False
+ test_acc   q_pls_16   q_pca_16          11 -0.0144 -0.0317  0.0029 0.0984        False            False
+ test_acc   q_pls_16 rbf_pls_16          11 -0.0053 -0.0115  0.0009 0.0887         True             True
+ test_acc   q_pca_16 rbf_pca_16          11 -0.0066 -0.0154  0.0022 0.1326         True             True
+ test_acc rbf_pls_16 rbf_pca_16          11 -0.0157 -0.0309 -0.0005 0.0437        False            False
+ test_acc   q_pls_16   rbf_pca4          11  0.0125 -0.0029  0.0280 0.1054         True            False
+ test_acc   q_pls_16    rbf_all          11 -0.0255 -0.0398 -0.0111 0.0015        False            False
+ test_acc   q_pls_24   q_pca_24          11 -0.0193 -0.0351 -0.0036 0.0188        False            False
+ test_acc   q_pls_24 rbf_pls_24          11 -0.0012 -0.0091  0.0068 0.7652         True             True
+ test_acc   q_pca_24 rbf_pca_24          11 -0.0012 -0.0110  0.0086 0.7950         True             True
+ test_acc rbf_pls_24 rbf_pca_24          11 -0.0194 -0.0368 -0.0020 0.0304        False            False
+ test_acc   q_pls_24   rbf_pca4          11  0.0173  0.0025  0.0321 0.0246         True            False
+ test_acc   q_pls_24    rbf_all          11 -0.0207 -0.0328 -0.0087 0.0019        False            False
+ test_acc   q_pls_16    q_pls_8          11  0.0047 -0.0094  0.0188 0.4924         True             True
+ test_acc   q_pls_24   q_pls_16          11  0.0047 -0.0063  0.0157 0.3801         True             True
+ test_acc    rbf_all   rbf_pca4          14  0.0353  0.0232  0.0474 0.0000         True            False
+test_bacc    q_pls_8    q_pca_8          14  0.0005 -0.0123  0.0133 0.9347         True             True
+test_bacc    q_pls_8  rbf_pls_8          14 -0.0055 -0.0138  0.0028 0.1821         True             True
+test_bacc    q_pca_8  rbf_pca_8          14 -0.0133 -0.0253 -0.0013 0.0312        False            False
+test_bacc  rbf_pls_8  rbf_pca_8          14 -0.0073 -0.0207  0.0061 0.2661        False            False
+test_bacc    q_pls_8   rbf_pca4          14  0.0113 -0.0062  0.0289 0.1932         True            False
+test_bacc    q_pls_8    rbf_all          14 -0.0297 -0.0417 -0.0177 0.0001        False            False
+test_bacc   q_pls_16   q_pca_16          11 -0.0124 -0.0331  0.0083 0.2245        False            False
+test_bacc   q_pls_16 rbf_pls_16          11 -0.0078 -0.0147 -0.0009 0.0293         True             True
+test_bacc   q_pca_16 rbf_pca_16          11 -0.0085 -0.0180  0.0010 0.0755         True             True
+test_bacc rbf_pls_16 rbf_pca_16          11 -0.0132 -0.0311  0.0048 0.1409        False            False
+test_bacc   q_pls_16   rbf_pca4          11  0.0192 -0.0021  0.0406 0.0749         True            False
+test_bacc   q_pls_16    rbf_all          11 -0.0266 -0.0440 -0.0091 0.0049        False            False
+test_bacc   q_pls_24   q_pca_24          11 -0.0152 -0.0319  0.0015 0.0717        False            False
+test_bacc   q_pls_24 rbf_pls_24          11 -0.0005 -0.0082  0.0072 0.8919         True             True
+test_bacc   q_pca_24 rbf_pca_24          11 -0.0026 -0.0140  0.0088 0.6404         True             True
+test_bacc rbf_pls_24 rbf_pca_24          11 -0.0173 -0.0347  0.0002 0.0523        False            False
+test_bacc   q_pls_24   rbf_pca4          11  0.0272  0.0080  0.0465 0.0081         True            False
+test_bacc   q_pls_24    rbf_all          11 -0.0186 -0.0312 -0.0059 0.0064        False            False
+test_bacc   q_pls_16    q_pls_8          11  0.0067 -0.0096  0.0229 0.4017         True            False
+test_bacc   q_pls_24   q_pls_16          11  0.0080 -0.0041  0.0201 0.1831         True            False
+test_bacc    rbf_all   rbf_pca4          14  0.0410  0.0281  0.0539 0.0000         True            False
+  test_f1    q_pls_8    q_pca_8          14  0.0007 -0.0119  0.0134 0.9040         True             True
+  test_f1    q_pls_8  rbf_pls_8          14 -0.0047 -0.0132  0.0038 0.2626         True             True
+  test_f1    q_pca_8  rbf_pca_8          14 -0.0123 -0.0245 -0.0001 0.0487        False            False
+  test_f1  rbf_pls_8  rbf_pca_8          14 -0.0069 -0.0203  0.0066 0.3010        False            False
+  test_f1    q_pls_8   rbf_pca4          14  0.0123 -0.0053  0.0300 0.1595         True            False
+  test_f1    q_pls_8    rbf_all          14 -0.0296 -0.0421 -0.0171 0.0001        False            False
+  test_f1   q_pls_16   q_pca_16          11 -0.0139 -0.0334  0.0055 0.1502        False            False
+  test_f1   q_pls_16 rbf_pls_16          11 -0.0062 -0.0129  0.0005 0.0680         True             True
+  test_f1   q_pca_16 rbf_pca_16          11 -0.0080 -0.0178  0.0018 0.1032         True             True
+  test_f1 rbf_pls_16 rbf_pca_16          11 -0.0157 -0.0329  0.0015 0.0707        False            False
+  test_f1   q_pls_16   rbf_pca4          11  0.0193  0.0002  0.0384 0.0482         True            False
+  test_f1   q_pls_16    rbf_all          11 -0.0271 -0.0436 -0.0105 0.0028        False            False
+  test_f1   q_pls_24   q_pca_24          11 -0.0182 -0.0353 -0.0011 0.0377        False            False
+  test_f1   q_pls_24 rbf_pls_24          11 -0.0011 -0.0093  0.0070 0.7710         True             True
+  test_f1   q_pca_24 rbf_pca_24          11 -0.0022 -0.0138  0.0094 0.6940         True             True
+  test_f1 rbf_pls_24 rbf_pca_24          11 -0.0193 -0.0376 -0.0009 0.0406        False            False
+  test_f1   q_pls_24   rbf_pca4          11  0.0253  0.0077  0.0429 0.0073         True            False
+  test_f1   q_pls_24    rbf_all          11 -0.0211 -0.0341 -0.0080 0.0032        False            False
+  test_f1   q_pls_16    q_pls_8          11  0.0055 -0.0103  0.0213 0.4753         True            False
+  test_f1   q_pls_24   q_pls_16          11  0.0060 -0.0065  0.0185 0.3275         True             True
+  test_f1    rbf_all   rbf_pca4          14  0.0419  0.0289  0.0550 0.0000         True            False
+
+MEAN TEST ACCURACY PER DATASET
+model          q_pca_16  q_pca_24  q_pca_8  q_pls_16  q_pls_24  q_pls_8  rbf_all  rbf_pca4  rbf_pca_16  rbf_pca_24  rbf_pca_8  rbf_pls_16  rbf_pls_24  rbf_pls_8
+dataset                                                                                                                                                         
+breast_cancer     0.974     0.971    0.973     0.974     0.973    0.974    0.967     0.955       0.974       0.972      0.973       0.972       0.973      0.973
+breast_us         0.774     0.790    0.744     0.779     0.776    0.780    0.804     0.719       0.786       0.798      0.771       0.780       0.780      0.771
+digits17          1.000     0.999    1.000     1.000     1.000    1.000    1.000     1.000       1.000       1.000      1.000       1.000       1.000      1.000
+digits38          0.979     0.993    0.978     0.989     0.990    0.992    0.999     0.972       0.983       0.996      0.983       0.992       0.990      0.992
+digits49          0.993     0.996    0.994     0.999     0.999    0.993    0.996     0.996       0.996       0.994      0.993       1.000       1.000      1.000
+ecg200            0.897     0.912    0.882     0.843     0.863    0.860    0.912     0.863       0.918       0.925      0.882       0.843       0.847      0.865
+forda             0.685     0.731    0.673     0.635     0.651    0.573    0.694     0.670       0.692       0.720      0.672       0.639       0.676      0.577
+ilpd                NaN       NaN    0.651       NaN       NaN    0.693    0.683     0.700         NaN         NaN      0.690         NaN         NaN      0.691
+ionosphere        0.924     0.929    0.905     0.926     0.913    0.896    0.932     0.880       0.944       0.927      0.920       0.933       0.926      0.909
+pima                NaN       NaN    0.776       NaN       NaN    0.783    0.789     0.727         NaN         NaN      0.784         NaN         NaN      0.791
+pneumonia         0.935     0.935    0.922     0.916     0.916    0.947    0.946     0.898       0.943       0.937      0.923       0.924       0.921      0.946
+sonar             0.868     0.868    0.805     0.789     0.822    0.786    0.882     0.805       0.868       0.865      0.827       0.827       0.808      0.776
+spambase          0.880     0.893    0.875     0.903     0.901    0.899    0.900     0.856       0.879       0.895      0.870       0.901       0.895      0.904
+wine                NaN       NaN    0.972       NaN       NaN    0.975    0.992     0.960         NaN         NaN      0.978         NaN         NaN      0.969
+
+Dataset information
+      dataset  n_full  n_used  n_features  n_classes  majority_share status
+         pima     768     500           8          2        0.652000   used
+         ilpd     583     500          10          2        0.714000   used
+         wine     178     178          13          3        0.398876   used
+breast_cancer     569     500          30          2        0.628000   used
+   ionosphere     351     351          34          2        0.641026   used
+        sonar     208     208          60          2        0.533654   used
+     spambase    4601     500          57          2        0.606000   used
+     digits17     361     361          64          2        0.504155   used
+     digits38     357     357          64          2        0.512605   used
+     digits49     361     361          64          2        0.501385   used
+    pneumonia    5856     500         784          2        0.730000   used
+    breast_us     780     500         784          2        0.730000   used
+       ecg200     200     200          96          2        0.665000   used
+        forda    4921     500         500          2        0.514000   used

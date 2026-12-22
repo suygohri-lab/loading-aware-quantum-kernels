@@ -1,0 +1,117 @@
+Reduction-methods study (4 features / 4 qubits). tie rule = middle, grid = [0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0]
+datasets: breast_cancer, breast_us, digits17, digits38, digits49, ecg200, forda, ilpd, ionosphere, pima, pneumonia, sonar, spambase, wine; run time 9.0 min
+
+MEAN ACCURACY BY REDUCTION AND KERNEL (rbf_all ceiling = 0.8925, rbf_pca = 0.8572, gap = 0.0353)
+            angle     zz    rbf  angle_share_of_gap  zz_share_of_gap  rbf_share_of_gap
+pca        0.8559 0.8499 0.8572             -0.0366          -0.2075            0.0000
+pca_common 0.8571 0.8468 0.8568             -0.0030          -0.2942           -0.0128
+pca_mi     0.8438 0.8392 0.8487             -0.3812          -0.5114           -0.2402
+mi_select  0.8363 0.8289 0.8382             -0.5912          -0.8007           -0.5371
+pls        0.8610 0.8602 0.8595              0.1083           0.0854            0.0644
+
+POOLED PAIRED DIFFERENCES (corrected resampled t, 95% CI; margin 0.02)
+   metric            model      reference    mean      lo      hi      p  noninferior  equivalent_95ci
+ test_acc angle_pca_common      angle_pca  0.0012 -0.0072  0.0095 0.7697         True             True
+ test_acc     angle_pca_mi      angle_pca -0.0122 -0.0261  0.0017 0.0824        False            False
+ test_acc  angle_mi_select      angle_pca -0.0196 -0.0282 -0.0110 0.0001        False            False
+ test_acc        angle_pls      angle_pca  0.0051 -0.0043  0.0145 0.2698         True             True
+ test_acc    zz_pca_common         zz_pca -0.0031 -0.0133  0.0072 0.5391         True             True
+ test_acc        zz_pca_mi         zz_pca -0.0107 -0.0248  0.0033 0.1266        False            False
+ test_acc     zz_mi_select         zz_pca -0.0209 -0.0374 -0.0045 0.0153        False            False
+ test_acc           zz_pls         zz_pca  0.0103 -0.0027  0.0234 0.1140         True            False
+ test_acc   rbf_pca_common        rbf_pca -0.0005 -0.0087  0.0078 0.9102         True             True
+ test_acc       rbf_pca_mi        rbf_pca -0.0085 -0.0274  0.0104 0.3599        False            False
+ test_acc    rbf_mi_select        rbf_pca -0.0190 -0.0335 -0.0044 0.0135        False            False
+ test_acc          rbf_pls        rbf_pca  0.0023 -0.0104  0.0149 0.7106         True             True
+ test_acc        angle_pca        rbf_pca -0.0013 -0.0119  0.0093 0.8015         True             True
+ test_acc angle_pca_common rbf_pca_common  0.0003 -0.0094  0.0101 0.9415         True             True
+ test_acc     angle_pca_mi     rbf_pca_mi -0.0050 -0.0148  0.0048 0.3002         True             True
+ test_acc  angle_mi_select  rbf_mi_select -0.0019 -0.0091  0.0052 0.5827         True             True
+ test_acc        angle_pls        rbf_pls  0.0016 -0.0066  0.0097 0.6942         True             True
+ test_acc           zz_pca        rbf_pca -0.0073 -0.0206  0.0059 0.2610        False            False
+ test_acc    zz_pca_common rbf_pca_common -0.0099 -0.0223  0.0025 0.1099        False            False
+ test_acc        zz_pca_mi     rbf_pca_mi -0.0096 -0.0200  0.0009 0.0700        False            False
+ test_acc     zz_mi_select  rbf_mi_select -0.0093 -0.0195  0.0009 0.0717         True             True
+ test_acc           zz_pls        rbf_pls  0.0007 -0.0092  0.0106 0.8769         True             True
+ test_acc          rbf_all        rbf_pca  0.0353  0.0232  0.0474 0.0000         True            False
+test_bacc angle_pca_common      angle_pca -0.0000 -0.0096  0.0095 0.9934         True             True
+test_bacc     angle_pca_mi      angle_pca -0.0160 -0.0340  0.0020 0.0777        False            False
+test_bacc  angle_mi_select      angle_pca -0.0251 -0.0381 -0.0122 0.0007        False            False
+test_bacc        angle_pls      angle_pca  0.0077 -0.0046  0.0200 0.2060         True            False
+test_bacc    zz_pca_common         zz_pca -0.0044 -0.0161  0.0072 0.4357         True             True
+test_bacc        zz_pca_mi         zz_pca -0.0117 -0.0282  0.0048 0.1538        False            False
+test_bacc     zz_mi_select         zz_pca -0.0240 -0.0438 -0.0043 0.0198        False            False
+test_bacc           zz_pls         zz_pca  0.0100 -0.0066  0.0267 0.2214         True            False
+test_bacc   rbf_pca_common        rbf_pca  0.0007 -0.0081  0.0095 0.8680         True             True
+test_bacc       rbf_pca_mi        rbf_pca -0.0087 -0.0324  0.0150 0.4531        False            False
+test_bacc    rbf_mi_select        rbf_pca -0.0252 -0.0433 -0.0072 0.0087        False            False
+test_bacc          rbf_pls        rbf_pca  0.0053 -0.0118  0.0225 0.5212         True            False
+test_bacc        angle_pca        rbf_pca -0.0090 -0.0220  0.0040 0.1640        False            False
+test_bacc angle_pca_common rbf_pca_common -0.0097 -0.0214  0.0020 0.0975        False            False
+test_bacc     angle_pca_mi     rbf_pca_mi -0.0163 -0.0285 -0.0042 0.0111        False            False
+test_bacc  angle_mi_select  rbf_mi_select -0.0089 -0.0178  0.0001 0.0518         True             True
+test_bacc        angle_pls        rbf_pls -0.0066 -0.0151  0.0018 0.1168         True             True
+test_bacc           zz_pca        rbf_pca -0.0080 -0.0235  0.0075 0.2917        False            False
+test_bacc    zz_pca_common rbf_pca_common -0.0132 -0.0275  0.0012 0.0697        False            False
+test_bacc        zz_pca_mi     rbf_pca_mi -0.0110 -0.0224  0.0003 0.0553        False            False
+test_bacc     zz_mi_select  rbf_mi_select -0.0068 -0.0195  0.0059 0.2762         True             True
+test_bacc           zz_pls        rbf_pls -0.0033 -0.0144  0.0077 0.5359         True             True
+test_bacc          rbf_all        rbf_pca  0.0410  0.0281  0.0539 0.0000         True            False
+  test_f1 angle_pca_common      angle_pca  0.0009 -0.0094  0.0112 0.8604         True             True
+  test_f1     angle_pca_mi      angle_pca -0.0185 -0.0369 -0.0001 0.0486        False            False
+  test_f1  angle_mi_select      angle_pca -0.0276 -0.0412 -0.0141 0.0004        False            False
+  test_f1        angle_pls      angle_pca  0.0092 -0.0037  0.0220 0.1528         True            False
+  test_f1    zz_pca_common         zz_pca -0.0053 -0.0178  0.0073 0.3892         True             True
+  test_f1        zz_pca_mi         zz_pca -0.0119 -0.0285  0.0047 0.1501        False            False
+  test_f1     zz_mi_select         zz_pca -0.0245 -0.0438 -0.0051 0.0158        False            False
+  test_f1           zz_pls         zz_pca  0.0118 -0.0036  0.0272 0.1258         True            False
+  test_f1   rbf_pca_common        rbf_pca -0.0005 -0.0099  0.0090 0.9184         True             True
+  test_f1       rbf_pca_mi        rbf_pca -0.0101 -0.0343  0.0141 0.3933        False            False
+  test_f1    rbf_mi_select        rbf_pca -0.0261 -0.0446 -0.0076 0.0082        False            False
+  test_f1          rbf_pls        rbf_pca  0.0057 -0.0108  0.0222 0.4779         True            False
+  test_f1        angle_pca        rbf_pca -0.0108 -0.0246  0.0031 0.1195        False            False
+  test_f1 angle_pca_common rbf_pca_common -0.0094 -0.0209  0.0021 0.1035        False            False
+  test_f1     angle_pca_mi     rbf_pca_mi -0.0192 -0.0329 -0.0055 0.0086        False            False
+  test_f1  angle_mi_select  rbf_mi_select -0.0123 -0.0223 -0.0023 0.0182        False            False
+  test_f1        angle_pls        rbf_pls -0.0073 -0.0163  0.0017 0.1051         True             True
+  test_f1           zz_pca        rbf_pca -0.0081 -0.0242  0.0080 0.3050        False            False
+  test_f1    zz_pca_common rbf_pca_common -0.0129 -0.0272  0.0014 0.0746        False            False
+  test_f1        zz_pca_mi     rbf_pca_mi -0.0099 -0.0226  0.0028 0.1203        False            False
+  test_f1     zz_mi_select  rbf_mi_select -0.0065 -0.0193  0.0063 0.3027         True             True
+  test_f1           zz_pls        rbf_pls -0.0020 -0.0134  0.0094 0.7146         True             True
+  test_f1          rbf_all        rbf_pca  0.0419  0.0289  0.0550 0.0000         True            False
+
+MEAN TEST ACCURACY PER DATASET
+model          angle_mi_select  angle_pca  angle_pca_common  angle_pca_mi  angle_pls  rbf_all  rbf_mi_select  rbf_pca  rbf_pca_common  rbf_pca_mi  rbf_pls  zz_mi_select  zz_pca  zz_pca_common  zz_pca_mi  zz_pls
+dataset                                                                                                                                                                                                           
+breast_cancer            0.942      0.959             0.959         0.939      0.972    0.967          0.937    0.955           0.960       0.938    0.971         0.940   0.953          0.953      0.934   0.970
+breast_us                0.724      0.727             0.741         0.723      0.788    0.804          0.746    0.719           0.713       0.750    0.788         0.703   0.730          0.729      0.735   0.796
+digits17                 0.996      1.000             1.000         0.996      1.000    1.000          0.997    1.000           1.000       0.997    1.000         1.000   0.997          0.999      0.996   1.000
+digits38                 0.955      0.970             0.971         0.951      0.982    0.999          0.954    0.972           0.970       0.951    0.980         0.948   0.963          0.966      0.940   0.982
+digits49                 0.979      0.994             0.994         0.989      0.992    0.996          0.983    0.996           0.994       0.989    0.990         0.986   0.986          0.990      0.990   0.992
+ecg200                   0.797      0.840             0.850         0.857      0.865    0.912          0.807    0.863           0.865       0.875    0.863         0.782   0.832          0.832      0.847   0.857
+forda                    0.520      0.652             0.663         0.548      0.498    0.694          0.525    0.670           0.674       0.556    0.502         0.506   0.638          0.659      0.559   0.503
+ilpd                     0.700      0.702             0.683         0.703      0.686    0.683          0.660    0.700           0.681       0.681    0.665         0.629   0.668          0.638      0.641   0.636
+ionosphere               0.919      0.887             0.878         0.904      0.895    0.932          0.919    0.880           0.880       0.917    0.886         0.919   0.880          0.860      0.912   0.900
+pima                     0.786      0.716             0.726         0.742      0.788    0.789          0.802    0.727           0.734       0.749    0.784         0.788   0.731          0.721      0.742   0.784
+pneumonia                0.831      0.896             0.902         0.885      0.934    0.946          0.844    0.898           0.898       0.876    0.937         0.831   0.892          0.898      0.873   0.934
+sonar                    0.736      0.817             0.808         0.748      0.774    0.882          0.738    0.805           0.800       0.772    0.791         0.748   0.793          0.777      0.753   0.808
+spambase                 0.863      0.858             0.862         0.866      0.898    0.900          0.859    0.856           0.858       0.859    0.895         0.867   0.859          0.861      0.860   0.898
+wine                     0.960      0.963             0.963         0.960      0.983    0.992          0.964    0.960           0.966       0.972    0.980         0.958   0.975          0.972      0.966   0.983
+
+Dataset information
+      dataset  n_full  n_used  n_features  n_classes  majority_share status
+         pima     768     500           8          2        0.652000   used
+         ilpd     583     500          10          2        0.714000   used
+         wine     178     178          13          3        0.398876   used
+breast_cancer     569     500          30          2        0.628000   used
+   ionosphere     351     351          34          2        0.641026   used
+        sonar     208     208          60          2        0.533654   used
+     spambase    4601     500          57          2        0.606000   used
+     digits17     361     361          64          2        0.504155   used
+     digits38     357     357          64          2        0.512605   used
+     digits49     361     361          64          2        0.501385   used
+    pneumonia    5856     500         784          2        0.730000   used
+    breast_us     780     500         784          2        0.730000   used
+       ecg200     200     200          96          2        0.665000   used
+        forda    4921     500         500          2        0.514000   used

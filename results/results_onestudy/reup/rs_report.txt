@@ -1,0 +1,122 @@
+Re-uploading scaling study.  scale = minmax, tie rule = middle, grid = [0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0]
+datasets: breast_cancer, breast_us, digits17, digits38, digits49, ecg200, forda, ilpd, ionosphere, pima, pneumonia, sonar, spambase, wine; run time 23.0 min
+
+SUMMARY PER CONFIGURATION (means over the datasets each configuration ran on)
+   config  qubits  features  twoq_gates  n_datasets  quantum_acc  rbf_same_features   rbf4  rbf_all  quantum_share_of_gap  rbf_share_of_gap
+  G_n4_k8       4         8           3          14       0.8698             0.8767 0.8572   0.8925                0.3573            0.5522
+ G_n4_k16       4        16           9          11       0.8813             0.9048 0.8740   0.9120                0.1927            0.8117
+ G_n8_k16       8        16           7          11       0.8986             0.9048 0.8740   0.9120                0.6467            0.8117
+ G_n8_k32       8        32          21          10       0.8766             0.9039 0.8659   0.9065                0.2638            0.9363
+G_n12_k24      12        24          11          11       0.9091             0.9078 0.8740   0.9120                0.9241            0.8902
+
+POOLED PAIRED DIFFERENCES (model - reference; corrected resampled t, 95% CI; margin 0.02)
+   metric     model reference  n_datasets    mean      lo      hi      p  noninferior  equivalent_95ci
+ test_acc   G_n4_k8    rbf_k8          14 -0.0069 -0.0199  0.0061 0.2827         True             True
+ test_acc   G_n4_k8      rbf4          14  0.0126  0.0002  0.0250 0.0467         True            False
+ test_acc    rbf_k8      rbf4          14  0.0195  0.0056  0.0334 0.0084         True            False
+ test_acc  G_n4_k16   rbf_k16          11 -0.0235 -0.0351 -0.0120 0.0004        False            False
+ test_acc  G_n4_k16      rbf4          11  0.0073 -0.0063  0.0209 0.2743         True            False
+ test_acc   rbf_k16      rbf4          11  0.0309  0.0174  0.0444 0.0001         True            False
+ test_acc  G_n8_k16   rbf_k16          11 -0.0063 -0.0167  0.0041 0.2218         True             True
+ test_acc  G_n8_k16      rbf4          11  0.0246  0.0119  0.0373 0.0007         True            False
+ test_acc   rbf_k16      rbf4          11  0.0309  0.0174  0.0444 0.0001         True            False
+ test_acc  G_n8_k32   rbf_k32          10 -0.0273 -0.0398 -0.0149 0.0002        False            False
+ test_acc  G_n8_k32      rbf4          10  0.0107 -0.0065  0.0279 0.2072         True            False
+ test_acc   rbf_k32      rbf4          10  0.0380  0.0256  0.0504 0.0000         True            False
+ test_acc G_n12_k24   rbf_k24          11  0.0013 -0.0103  0.0129 0.8191         True             True
+ test_acc G_n12_k24      rbf4          11  0.0351  0.0216  0.0487 0.0000         True            False
+ test_acc   rbf_k24      rbf4          11  0.0338  0.0193  0.0484 0.0001         True            False
+ test_acc  G_n8_k16  G_n4_k16          11  0.0173  0.0064  0.0281 0.0036         True            False
+ test_acc  G_n4_k16   G_n4_k8          11 -0.0065 -0.0210  0.0080 0.3600        False            False
+ test_acc  G_n8_k32  G_n8_k16          10 -0.0147 -0.0271 -0.0024 0.0216        False            False
+ test_acc   rbf_all      rbf4          14  0.0353  0.0232  0.0474 0.0000         True            False
+test_bacc   G_n4_k8    rbf_k8          14 -0.0110 -0.0250  0.0030 0.1173        False            False
+test_bacc   G_n4_k8      rbf4          14  0.0119 -0.0027  0.0264 0.1040         True            False
+test_bacc    rbf_k8      rbf4          14  0.0229  0.0064  0.0393 0.0089         True            False
+test_bacc  G_n4_k16   rbf_k16          11 -0.0254 -0.0373 -0.0136 0.0002        False            False
+test_bacc  G_n4_k16      rbf4          11  0.0117 -0.0048  0.0281 0.1541         True            False
+test_bacc   rbf_k16      rbf4          11  0.0371  0.0241  0.0501 0.0000         True            False
+test_bacc  G_n8_k16   rbf_k16          11 -0.0074 -0.0194  0.0047 0.2147         True             True
+test_bacc  G_n8_k16      rbf4          11  0.0297  0.0149  0.0445 0.0005         True            False
+test_bacc   rbf_k16      rbf4          11  0.0371  0.0241  0.0501 0.0000         True            False
+test_bacc  G_n8_k32   rbf_k32          10 -0.0297 -0.0444 -0.0151 0.0004        False            False
+test_bacc  G_n8_k32      rbf4          10  0.0159 -0.0046  0.0364 0.1210         True            False
+test_bacc   rbf_k32      rbf4          10  0.0456  0.0314  0.0599 0.0000         True            False
+test_bacc G_n12_k24   rbf_k24          11  0.0001 -0.0127  0.0129 0.9926         True             True
+test_bacc G_n12_k24      rbf4          11  0.0407  0.0248  0.0565 0.0000         True            False
+test_bacc   rbf_k24      rbf4          11  0.0406  0.0241  0.0571 0.0001         True            False
+test_bacc  G_n8_k16  G_n4_k16          11  0.0181  0.0061  0.0300 0.0051         True            False
+test_bacc  G_n4_k16   G_n4_k8          11 -0.0048 -0.0205  0.0108 0.5262        False            False
+test_bacc  G_n8_k32  G_n8_k16          10 -0.0155 -0.0295 -0.0014 0.0324        False            False
+test_bacc   rbf_all      rbf4          14  0.0410  0.0281  0.0539 0.0000         True            False
+  test_f1   G_n4_k8    rbf_k8          14 -0.0113 -0.0255  0.0030 0.1149        False            False
+  test_f1   G_n4_k8      rbf4          14  0.0121 -0.0022  0.0263 0.0918         True            False
+  test_f1    rbf_k8      rbf4          14  0.0233  0.0073  0.0393 0.0065         True            False
+  test_f1  G_n4_k16   rbf_k16          11 -0.0260 -0.0384 -0.0136 0.0003        False            False
+  test_f1  G_n4_k16      rbf4          11  0.0122 -0.0041  0.0285 0.1344         True            False
+  test_f1   rbf_k16      rbf4          11  0.0382  0.0240  0.0524 0.0000         True            False
+  test_f1  G_n8_k16   rbf_k16          11 -0.0070 -0.0187  0.0046 0.2210         True             True
+  test_f1  G_n8_k16      rbf4          11  0.0311  0.0169  0.0454 0.0002         True            False
+  test_f1   rbf_k16      rbf4          11  0.0382  0.0240  0.0524 0.0000         True            False
+  test_f1  G_n8_k32   rbf_k32          10 -0.0297 -0.0443 -0.0151 0.0004        False            False
+  test_f1  G_n8_k32      rbf4          10  0.0163 -0.0035  0.0360 0.1007         True            False
+  test_f1   rbf_k32      rbf4          10  0.0460  0.0314  0.0605 0.0000         True            False
+  test_f1 G_n12_k24   rbf_k24          11  0.0005 -0.0124  0.0134 0.9362         True             True
+  test_f1 G_n12_k24      rbf4          11  0.0421  0.0268  0.0574 0.0000         True            False
+  test_f1   rbf_k24      rbf4          11  0.0416  0.0251  0.0581 0.0000         True            False
+  test_f1  G_n8_k16  G_n4_k16          11  0.0190  0.0071  0.0308 0.0033         True            False
+  test_f1  G_n4_k16   G_n4_k8          11 -0.0043 -0.0203  0.0116 0.5777        False            False
+  test_f1  G_n8_k32  G_n8_k16          10 -0.0163 -0.0301 -0.0025 0.0232        False            False
+  test_f1   rbf_all      rbf4          14  0.0419  0.0289  0.0550 0.0000         True            False
+
+MEAN TEST ACCURACY PER DATASET
+model          G_n12_k24  G_n4_k16  G_n4_k8  G_n8_k16  G_n8_k32  rbf4  rbf_all  rbf_k16  rbf_k24  rbf_k32  rbf_k8
+dataset                                                                                                          
+breast_cancer      0.964     0.933    0.973     0.971       NaN 0.955    0.967    0.969    0.959      NaN   0.974
+breast_us          0.805     0.759    0.750     0.802     0.800 0.719    0.804    0.797    0.816    0.824   0.768
+digits17           1.000     0.994    1.000     1.000     0.996 1.000    1.000    1.000    1.000    1.000   1.000
+digits38           0.992     0.972    0.985     0.980     0.973 0.972    0.999    0.987    0.993    0.992   0.983
+digits49           0.993     0.990    0.992     0.988     0.990 0.996    0.996    0.990    0.989    0.996   0.990
+ecg200             0.905     0.885    0.900     0.907     0.860 0.863    0.912    0.922    0.903    0.882   0.895
+forda              0.729     0.650    0.672     0.668     0.670 0.670    0.694    0.680    0.735    0.761   0.667
+ilpd                 NaN       NaN    0.656       NaN       NaN 0.700    0.683      NaN      NaN      NaN   0.705
+ionosphere         0.940     0.922    0.903     0.937     0.930 0.880    0.932    0.954    0.944    0.932   0.904
+pima                 NaN       NaN    0.784       NaN       NaN 0.727    0.789      NaN      NaN      NaN   0.789
+pneumonia          0.926     0.908    0.921     0.924     0.907 0.898    0.946    0.925    0.941    0.934   0.920
+sonar              0.858     0.808    0.805     0.829     0.753 0.805    0.882    0.846    0.810    0.812   0.819
+spambase           0.888     0.873    0.865     0.877     0.886 0.856    0.900    0.881    0.896    0.906   0.870
+wine                 NaN       NaN    0.972       NaN       NaN 0.960    0.992      NaN      NaN      NaN   0.989
+
+GRAM CONCENTRATION AND BANDWIDTH AT GRID EDGE
+           offdiag_mean  offdiag_sd  at_lower_edge  at_upper_edge
+model                                                            
+G_n12_k24         0.555       0.124          0.000          0.000
+G_n4_k16          0.655       0.146          0.000          0.000
+G_n4_k8           0.652       0.151          0.000          0.007
+G_n8_k16          0.557       0.130          0.000          0.000
+G_n8_k32          0.521       0.151          0.000          0.000
+rbf4              0.495       0.157          0.000          0.064
+rbf_all           0.450       0.135          0.000          0.000
+rbf_k16           0.528       0.135          0.000          0.000
+rbf_k24           0.539       0.121          0.000          0.000
+rbf_k32           0.572       0.108          0.000          0.000
+rbf_k8            0.542       0.124          0.000          0.000
+
+Datasets per comparison: see rs_paired.csv (column 'datasets').
+
+Dataset information
+      dataset  n_full  n_used  n_features  n_classes  majority_share status                               configurations
+         pima     768     500           8          2        0.652000   used                                      G_n4_k8
+         ilpd     583     500          10          2        0.714000   used                                      G_n4_k8
+         wine     178     178          13          3        0.398876   used                                      G_n4_k8
+breast_cancer     569     500          30          2        0.628000   used          G_n4_k8 G_n4_k16 G_n8_k16 G_n12_k24
+   ionosphere     351     351          34          2        0.641026   used G_n4_k8 G_n4_k16 G_n8_k16 G_n8_k32 G_n12_k24
+        sonar     208     208          60          2        0.533654   used G_n4_k8 G_n4_k16 G_n8_k16 G_n8_k32 G_n12_k24
+     spambase    4601     500          57          2        0.606000   used G_n4_k8 G_n4_k16 G_n8_k16 G_n8_k32 G_n12_k24
+     digits17     361     361          64          2        0.504155   used G_n4_k8 G_n4_k16 G_n8_k16 G_n8_k32 G_n12_k24
+     digits38     357     357          64          2        0.512605   used G_n4_k8 G_n4_k16 G_n8_k16 G_n8_k32 G_n12_k24
+     digits49     361     361          64          2        0.501385   used G_n4_k8 G_n4_k16 G_n8_k16 G_n8_k32 G_n12_k24
+    pneumonia    5856     500         784          2        0.730000   used G_n4_k8 G_n4_k16 G_n8_k16 G_n8_k32 G_n12_k24
+    breast_us     780     500         784          2        0.730000   used G_n4_k8 G_n4_k16 G_n8_k16 G_n8_k32 G_n12_k24
+       ecg200     200     200          96          2        0.665000   used G_n4_k8 G_n4_k16 G_n8_k16 G_n8_k32 G_n12_k24
+        forda    4921     500         500          2        0.514000   used G_n4_k8 G_n4_k16 G_n8_k16 G_n8_k32 G_n12_k24

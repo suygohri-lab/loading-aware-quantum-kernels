@@ -1,5 +1,6 @@
-"""Shared statistics and helpers (corrected resampled t, TOST, geometric difference, bandwidth grid) used by all study
-scripts.  Run as a script, it extends the pilot study of gram_spread.py (six datasets, same splits and seeds):
+"""Extended study on the paper's six datasets (same splits, seeds and preprocessing as gram_spread.py).
+
+Adds what the review and novelty check ask for, WITHOUT changing the main design:
   1. Wide bandwidth grid for EVERY kernel: 10 values 0.002 ... 2 (RBF gamma = s^2) x 4 C values = equal budget.
      Reports how often s lands on either edge of the grid.
   2. Amplitude fidelity kernel |<x|x'>|^2 = (x.x')^2 / (|x|^2 |x'|^2) (closed form; it is a normalised degree-2
@@ -9,8 +10,8 @@ scripts.  Run as a script, it extends the pilot study of gram_spread.py (six dat
      geometric difference g(K1||K2) (Huang et al. 2021 form, ridge-regularised), centred kernel alignment (Cortes et al.
      2012) and relative Frobenius distance, all on trace-normalised training Gram matrices.
   4. Paired statistics vs tuned RBF: corrected resampled t (Nadeau & Bengio), 95% CI, TOST equivalence at +/-0.02,
-     per dataset and pooled over datasets; Friedman + Holm-corrected Wilcoxon across datasets.
-  5. Optional (--extra-baselines): tuned kNN, gradient boosting, small MLP.  Off by default.
+     per dataset and pooled over datasets; Friedman + Holm-corrected Wilcoxon across datasets (kept for continuity).
+  5. Optional (--extra-baselines): tuned kNN, gradient boosting, small MLP.  Off by default: grids are my proposal.
 
 Outputs (--out): ext_cells.csv, ext_paired_vs_rbf.csv, ext_geometry.csv, ext_geometry_summary.csv,
                  ext_gridedge.csv, ext_amplitude_cost.csv, ext_report.txt

@@ -1,0 +1,185 @@
+[Parallel(n_jobs=10)]: Using backend LokyBackend with 10 concurrent workers.
+C:\Users\ASUS\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\neural_network\_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (2000) reached and the optimization hasn't converged yet.
+  warnings.warn(
+C:\Users\ASUS\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\neural_network\_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (2000) reached and the optimization hasn't converged yet.
+  warnings.warn(
+C:\Users\ASUS\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\neural_network\_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (2000) reached and the optimization hasn't converged yet.
+  warnings.warn(
+C:\Users\ASUS\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\neural_network\_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (2000) reached and the optimization hasn't converged yet.
+  warnings.warn(
+C:\Users\ASUS\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\neural_network\_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (2000) reached and the optimization hasn't converged yet.
+  warnings.warn(
+C:\Users\ASUS\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\neural_network\_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (2000) reached and the optimization hasn't converged yet.
+  warnings.warn(
+C:\Users\ASUS\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\neural_network\_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (2000) reached and the optimization hasn't converged yet.
+  warnings.warn(
+C:\Users\ASUS\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\neural_network\_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (2000) reached and the optimization hasn't converged yet.
+  warnings.warn(
+C:\Users\ASUS\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\neural_network\_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (2000) reached and the optimization hasn't converged yet.
+  warnings.warn(
+C:\Users\ASUS\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\neural_network\_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (2000) reached and the optimization hasn't converged yet.
+  warnings.warn(
+C:\Users\ASUS\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\neural_network\_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (2000) reached and the optimization hasn't converged yet.
+  warnings.warn(
+C:\Users\ASUS\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\neural_network\_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (2000) reached and the optimization hasn't converged yet.
+  warnings.warn(
+C:\Users\ASUS\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\neural_network\_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (2000) reached and the optimization hasn't converged yet.
+  warnings.warn(
+C:\Users\ASUS\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\neural_network\_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (2000) reached and the optimization hasn't converged yet.
+  warnings.warn(
+C:\Users\ASUS\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\neural_network\_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (2000) reached and the optimization hasn't converged yet.
+  warnings.warn(
+C:\Users\ASUS\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\neural_network\_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (2000) reached and the optimization hasn't converged yet.
+  warnings.warn(
+C:\Users\ASUS\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\neural_network\_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (2000) reached and the optimization hasn't converged yet.
+  warnings.warn(
+C:\Users\ASUS\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\neural_network\_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (2000) reached and the optimization hasn't converged yet.
+  warnings.warn(
+C:\Users\ASUS\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\neural_network\_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (2000) reached and the optimization hasn't converged yet.
+  warnings.warn(
+C:\Users\ASUS\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\neural_network\_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (2000) reached and the optimization hasn't converged yet.
+  warnings.warn(
+C:\Users\ASUS\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\neural_network\_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (2000) reached and the optimization hasn't converged yet.
+  warnings.warn(
+C:\Users\ASUS\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\neural_network\_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (2000) reached and the optimization hasn't converged yet.
+  warnings.warn(
+C:\Users\ASUS\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\neural_network\_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (2000) reached and the optimization hasn't converged yet.
+  warnings.warn(
+[Parallel(n_jobs=10)]: Done  52 tasks      | elapsed:  3.1min
+[Parallel(n_jobs=10)]: Done 142 tasks      | elapsed:  6.5min
+[Parallel(n_jobs=10)]: Done 268 tasks      | elapsed: 11.5min
+[Parallel(n_jobs=10)]: Done 320 out of 320 | elapsed: 13.6min finished
+loaded moons: 500 of 500 points, 4 features, 2 classes
+loaded circles: 500 of 500 points, 4 features, 2 classes
+loaded breast_cancer: 500 of 569 points, 30 features, 2 classes
+loaded iris: 150 of 150 points, 4 features, 3 classes
+loaded wine: 178 of 178 points, 13 features, 3 classes
+loaded digits38: 357 of 357 points, 64 features, 2 classes
+loaded digits17: 361 of 361 points, 64 features, 2 classes
+loaded digits49: 361 of 361 points, 64 features, 2 classes
+loaded ionosphere: 351 of 351 points, 34 features, 2 classes
+loaded sonar: 208 of 208 points, 60 features, 2 classes
+loaded banknote: 500 of 1372 points, 4 features, 2 classes
+loaded pima: 500 of 768 points, 8 features, 2 classes
+loaded blood: 500 of 748 points, 4 features, 2 classes
+loaded haberman: 306 of 306 points, 3 features, 2 classes
+loaded ilpd: 500 of 583 points, 10 features, 2 classes
+loaded spambase: 500 of 4601 points, 57 features, 2 classes
+320 jobs (16 datasets x resamples); running with n_jobs=10
+compute time 816s
+DATASETS USED: banknote, blood, breast_cancer, circles, digits17, digits38, digits49, haberman, ilpd, ionosphere, iris, moons, pima, sonar, spambase, wine
+SKIPPED: none
+DESIGN: cap 500, repeated stratified 10-fold x 2 = 20 resamples, n_test/n_train = 0.111
+TUNING: tie rule = middle, bandwidth grid s = [0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0]
+
+MEAN TEST ACCURACY PER KERNEL (mean of dataset means)
+kernel
+classical/rbf_scale           0.8947
+angle/fidelity                0.8945
+classical/rbf                 0.8901
+iqp/fidelity                  0.8882
+angle/projected               0.8879
+classical/rf                  0.8871
+iqp/projected                 0.8868
+zz/fidelity                   0.8861
+classical/mlp                 0.8854
+classical/knn                 0.8836
+classical/gbm                 0.8820
+zz/projected                  0.8815
+classical/linear              0.8510
+classical/poly2_normalised    0.8475
+amplitude/fidelity            0.8464
+
+FRIEDMAN across 16 datasets, 14 models: chi2 = 45.66, p = 1.626e-05
+Average ranks (1 = best):
+kernel
+angle/fidelity                 4.16
+iqp/fidelity                   5.19
+iqp/projected                  5.62
+angle/projected                6.09
+classical/rbf                  6.59
+zz/fidelity                    7.12
+classical/linear               7.12
+classical/knn                  7.59
+classical/rf                   8.00
+classical/mlp                  8.19
+zz/projected                   8.44
+classical/gbm                  9.44
+classical/poly2_normalised    10.72
+amplitude/fidelity            10.72
+
+Holm-adjusted Wilcoxon vs tuned RBF:
+  classical/poly2_normalised: 0.0670
+  amplitude/fidelity: 0.0928
+  zz/projected: 0.2410
+  angle/fidelity: 0.2670
+  classical/gbm: 0.3018
+  classical/knn: 0.7476
+  iqp/fidelity: 0.7476
+  classical/rf: 1.0000
+  classical/mlp: 1.0000
+  classical/linear: 1.0000
+  zz/fidelity: 1.0000
+  iqp/projected: 1.0000
+  angle/projected: 1.0000
+
+POOLED PAIRED DIFFERENCE VS TUNED RBF (corrected resampled t; equivalence margin 0.02)
+                    kernel    mean      lo      hi      p  tost_p  equivalent_95ci
+        amplitude/fidelity -0.0437 -0.0539 -0.0336 0.0000  0.9999            False
+            angle/fidelity  0.0044 -0.0032  0.0119 0.2400  0.0002             True
+           angle/projected -0.0023 -0.0106  0.0061 0.5747  0.0001             True
+             classical/gbm -0.0082 -0.0175  0.0012 0.0851  0.0081             True
+             classical/knn -0.0065 -0.0178  0.0049 0.2468  0.0110             True
+          classical/linear -0.0391 -0.0464 -0.0318 0.0000  1.0000            False
+             classical/mlp -0.0048 -0.0136  0.0041 0.2750  0.0010             True
+classical/poly2_normalised -0.0427 -0.0539 -0.0314 0.0000  0.9998            False
+       classical/rbf_scale  0.0045 -0.0020  0.0111 0.1629  0.0000             True
+              classical/rf -0.0030 -0.0114  0.0055 0.4686  0.0002             True
+              iqp/fidelity -0.0019 -0.0106  0.0068 0.6546  0.0002             True
+             iqp/projected -0.0034 -0.0114  0.0047 0.3919  0.0002             True
+               zz/fidelity -0.0040 -0.0133  0.0052 0.3729  0.0010             True
+              zz/projected -0.0087 -0.0195  0.0022 0.1121  0.0210             True
+
+POOLED PAIRED DIFFERENCE VS TUNED RBF, BALANCED ACCURACY AND MACRO-F1
+   metric                     kernel    mean      lo      hi  equivalent_95ci
+test_bacc         amplitude/fidelity -0.0622 -0.0731 -0.0513            False
+test_bacc             angle/fidelity -0.0024 -0.0127  0.0079             True
+test_bacc            angle/projected -0.0038 -0.0145  0.0069             True
+test_bacc              classical/gbm -0.0101 -0.0217  0.0015            False
+test_bacc              classical/knn -0.0067 -0.0202  0.0068            False
+test_bacc           classical/linear -0.0594 -0.0682 -0.0506            False
+test_bacc              classical/mlp -0.0195 -0.0303 -0.0087            False
+test_bacc classical/poly2_normalised -0.0606 -0.0726 -0.0486            False
+test_bacc        classical/rbf_scale -0.0038 -0.0115  0.0039             True
+test_bacc               classical/rf -0.0028 -0.0126  0.0069             True
+test_bacc               iqp/fidelity -0.0019 -0.0126  0.0088             True
+test_bacc              iqp/projected -0.0026 -0.0114  0.0061             True
+test_bacc                zz/fidelity -0.0037 -0.0147  0.0074             True
+test_bacc               zz/projected -0.0091 -0.0198  0.0015             True
+  test_f1         amplitude/fidelity -0.0716 -0.0844 -0.0587            False
+  test_f1             angle/fidelity -0.0045 -0.0167  0.0077             True
+  test_f1            angle/projected -0.0040 -0.0161  0.0080             True
+  test_f1              classical/gbm -0.0098 -0.0224  0.0028            False
+  test_f1              classical/knn -0.0069 -0.0213  0.0074            False
+  test_f1           classical/linear -0.0743 -0.0839 -0.0648            False
+  test_f1              classical/mlp -0.0261 -0.0384 -0.0138            False
+  test_f1 classical/poly2_normalised -0.0695 -0.0836 -0.0555            False
+  test_f1        classical/rbf_scale -0.0080 -0.0165  0.0006             True
+  test_f1               classical/rf -0.0027 -0.0133  0.0078             True
+  test_f1               iqp/fidelity -0.0019 -0.0137  0.0098             True
+  test_f1              iqp/projected -0.0025 -0.0124  0.0074             True
+  test_f1                zz/fidelity -0.0039 -0.0162  0.0083             True
+  test_f1               zz/projected -0.0092 -0.0209  0.0025            False
+
+GRID EDGES (wide grid 0.002 ... 2)
+                            at_lower_edge  at_upper_edge  median_s
+kernel                                                            
+amplitude/fidelity                  0.000          0.000       NaN
+angle/fidelity                      0.000          0.016       1.0
+angle/projected                     0.000          0.059       1.0
+classical/poly2_normalised          0.066          0.159       0.5
+classical/rbf                       0.000          0.056       0.5
+iqp/fidelity                        0.000          0.012       0.5
+iqp/projected                       0.000          0.006       0.5
+zz/fidelity                         0.000          0.009       0.1
+zz/projected                        0.003          0.009       0.1

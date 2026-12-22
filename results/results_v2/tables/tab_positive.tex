@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.15}
+\providecommand{\mstack}[1]{\begin{tabular}[c]{@{}c@{}}#1\end{tabular}}
+\caption{Positive control on engineered labels (four real and two synthetic datasets, 20 resamples each; $n=4$ added after the main analysis). Differences in accuracy, pooled over datasets (95\% interval for the labelling kernel). Datasets with adv.: lower bound $>0$. Oracle: labelling kernel at $s=1$. vs RBF, $s\le64$: against the RBF kernel re-tuned on the grid extended to $s=64$. Surrogate-tuned: labelling kernel at the metric-matched bandwidth. Gates: routed fidelity circuit, optimisation level 3.}
+\label{tab:positive}
+\begin{tabular}{lrcrrrrrr}
+\toprule
+Labels & $n$ & \mstack{Labelling\\kernel $-$ RBF} & \mstack{Datasets\\with adv.} & \mstack{Oracle\\$-$ tuned} & \mstack{vs RBF,\\$s\le64$} & \mstack{Surrogate-\\tuned $-$ RBF} & \mstack{Angle-F\\$-$ RBF} & \mstack{2q gates\\per circuit} \\
+\midrule
+IQP & 4 & \mstack{+0.073\\[-1pt][+0.057, +0.089]} & 3/6 & +0.000 & +0.073 & $-$0.261 & $-$0.042 & 64 \\
+IQP & 6 & \mstack{+0.200\\[-1pt][+0.175, +0.225]} & 5/6 & +0.000 & +0.200 & $-$0.076 & $-$0.008 & 212 \\
+IQP & 8 & \mstack{+0.209\\[-1pt][+0.179, +0.239]} & 6/6 & +0.002 & +0.206 & $-$0.055 & +0.006 & 428 \\
+ZZ & 4 & \mstack{+0.165\\[-1pt][+0.130, +0.200]} & 6/6 & +0.001 & +0.165 & $-$0.033 & $-$0.076 & 64 \\
+ZZ & 6 & \mstack{+0.178\\[-1pt][+0.137, +0.218]} & 5/6 & +0.002 & +0.177 & +0.021 & +0.000 & 212 \\
+ZZ & 8 & \mstack{+0.102\\[-1pt][+0.072, +0.132]} & 4/6 & +0.002 & +0.098 & +0.000 & $-$0.011 & 428 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,14 @@
+40 resamples x 2 backends
+[Parallel(n_jobs=8)]: Using backend LokyBackend with 8 concurrent workers.
+[Parallel(n_jobs=8)]: Done   2 tasks      | elapsed:  1.6min
+skip knee_nys pls_n12_B1 on sonar resample 0: 12 qubits > 8
+skip knee_exact pls_n12_B1 on sonar resample 0: 12 qubits > 8
+skip knee_nys pls_n12_B1 on sonar resample 4: 12 qubits > 8
+skip knee_exact pls_n12_B1 on sonar resample 4: 12 qubits > 8
+skip knee_nys pls_n12_B1 on sonar resample 9: 12 qubits > 8
+skip knee_exact pls_n12_B1 on sonar resample 9: 12 qubits > 8
+skip knee_nys pls_n12_B1 on sonar resample 7: 12 qubits > 8
+skip knee_exact pls_n12_B1 on sonar resample 7: 12 qubits > 8
+[Parallel(n_jobs=8)]: Done  34 out of  40 | elapsed:  8.1min remaining:  1.4min
+[Parallel(n_jobs=8)]: Done  40 out of  40 | elapsed:  9.0min finished
+done in 9.0 min -> results_noisy_control_teacher\nc_report.txt

@@ -1,0 +1,51 @@
+\begin{table}[t]
+\centering
+\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.15}
+\caption{Pooled paired difference to tuned RBF (16 datasets, mean over 20 resamples, 95\% interval from the corrected resampled $t$). $^{\ddagger}$: interval inside the $\pm0.02$ margin (equivalent). }
+\label{tab:pooled}
+\textit{(a) Accuracy}\\[0.4ex]
+\begin{tabular}{lrc}
+\toprule
+Kernel & Mean acc. & $\Delta$ accuracy [95\% CI] \\
+\midrule
+Angle-F & 0.894 & +0.001 [$-$0.006, +0.008]$^{\ddagger}$ \\
+Angle-P & 0.895 & +0.002 [$-$0.005, +0.010]$^{\ddagger}$ \\
+IQP-F & 0.893 & +0.000 [$-$0.006, +0.005]$^{\ddagger}$ \\
+IQP-P & 0.892 & $-$0.002 [$-$0.008, +0.004]$^{\ddagger}$ \\
+ZZ-F & 0.890 & $-$0.003 [$-$0.010, +0.004]$^{\ddagger}$ \\
+ZZ-P & 0.888 & $-$0.005 [$-$0.010, +0.000]$^{\ddagger}$ \\
+RBF (tuned) & 0.893 & reference \\
+RBF (default $\gamma$) & 0.896 & +0.003 [$-$0.005, +0.011]$^{\ddagger}$ \\
+Linear & 0.851 & $-$0.042 [$-$0.050, $-$0.033] \\
+Poly-2 (tuned) & 0.846 & $-$0.047 [$-$0.058, $-$0.035] \\
+Amplitude-F & 0.845 & $-$0.048 [$-$0.058, $-$0.038] \\
+Gradient boosting & 0.884 & $-$0.009 [$-$0.017, $-$0.001]$^{\ddagger}$ \\
+Random forest & 0.887 & $-$0.006 [$-$0.013, +0.002]$^{\ddagger}$ \\
+$k$NN & 0.890 & $-$0.004 [$-$0.014, +0.007]$^{\ddagger}$ \\
+MLP & 0.885 & $-$0.008 [$-$0.018, +0.002]$^{\ddagger}$ \\
+\bottomrule
+\end{tabular}
+\medskip
+\textit{(b) Balanced accuracy and macro-F1}\\[0.4ex]
+\begin{tabular}{lcc}
+\toprule
+Kernel & $\Delta$ balanced accuracy [95\% CI] & $\Delta$ macro-F1 [95\% CI] \\
+\midrule
+Angle-F & $-$0.001 [$-$0.008, +0.006]$^{\ddagger}$ & $-$0.004 [$-$0.013, +0.004]$^{\ddagger}$ \\
+Angle-P & +0.000 [$-$0.010, +0.010]$^{\ddagger}$ & $-$0.002 [$-$0.015, +0.010]$^{\ddagger}$ \\
+IQP-F & $-$0.003 [$-$0.010, +0.004]$^{\ddagger}$ & $-$0.005 [$-$0.014, +0.004]$^{\ddagger}$ \\
+IQP-P & $-$0.006 [$-$0.014, +0.003]$^{\ddagger}$ & $-$0.009 [$-$0.020, +0.003] \\
+ZZ-F & $-$0.007 [$-$0.015, +0.001]$^{\ddagger}$ & $-$0.009 [$-$0.018, +0.000]$^{\ddagger}$ \\
+ZZ-P & $-$0.009 [$-$0.016, $-$0.003]$^{\ddagger}$ & $-$0.012 [$-$0.020, $-$0.004]$^{\ddagger}$ \\
+RBF (tuned) & reference & reference \\
+RBF (default $\gamma$) & +0.001 [$-$0.008, +0.010]$^{\ddagger}$ & $-$0.002 [$-$0.013, +0.009]$^{\ddagger}$ \\
+Linear & $-$0.053 [$-$0.063, $-$0.043] & $-$0.064 [$-$0.076, $-$0.052] \\
+Poly-2 (tuned) & $-$0.055 [$-$0.069, $-$0.042] & $-$0.061 [$-$0.078, $-$0.045] \\
+Amplitude-F & $-$0.058 [$-$0.069, $-$0.047] & $-$0.065 [$-$0.079, $-$0.050] \\
+Gradient boosting & $-$0.007 [$-$0.016, +0.003]$^{\ddagger}$ & $-$0.006 [$-$0.017, +0.005]$^{\ddagger}$ \\
+Random forest & $-$0.003 [$-$0.012, +0.006]$^{\ddagger}$ & $-$0.002 [$-$0.013, +0.008]$^{\ddagger}$ \\
+$k$NN & +0.002 [$-$0.009, +0.014]$^{\ddagger}$ & +0.006 [$-$0.007, +0.019]$^{\ddagger}$ \\
+MLP & $-$0.013 [$-$0.027, +0.000] & $-$0.016 [$-$0.033, +0.000] \\
+\bottomrule
+\end{tabular}
+\end{table}

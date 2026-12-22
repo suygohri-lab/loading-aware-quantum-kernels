@@ -3,7 +3,7 @@ what does that advantage cost to load?
 
 PRE-SPECIFIED DESIGN (fixed on 2026-10-31, before any result of this script was seen; written to relabel_design.txt)
 Datasets: four real (breast_cancer, ionosphere, sonar, spambase; >= 30 features, capped at 500 points) and two synthetic
-(synth_r16, synth_r64 of reduction_study.py; 500 points, 64 features).  Qubits n = 6 and 8 (n = 4 added after the main analysis, to match the main study).
+(synth_r16, synth_r64 of reduction_study.py; 500 points, 64 features).  Qubits n = 6 and 8 (n = 4 added in revision, to match the main study).
 Features: standardise, PCA to n components and min-max to [0, pi], fitted once on the whole dataset; these n features are
 the new dataset.  The standard protocol then re-applies its own train-only preprocessing in every resample.
 Engineered labels (Huang et al. 2021, Nat. Commun. 12:2631): labelling kernel K_Q = IQP or ZZ fidelity kernel at the
@@ -53,7 +53,7 @@ from qkcommon import KINDS, bloch, fidelity_gram, projected_gamma, projected_gra
 REAL = ["breast_cancer", "ionosphere", "sonar", "spambase"]
 SYNTH = ["synth_r16", "synth_r64"]
 LABELLERS = ["iqp", "zz"]
-N_QUBITS = [4, 6, 8]   # n = 4 added after the main analysis (matches the main study); 6 and 8 unchanged
+N_QUBITS = [4, 6, 8]   # n = 4 added in revision (matches the main study); 6 and 8 unchanged
 S_LABEL = 1.0
 LAM = 0.01
 

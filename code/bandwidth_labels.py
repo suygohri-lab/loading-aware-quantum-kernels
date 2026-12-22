@@ -1,7 +1,7 @@
-"""Does the surrogate result depend on the labelling bandwidth?  Also: labels from a kernel outside
-the tested set.
+"""Does the surrogate result depend on the labelling bandwidth?  (Reviewer issue F1, and F2: labels from a kernel outside
+the tested set.)
 
-DESIGN (added after the main analysis, 2026-11-01; nothing else changed)
+DESIGN (added in revision, 2026-11-01, after the reviewer-style audit; nothing else changed)
 The positive control built its labels from the IQP or ZZ fidelity kernel at s = 1, a value on the tuning grid.  Here the
 labels are built in the same way (relabel_study.py: same datasets, preprocessing, lam = 0.01, median threshold) but at
 labelling bandwidths s_L in {0.15, 0.3, 0.7, 1.0}; 0.15, 0.3 and 0.7 are NOT on the grid.  In addition (F2), labels are

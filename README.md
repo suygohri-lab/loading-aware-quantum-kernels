@@ -1,89 +1,60 @@
-# What Does Loading Classical Data Cost a Quantum Kernel?
+# Loading-Aware Design of Quantum Kernels
 
 Code and result files for the paper
 
-> Suyash. *What Does Loading Classical Data Cost a Quantum Kernel? A Budget-Matched Benchmark of Encodings, Accuracy and Circuit Cost.* Submitted to *Quantum Machine Intelligence* (2026).
+> Suyash. *Loading-Aware Design of Quantum Kernels: Minimising Data-Loading Cost at Near-Optimal Accuracy.* Submitted to *Quantum Machine Intelligence* (2026).
 
-The scripts compare quantum kernels (angle, IQP, ZZ and amplitude encodings, fidelity and projected constructions) with tuned classical kernels and tree ensembles under one shared tuning budget. They also count the full loading cost of each model: two-qubit gates per circuit, circuits per Gram matrix, shots, and circuits spent on bandwidth tuning. Everything is exact statevector or density-matrix **simulation**; no quantum hardware or IBM account is needed.
+The study treats the design of a quantum kernel as an optimisation problem: minimise the loading cost of a tuned model (two-qubit gates executed over all bandwidths tried, all circuits of the kernel matrix and all shots) subject to a balanced accuracy within a small margin of the most accurate design. It compares angle, IQP, ZZ, amplitude and re-uploading encodings with tuned classical models on 20 datasets (tabular data, medical images and time series), searches the design space jointly, tests the selected designs under finite shots and the noise models of three IBM Quantum processors, and checks the method with positive controls.
 
-Every number, table and figure in the paper is read from the files in `results/` by the scripts in `code/`. Nothing is typed in by hand.
+Everything is exact statevector or density-matrix **simulation**. No quantum hardware or IBM account is needed. Every number in the paper is read from the files in `results/`.
 
 ## Contents
 
 ```
-code/              all Python scripts (run from this folder; they import each other)
-results/           the result files used in the paper (CSV and text reports)
-results/design/    design-stage power analysis for the equivalence margin
-reproduce.bat/.sh  re-run every experiment, then rebuild all outputs (several hours)
-make_outputs.bat/.sh  rebuild tables, figures and Online Resources from results/ (a few minutes)
-requirements.txt   package versions used for the paper
+code/       all Python scripts and the Windows .bat files that ran them (run from code/; the scripts import each other)
+results/    the result files used in the paper (CSV and text reports; each run also wrote a *_design.txt before computing)
+requirements.txt
 ```
 
 ## Setup
 
-Python 3.13 was used for the paper. Other recent versions should work.
+Python 3.13 was used. Other recent versions should work.
 
 ```
 pip install -r requirements.txt
 cd code
-python qkcommon.py --selftest     # should print SELFTEST PASSED
+python qkcommon.py --selftest
 ```
 
-The OpenML datasets are downloaded on first use and cached in `code/data_cache/`.
+OpenML, MedMNIST and UCR datasets are downloaded on first use and cached in `code/data_cache/`.
 
-## Rebuild the paper's tables and figures (minutes)
-
-Windows: `make_outputs.bat`   Linux/macOS: `bash make_outputs.sh`
-
-This writes the LaTeX tables to `results/tables/`, the figures to `results/figs/` and the Online Resources (supplementary CSV files) to `online_resources/`.
-
-## Re-run all experiments (several hours)
-
-Windows: `reproduce.bat 6`   Linux/macOS: `bash reproduce.sh 6`
-
-The argument is the number of worker processes. The scripts overwrite the files in `results/`. Each step writes a log file `results/log_<step>.txt`. On a laptop with an Intel Core 5 210H CPU and ten workers, the longest steps took about 1.8 h (qubit scaling), 36 min (device replay), 27 min (positive control) and 15 min (main study).
-
-Both runners set the two environment variables the paper uses:
+All experiments select models by **balanced accuracy** with one shared tuning grid. The .bat files set the required environment variables:
 
 ```
-QK_TIE=middle                                              # ties broken towards the centre of the grid
-QK_S_GRID=0.002,0.005,0.01,0.02,0.05,0.1,0.25,0.5,1,2,4,8  # bandwidth grid
+QK_METRIC=bacc   QK_TIE=middle   QK_S_GRID=0.002,0.005,0.01,0.02,0.05,0.1,0.25,0.5,1,2,4,8
 ```
 
-If you run a script by hand, set them first. Every study script accepts `--help`, and most accept `--quick` for a small test run.
+On Linux or macOS, export these three variables and run the `python` lines of the .bat files.
 
-## Which script produces what
+## Which script produced which result
 
-| Script | Paper section | Main outputs |
+| Paper part | Runner | Result folder |
 |---|---|---|
-| `multi_dataset_study.py` | Main study: 16 datasets, n = 4, 20 resamples | `mds_*` |
-| `qubit_scaling_study.py` | Accuracy from 4 to 12 qubits | `qs_*` |
-| `fixed_bandwidth_study.py` | Fixed-bandwidth reference (s = 1), concentration | `fb_*` |
-| `gate_counts.py` | Compiled two-qubit gates of the embedding circuits | `gate_counts.csv`, `circuits_per_gram.csv` |
-| `loading_counts.py` | Exact amplitude loading: gate counts and cost ratio | `loading_*` |
-| `cost_frontier.py`, `lever_table.py` | Loading bill and its levers | `frontier*.csv`, `lever_*` |
-| `surrogate_study.py` | Surrogate tuning and Nyström landmarks | `sur_*` |
-| `stationarity_study.py` | Kernel class (stationarity index) | `stat_*` |
-| `rank_check.py` | Effective dimension of the Gram matrices | `rank_*` |
-| `relabel_study.py` | Positive control on engineered labels | `rel_*` |
-| `rel_edge_check.py` | Positive control with the grid extended to s = 64 | `rel_edge_*` |
-| `rel_surrogate.py` | Surrogate tuning on engineered labels | `relsur_*` |
-| `bandwidth_labels.py` | Labelling-bandwidth test | `bwl_*` |
-| `dose_response.py` | Detection limit | `dose_*` |
-| `reduction_study.py` | Reduction before amplitude loading (H1) | `reduction_*` |
-| `shots_device_study.py`, `device_reanalysis.py` | Finite shots, device-model replay | `shots_*`, `device_*` |
-| `v2_analysis.py` | Per-dataset equivalence, geometry, pooled reduction analysis | `v2_*` |
-| `power_analysis.py` | Design-stage choice of the margin δ = 0.02 | `design/power_analysis.txt` |
-| `make_tables.py`, `make_figures.py`, `make_online_resources.py` | Tables, figures, Online Resources | `tables/`, `figs/`, `online_resources/` |
+| Main comparison of fixed encodings (16 benchmark datasets) | `run_part1_bacc.bat` | `results_part1_bacc` |
+| Main comparison on medical images and time series; design search on them | `run_modalities.bat` | `results_modalities_main`, `results_modalities_pareto` |
+| Finite-shot study and loading cost of fixed encodings (20 datasets) | `run_shots_20.bat` | `results_shots_20` (gate counts in `results_v2`) |
+| Kernel diagnostics, fixed bandwidth, amplitude check, qubit sweep, design choices (graph layouts, dense and re-uploading encodings, reductions, PLS), Nyström at fixed cost, graph layouts under noise | `run_onestudy.bat` | `results_onestudy/*` |
+| Data reduction before amplitude loading; surrogate tuning | `reduction_study_bacc.py`, `surrogate_study.py` (see `results_onestudy/reduction_amp`, `results_onestudy/surrogate`) | `results_onestudy/reduction_amp`, `results_onestudy/surrogate` |
+| Joint loading-aware search (10 benchmark datasets) | `run_pareto.bat` | `results_pareto` |
+| Selected designs under finite shots | `run_pareto_shots.bat` | `results_pareto_shots` |
+| Selected designs under device noise | `run_pareto_device.bat`, `run_pareto_device_bc.bat` | `results_pareto_device`, `results_pareto_device_bc` |
+| Positive controls (teacher–student), noise-free and under noise | `run_teacher_control.bat` | `results_pareto_control_teacher`, `results_noisy_control_teacher` |
+| Expressibility of the searched designs | `run_expressibility.bat` | `results_expressibility` |
 
-Shared code is in `qkcommon.py` (encodings and kernels), `datasets_cv.py` (datasets and resampling), `gram_spread.py` (shared tuning grid and tie rule) and `extended_study.py` (corrected resampled t test and helpers). `environment_report.py` writes `results/environment.txt`.
+`run_onestudy.bat 8` first runs every step in a quick mode on two datasets, stops if any step fails, and then runs the full study (about 7 hours on an 8-core laptop). Finished steps are skipped when it is started again. `results_onestudy/SUMMARY.txt` lists the status of every step.
 
-The files `results/surrogate_design.txt`, `results/relabel_design.txt` and `results/design_v2.txt` record the designs that were fixed before the corresponding full runs.
-
-## Citation
-
-If you use this code, please cite the paper (see `CITATION.cff`).
+Figures: `make_figures_onestudy.py` (loading-cost figure) and `make_part2_figures_onestudy.py` (Pareto front and noise figure).
 
 ## Licence
 
-MIT (see `LICENSE`).
+MIT, see `LICENSE`.

@@ -1,0 +1,20 @@
+Routing target: FakeSherbrooke (stored 2025 replay, NOT live hardware) | native basis: ['id', 'sx', 'rz', 'x', 'ecr']
+n=2 done
+n=3 done
+n=4 done
+n=5 done
+n=6 done
+n=7 done
+n=8 done
+n=9 done
+n=10 done
+n=11 done
+n=12 done
+Analytic check (state circuit, all-to-all, opt 1: IQP/ZZ = L*n*(n-1), angle = 0): passed
+
+Comparison with manuscript Table X (n=4, FakeSherbrooke, routed): IQP-F 84, ZZ-F 82 two-qubit gates (fidelity); IQP-P / ZZ-P 42 (projected state circuit).
+  iqp opt1: fidelity 84-84 (median 84.0; manuscript 84) | projected 42-42 (median 42.0; manuscript 42)
+  iqp opt3: fidelity 64-82 (median 64.0; manuscript 84) | projected 33-42 (median 33.0; manuscript 42)
+  zz opt1: fidelity 84-84 (median 84.0; manuscript 82) | projected 42-42 (median 42.0; manuscript 42)
+  zz opt3: fidelity 64-82 (median 64.0; manuscript 82) | projected 33-42 (median 33.0; manuscript 42)
+Routed counts depend on the transpiler seed, opt level and chosen qubits; a difference from Table X is a reporting issue to resolve, not an error of the analytic check.

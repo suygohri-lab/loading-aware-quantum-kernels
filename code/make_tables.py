@@ -69,9 +69,11 @@ def restyle(text, name=""):
         text = text.replace("\\centering\n\\footnotesize\\setlength{\\tabcolsep}{3pt}", "\\centering\n\\scriptsize\\setlength{\\tabcolsep}{2.5pt}", 1)
     if name == "positive":
         text = text.replace("\\centering\n\\footnotesize\\setlength{\\tabcolsep}{3pt}", "\\centering\n\\scriptsize\\setlength{\\tabcolsep}{1.6pt}", 1)
-    if name in ("surrogate", "positive", "bill", "kernelclass"):
+    if name in ("surrogate", "positive", "bill", "kernelclass", "pooled", "fg", "shots"):
         text = text.replace("\\centering\n\\footnotesize\\setlength{\\tabcolsep}{3pt}", "\\centering\n\\scriptsize\\setlength{\\tabcolsep}{2.5pt}", 1)
-    if name in ("datasets", "conc", "gates", "gridedge", "shots", "frontier", "fixed"):
+    if name == "bill":
+        text = text.replace("\\setlength{\\tabcolsep}{2.5pt}", "\\setlength{\\tabcolsep}{1.6pt}", 1)
+    if name in ("datasets", "conc", "gates", "gridedge", "frontier", "fixed"):
         text = text.replace("\\setlength{\\tabcolsep}{3pt}", "\\setlength{\\tabcolsep}{6pt}", 1)
     return text
 
@@ -139,39 +141,32 @@ def tab_pooled(res, out):
         return
     p = pd.read_csv(f)
     p = p[p.dataset == "POOLED"]
-    c = pd.read_csv(g)
-    means = c.groupby(["dataset", "kernel"]).test_acc.mean().unstack()
-    ranks = means[[k for k in ORDER if k != "classical/rbf_scale"]].rank(axis=1, ascending=False).mean()
+    means = pd.read_csv(g).groupby(["dataset", "kernel"]).test_acc.mean().unstack()
+    groups = [("Quantum kernels", QKERN + ["amplitude/fidelity"]),
+              ("Classical kernels", ["classical/rbf", "classical/rbf_scale", "classical/linear", "classical/poly2_normalised"]),
+              ("Other classical models", [e for e in EXTRA if e in means.columns])]
     rows = []
-    for k in ORDER:
-        if k == "classical/rbf":
-            rows.append(f"{NAME[k]} & {means[k].mean():.3f} & \\multicolumn{{3}}{{c}}{{reference}} & {ranks[k]:.2f} \\\\")
-            continue
-        cols = []
-        for met in ("test_acc", "test_bacc", "test_f1"):
-            r = p[(p.metric == met) & (p.kernel == k)].iloc[0]
-            cols.append(ci(r["mean"], r.lo, r.hi) + ("$^{\\ddagger}$" if bool(r.equivalent_95ci) else ""))
-        rk = f"{ranks[k]:.2f}" if k in ranks else "--"
-        rows.append(f"{NAME[k]} & {means[k].mean():.3f} & " + " & ".join(cols) + f" & {rk} \\\\")
-    rowsA, rowsB = [], []
-    for k in ORDER + [e for e in EXTRA if e in means.columns]:
-        if k == "classical/rbf":
-            rowsA.append(f"{NAME[k]} & {means[k].mean():.3f} & reference \\\\")
-            rowsB.append(f"{NAME[k]} & reference & reference \\\\")
-            continue
-        cols = []
-        for met in ("test_acc", "test_bacc", "test_f1"):
-            r = p[(p.metric == met) & (p.kernel == k)].iloc[0]
-            cols.append(ci(r["mean"], r.lo, r.hi) + ("$^{\\ddagger}$" if bool(r.equivalent_95ci) else ""))
-        rk = f"{ranks[k]:.2f}" if k in ranks else "--"
-        rowsA.append(f"{NAME[k]} & {means[k].mean():.3f} & {cols[0]} \\\\")
-        rowsB.append(f"{NAME[k]} & {cols[1]} & {cols[2]} \\\\")
-    ta = tabular(3, rowsA, "lrc", "Kernel & Mean acc. & $\\Delta$ accuracy [95\\% CI] \\\\")
-    tb = tabular(3, rowsB, "lcc", "Kernel & $\\Delta$ balanced accuracy [95\\% CI] & $\\Delta$ macro-F1 [95\\% CI] \\\\")
-    write(out, "tab_pooled", "\\begin{table}[t]\n\\centering\n\\caption{Pooled paired difference to tuned RBF (16 datasets, mean over 20 resamples, 95\\% interval "
-          "from the corrected resampled $t$). $^{\\ddagger}$: interval inside the $\\pm0.02$ margin (equivalent). "
-          "}\n\\label{tab:pooled}\n"
-          "\\textit{(a) Accuracy}\\\\[0.4ex]\n" + ta + "\n\\medskip\n\\textit{(b) Balanced accuracy and macro-F1}\\\\[0.4ex]\n" + tb + "\n\\end{table}\n")
+    for gi, (title, ks) in enumerate(groups):
+        if gi:
+            rows.append("\\midrule")
+        rows.append(f"\\multicolumn{{5}}{{@{{}}l}}{{\\textit{{{title}}}}} \\\\")
+        for k in ks:
+            if k == "classical/rbf":
+                rows.append(f"{NAME[k]} & {means[k].mean():.3f} & \\multicolumn{{3}}{{c}}{{reference}} \\\\")
+                continue
+            cols = []
+            for met in ("test_acc", "test_bacc", "test_f1"):
+                r = p[(p.metric == met) & (p.kernel == k)].iloc[0]
+                mark = "$^{\\ddagger}$" if bool(r.equivalent_95ci) else "\\phantom{$^{\\ddagger}$}"
+                cols.append("\\mstack{" + num(r["mean"], 3, True) + mark + "\\\\[-1pt][" + num(r.lo, 3, True) + ", "
+                            + num(r.hi, 3, True) + "]}")
+            rows.append(f"{NAME[k]} & {means[k].mean():.3f} & " + " & ".join(cols) + " \\\\")
+    hdr = ("Model & \\mstack{Mean\\\\accuracy} & \\mstack{$\\Delta$ accuracy\\\\(95\\% CI)} & "
+           "\\mstack{$\\Delta$ balanced accuracy\\\\(95\\% CI)} & \\mstack{$\\Delta$ macro-F1\\\\(95\\% CI)} \\\\")
+    tab = tabular(5, rows, "@{}lcccc@{}", hdr)
+    write(out, "tab_pooled", "\\begin{table}[t]\n\\centering\n" + MSTACK + "\n\\caption{Pooled paired difference to the tuned RBF "
+          "kernel over the 16 datasets ($n=4$, 20 resamples; 95\\% interval from the corrected resampled $t$). "
+          "$^{\\ddagger}$: interval inside the $\\pm0.02$ margin (equivalent).}\n\\label{tab:pooled}\n" + tab + "\n\\end{table}\n")
 
 
 def tab_gridedge(res, out):
@@ -362,6 +357,9 @@ def tab_reduction(res, out):
 
 
 def tab_shots(res, out):
+    sd = shots_fine_dir(res)
+    if sd is not None:
+        return tab_shots_fine(sd, out)
     f = res / "shots_summary.csv"
     if not f.exists():
         return
@@ -376,6 +374,26 @@ def tab_shots(res, out):
     write(out, "tab_shots", "\\begin{table}[t]\n\\centering\n\\caption{Finite-shot sampling at fixed ideal hyper-parameters (6 datasets, 10 resamples): mean accuracy loss versus the exact kernel "
           "and RMS error of the off-diagonal Gram entries.}\n\\label{tab:shots}\n\\footnotesize\n"
           + tabular(7, rows, "lrrrrrr", hdr).replace("\\midrule\n\\cmidrule", "\\cmidrule") + "\n\\end{table}\n")
+
+
+def tab_shots_fine(sd, out):
+    """Finer finite-shot run: mean accuracy loss per shot count; * marks accuracy-preserving counts (shot_matched_bill.py)."""
+    ls = pd.read_csv(sd / "shotbill_loss.csv")
+    Ns = sorted(ls.shots.unique())
+    lab = {100: "$10^2$", 1000: "$10^3$", 2000: "$2{\\cdot}10^3$", 3000: "$3{\\cdot}10^3$", 5000: "$5{\\cdot}10^3$",
+           10000: "$10^4$", 20000: "$2{\\cdot}10^4$", 50000: "$5{\\cdot}10^4$"}
+    rows = []
+    for k in ["Angle-F", "Angle-P", "IQP-F", "IQP-P", "ZZ-F", "ZZ-P"]:
+        z = ls[ls.kernel == k].sort_values("shots")
+        tail = z.ok_rbf[::-1].cummin()[::-1].values
+        cells = [f"{v:.3f}" + ("$^*$" if ok else "") for v, ok in zip(z.loss_mean, tail)]
+        rows.append(f"{k} & " + " & ".join(cells) + " \\\\")
+    hdr = "Kernel & " + " & ".join(lab.get(int(N), str(N)) for N in Ns) + " \\\\"
+    write(out, "tab_shots", "\\begin{table}[t]\n\\centering\n\\caption{Finite-shot sampling at fixed ideal hyper-parameters (6 datasets, "
+          "10 resamples): mean accuracy loss against the exact kernel at $N$ shots per circuit. $^*$: accuracy-preserving, i.e. the "
+          "finite-shot model is equivalent to the tuned RBF kernel (95\\% interval of the pooled difference within $\\pm0.02$) "
+          "at this and every larger tested $N$.}\n\\label{tab:shots}\n\\footnotesize\n"
+          + tabular(len(Ns) + 1, rows, "l" + "r" * len(Ns), hdr) + "\n\\end{table}\n")
 
 
 def tab_calib(res, out):
@@ -417,6 +435,14 @@ def tab_device(res, out):
           "\\textit{(a) Accuracy and Gram bias}\\\\[0.4ex]\n" + ta + "\n\\medskip\n\\textit{(b) Accuracy changes}\\\\[0.4ex]\n" + tb + "\n\\end{table}\n")
 
 
+def shots_fine_dir(res):
+    """Folder of the finer finite-shot run: results/shots_fine (released layout) or results_shots_fine next to --results."""
+    for d in (res / "shots_fine", res.parent / "results_shots_fine"):
+        if (d / "shotbill.csv").exists():
+            return d
+    return None
+
+
 def tab_bill(res, out):
     f = res / "lever_bill.csv"
     if not f.exists():
@@ -424,19 +450,32 @@ def tab_bill(res, out):
     b = pd.read_csv(f).set_index("kernel")
     if "circuits_model" not in b:
         return print("skip tab_bill (old lever_bill.csv; rerun lever_table.py)")
+    sd = shots_fine_dir(res)
+    if sd is None:
+        return print("skip tab_bill (no results_shots_fine/shotbill.csv; run run_shots_fine.bat)")
+    sb = pd.read_csv(sd / "shotbill.csv").set_index("kernel")
+    ls = pd.read_csv(sd / "shotbill_loss.csv")
     rows = []
     for k in ["Angle-F", "Angle-P", "IQP-F", "IQP-P", "ZZ-F", "ZZ-P"]:
-        r = b.loc[k]
+        r, s = b.loc[k], sb.loc[k]
+        n_star = int(s.shots_matched)
+        lower = s.shots_lower
+        rng = f"{int(lower) / 1000:g}--{n_star / 1000:g}" if pd.notna(lower) else f"$\\le${n_star / 1000:g}"
+        if str(s.bound).startswith("lower"):
+            rng = f"$>${n_star / 1000:g}"
         rows.append(f"{k} & {r.twoq_per_circuit:.0f} & {r.circuits_per_gram:,.0f} & {r.circuits_model:,.0f} ({r.tuning_factor:.1f}$\\times$) & "
-                    f"{r.shots_per_circuit:g} & {sci(r.loads)} & {sci(r.twoq_gate_executions)} \\\\".replace(",", "\\,"))
+                    f"{r.shots_per_circuit:g} & {rng} & {sci(s.circuit_executions_matched)} & {sci(s.twoq_executions_matched)} \\\\".replace(",", "\\,"))
     hdr = ("Kernel & \\mstack{2q gates\\\\per circuit} & \\mstack{Circuits per\\\\Gram matrix} & \\mstack{Circuits per\\\\tuned model} & "
-           "\\mstack{Shots per\\\\circuit} & Loads & \\mstack{2q gate\\\\executions} \\\\")
+           "\\mstack{Shots,\\\\precision\\\\rule} & \\mstack{Shots\\\\($10^3$),\\\\accuracy-\\\\preserving} & \\mstack{Circuit\\\\executions} & \\mstack{2q gate\\\\executions} \\\\")
     write(out, "tab_bill", "\\begin{table}[t]\n\\centering\n" + MSTACK + "\n\\caption{The loading bill of one tuned quantum-kernel "
-          "model at the baseline ($n=4$, $M=100$ training and 50 test points, routed circuits at optimisation level 3, shot rule "
-          "$c=2$). A tuned model builds the training block of the Gram matrix for each of the 12 bandwidths and the test block "
-          "once; the factor in brackets is the increase over a single Gram matrix. Loads are circuits $\\times$ shots; two-qubit "
-          "(2q) gate executions are loads $\\times$ gates per circuit.}\n\\label{tab:bill}\n\\footnotesize\n"
-          + tabular(7, rows, "lrrrrrr", hdr) + "\n\\end{table}\n")
+          "model at the baseline ($n=4$, $M=100$ training and 50 test points, routed circuits at optimisation level 3). A tuned model "
+          "builds the training block of the Gram matrix for each of the 12 bandwidths and the test block once; the factor in brackets "
+          "is the increase over a single Gram matrix. Precision rule: shots for a standard error of half the spread of the Gram "
+          "entries. Accuracy-preserving: the range between the largest tested shot count that fails and the smallest at which the "
+          "finite-shot model is equivalent to the tuned RBF kernel within $\\delta=0.02$, at it and every larger tested count "
+          "(finite-shot study, 6 datasets). Circuit and "
+          "two-qubit (2q) gate executions are given at the upper end of that range.}\n\\label{tab:bill}\n\\footnotesize\n"
+          + tabular(8, rows, "lrrrrrrr", hdr) + "\n\\end{table}\n")
 
 
 def tab_kernelclass(res, out):
@@ -448,7 +487,15 @@ def tab_kernelclass(res, out):
     rd = pd.read_csv(fd)
     if "eff_dim_s1" not in rd:
         return print("skip tab_kernelclass (old rank_data.csv; rerun rank_check.py)")
-    rd = rd.groupby("kernel")[["eff_dim", "eff_dim_s1", "n_train"]].median()
+    rc = res / "rank_centred.csv"
+    centred = rc.exists()
+    if centred:
+        rcd = pd.read_csv(rc)
+        rbf_c = rcd[rcd.kernel == "classical/rbf"].eff_dim_centred.median()
+        rbf_c1 = rcd[rcd.kernel == "classical/rbf"].eff_dim_centred_s1.median()
+        rd = rcd.rename(columns={"eff_dim_centred": "e_t", "eff_dim_centred_s1": "e_1"}).groupby("kernel")[["e_t", "e_1", "n_train"]].median()
+    else:
+        rd = rd.rename(columns={"eff_dim": "e_t", "eff_dim_s1": "e_1"}).groupby("kernel")[["e_t", "e_1", "n_train"]].median()
     rows = []
     for k in QKERN + ["amplitude/fidelity"]:
         if k == "amplitude/fidelity":
@@ -457,19 +504,22 @@ def tab_kernelclass(res, out):
             continue
         t, u = st.loc[(k, "tuned")], st.loc[(k, "s=1")]
         if k.endswith("fidelity"):
-            e_t = f"{rd.loc[k, 'eff_dim']:.1f}"
-            e_1 = f"{rd.loc[k, 'eff_dim_s1']:.1f}"
+            e_t = f"{rd.loc[k, 'e_t']:.1f}"
+            e_1 = f"{rd.loc[k, 'e_1']:.1f}"
         else:
             e_t = e_1 = "--"
         rows.append(f"{NAME[k]} & {num(t['50%'], 2)} [{num(t['25%'], 2)}, {num(t['75%'], 2)}] & "
                     f"{num(u['50%'], 2)} [{num(u['25%'], 2)}, {num(u['75%'], 2)}] & {e_t} & {e_1} \\\\")
+    if centred:
+        rows.append(f"RBF (tuned) & \\multicolumn{{2}}{{c}}{{0 (stationary by construction)}} & {rbf_c:.1f} & {rbf_c1:.1f} \\\\")
     hdr = ("Kernel & \\mstack{Stationarity index\\\\tuned $s^*$} & \\mstack{Stationarity index\\\\$s=1$} & "
            "\\mstack{Eff. dimension\\\\tuned $s^*$} & \\mstack{Eff. dimension\\\\$s=1$} \\\\")
     write(out, "tab_kernelclass", "\\begin{table}[t]\n\\centering\n" + MSTACK + "\n\\caption{Kernel class at the tuned and at the "
           "unscaled bandwidth. Stationarity index: median [quartiles] over the 320 main-study cells of "
           "$\\mathrm{mean}|K(\\mathbf{x},\\mathbf{z})-K(\\mathbf{x}+\\mathbf{t},\\mathbf{z}+\\mathbf{t})|$ relative to the spread of $K$ "
-          "(0: stationary). Effective dimension $(\\sum\\lambda)^2/\\sum\\lambda^2$ of the fidelity Gram matrix on the same "
-          f"main-study training blocks (median over datasets, {rd.n_train.median():.0f} points, first resample) at $s^*$ and at $s=1$." + "}\n\\label{tab:kernelclass}\n\\footnotesize\n" + tabular(5, rows, "lcccc", hdr) + "\n\\end{table}\n")
+          "(0: stationary). Effective dimension $(\\sum\\lambda)^2/\\sum\\lambda^2$ of the " + ("centred " if centred else "") + "fidelity Gram matrix on the same "
+          f"main-study training blocks (median over datasets, {rd.n_train.median():.0f} points, first resample) at $s^*$ and at $s=1$"
+          + "." + "}\n\\label{tab:kernelclass}\n\\footnotesize\n" + tabular(5, rows, "lcccc", hdr) + "\n\\end{table}\n")
 
 
 def tab_surrogate(res, out):
@@ -572,6 +622,39 @@ def tab_bwl(res, out):
           "\\label{tab:bwl}\n\\footnotesize\n" + tabular(6, rows, "lrrccc", hdr) + "\n\\end{table}\n")
 
 
+def tab_fg(res, out):
+    """Finer bandwidth search on engineered labels (finer_grid_check.py); the nested-grid run when present."""
+    nested = next((d for d in (res / "fg_nested", res.parent / "results_fg_nested") if (d / "fg_paired.csv").exists()), None)
+    f = (nested or res) / "fg_paired.csv"
+    if not f.exists():
+        return print("skip tab_fg (fg_paired.csv missing)")
+    d = pd.read_csv(f)
+    key = d.set_index(["labeller", "s_label", "n_qubits", "model", "reference"])
+    rows = []
+    for (lab, sl, n) in d[["labeller", "s_label", "n_qubits"]].drop_duplicates().sort_values(
+            ["labeller", "s_label", "n_qubits"]).itertuples(index=False):
+        k = (lab, sl, n)
+        gap = key.loc[k + ("oracle", "coarse")]
+        cells = [ci2(gap["mean"], gap.lo, gap.hi)]
+        for srch in ("fine", "refine"):
+            g = key.loc[k + (srch, "coarse")]
+            share = f" ({100 * g['mean'] / gap['mean']:.0f}\\%)" if gap.lo > 0 else ""
+            cells.append("\\mstack{" + num(g["mean"], 3, True) + share + "\\\\[-1pt][" + num(g.lo, 3, True) + ", "
+                         + num(g.hi, 3, True) + "]}")
+        g = key.loc[k + ("oracle", "fine")]
+        cells.append(ci2(g["mean"], g.lo, g.hi))
+        rows.append(f"{lab.upper()} & {sl:g} & {n} & " + " & ".join(cells) + " \\\\")
+    hdr = ("Labels & $s_L$ & $n$ & \\mstack{Oracle $-$\\\\coarse} & \\mstack{Fine $-$ coarse\\\\(share of gap)} & "
+           "\\mstack{Refine $-$ coarse\\\\(share of gap)} & \\mstack{Oracle $-$\\\\fine} \\\\")
+    write(out, "tab_fg", "\\begin{table}[t]\n\\centering\n" + MSTACK + "\n\\caption{Finer bandwidth search on engineered "
+          "labels (six datasets, 20 resamples; pooled accuracy differences with 95\\% intervals). Coarse: the shared 12-point "
+          "grid (64\\,400 circuits per tuned fidelity model); refine: 4 extra bandwidths around the coarse choice "
+          "(84\\,200, 1.31$\\times$); fine: " + ("the shared grid plus 36 log-spaced bandwidths (46 distinct; 232\\,700, 3.61$\\times$)"
+          if nested else "36 log-spaced bandwidths (183\\,200, 2.84$\\times$)") + "; oracle: the labelling "
+          "bandwidth. Share of gap: gain over coarse divided by oracle minus coarse, where the latter has a lower bound above 0.}"
+          "\n\\label{tab:fg}\n" + tabular(7, rows, "@{}lccccc c@{}".replace(" ", ""), hdr) + "\n\\end{table}\n")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--results", default="results")
@@ -581,7 +664,7 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     for fn in (tab_datasets, tab_accuracy, tab_pooled, tab_gridedge, tab_qubits, tab_fixed, tab_conc, tab_gates, tab_loading,
                tab_frontier, tab_reduction, tab_shots, tab_calib, tab_device, tab_bill, tab_kernelclass,
-               tab_surrogate, tab_positive, tab_bwl):
+               tab_surrogate, tab_positive, tab_bwl, tab_fg):
         fn(res, out)
 
 

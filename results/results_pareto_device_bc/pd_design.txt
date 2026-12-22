@@ -1,0 +1,34 @@
+Device-model replay for the designs selected by the loading-aware search (Part 2), with the method of the Part-1
+replay (shots_device_study.py --part device).
+
+PRE-SPECIFIED DESIGN (written to pd_design.txt before any result is computed)
+------------------------------------------------------------------------------------------------------
+Same as Part 1: Aer density-matrix simulation with the noise models of the stored calibration snapshots shipped with
+  qiskit-ibm-runtime (FakeFez = low-error Heron, FakeSherbrooke = median Eagle, FakeCusco = high-error Eagle; replays,
+  NOT hardware).  Fidelity circuit U(x) U(x')^dagger, transpiled once per backend and design (optimisation level 3,
+  routed, initial layout on the first n qubits) and bound per data pair; kernel entry = frequency of the all-zero
+  string; 1000 shots per circuit; stratified subset of 40 training and 20 test points of each outer resample; s* and
+  C* re-tuned on exact kernels of the same subset; training block PSD-clipped.  10 resamples per dataset.
+Datasets: breast_cancer, digits17, ionosphere, wine (the Part-1 replay datasets that are also in Part 2).
+Features: exactly as in the search (reduction and scaling fitted on the full outer training part), then subset.
+Designs per resample (from results_pareto):
+  knee_nys    the selected cheap design (q_knee) with Nystroem; landmarks = 10 of the 40 training points (25%, the
+              landmark share of the Part-1 Nystroem lever; the search's 50 landmarks do not fit 40 points)
+  knee_exact  the same circuit with the exact kernel                              (isolates the effect of Nystroem)
+  best_exact  the best exact-kernel design of the search (q_exact)
+  angle_pca4  the hand-picked design (angle, PCA-4, exact)
+  Designs with 12 qubits are skipped (a 12-qubit density matrix is too large); the count is reported.
+Bias correction (added after the first replay, pre-specified before this run): one extra identity circuit per point
+  (x against itself, ideal fidelity 1) gives d_i; the measured entries are then used as
+    raw   as measured (reproduces the first replay exactly: same circuits and seeds)
+    dep   global-depolarizing inversion: lam_i = (d_i - 2^-n)/(1 - 2^-n), lam_ij = sqrt(lam_i lam_j),
+          F = (F_meas - (1 - lam_ij) 2^-n) / lam_ij, clipped to [0, 1]                       (primary)
+    norm  F = F_meas / sqrt(d_i d_j), clipped to [0, 1]
+  for every design (exact and Nystroem).  Endpoints as below, for each variant; the identity circuits are counted.
+Per cell: ideal accuracy, device accuracy, shot-only accuracy (same 1000 shots, no device noise); change = device -
+  ideal = (shot-only - ideal) + (device - shot-only).  Balanced accuracy (primary) and accuracy.
+Endpoints per backend (pooled over datasets per resample; corrected resampled t with ratio n_test/n_train = 0.5, as in
+  the Part-1 replay): total change and noise part for each design; knee_nys - knee_exact and knee_nys - best_exact in
+  device balanced accuracy.  Two-qubit gates and depth of each transpiled fidelity circuit.
+
+RUN: datasets = ['breast_cancer', 'digits17', 'ionosphere', 'wine'], R = 10, backends = ['FakeFez', 'FakeSherbrooke', 'FakeCusco'], quick = False

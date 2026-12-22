@@ -1,0 +1,15 @@
+dataset,n_full,n_used,n_features,n_classes,majority_share,status,configurations
+pima,768,500,8,2,0.652,used,G_n4_k8
+ilpd,583,500,10,2,0.714,used,G_n4_k8
+wine,178,178,13,3,0.398876404494382,used,G_n4_k8
+breast_cancer,569,500,30,2,0.628,used,G_n4_k8 G_n4_k16 G_n8_k16 G_n12_k24
+ionosphere,351,351,34,2,0.6410256410256411,used,G_n4_k8 G_n4_k16 G_n8_k16 G_n8_k32 G_n12_k24
+sonar,208,208,60,2,0.5336538461538461,used,G_n4_k8 G_n4_k16 G_n8_k16 G_n8_k32 G_n12_k24
+spambase,4601,500,57,2,0.606,used,G_n4_k8 G_n4_k16 G_n8_k16 G_n8_k32 G_n12_k24
+digits17,361,361,64,2,0.5041551246537396,used,G_n4_k8 G_n4_k16 G_n8_k16 G_n8_k32 G_n12_k24
+digits38,357,357,64,2,0.5126050420168067,used,G_n4_k8 G_n4_k16 G_n8_k16 G_n8_k32 G_n12_k24
+digits49,361,361,64,2,0.5013850415512465,used,G_n4_k8 G_n4_k16 G_n8_k16 G_n8_k32 G_n12_k24
+pneumonia,5856,500,784,2,0.73,used,G_n4_k8 G_n4_k16 G_n8_k16 G_n8_k32 G_n12_k24
+breast_us,780,500,784,2,0.73,used,G_n4_k8 G_n4_k16 G_n8_k16 G_n8_k32 G_n12_k24
+ecg200,200,200,96,2,0.665,used,G_n4_k8 G_n4_k16 G_n8_k16 G_n8_k32 G_n12_k24
+forda,4921,500,500,2,0.514,used,G_n4_k8 G_n4_k16 G_n8_k16 G_n8_k32 G_n12_k24

@@ -1,0 +1,26 @@
+Noisy positive control: does an engineered quantum advantage survive device noise?
+
+PRE-SPECIFIED DESIGN (written to nc_design.txt before any result is computed)
+------------------------------------------------------------------------------------------------------
+Labels: the G41 label set of pareto_control.py (re-uploading G(4, 1) at s_L = 4 on global PCA-8 features; the
+  largest engineered advantage in simulation, +18 balanced-accuracy points for the labelling kernel).
+Datasets: breast_cancer, ionosphere, sonar, spambase (the control datasets); 10 resamples each.
+Replay: the method of pareto_device.py / the Part-1 replay: Aer density-matrix simulation with the stored calibration
+  snapshots FakeFez (low-error Heron) and FakeSherbrooke (median Eagle) - replays, NOT hardware; fidelity circuits
+  transpiled at optimisation level 3 onto the first 4 qubits; 1000 shots; stratified subset of 40 training and 20 test
+  points of each outer resample (the whole fold when fewer than one point per class would be left out, e.g.
+  sonar's 21-point test folds); s* and C* re-tuned on exact kernels of the subset (balanced accuracy, as in the
+  search); training block PSD-clipped.
+Models per resample:
+  oracle      the labelling kernel G(4, 1) on the label features Z at s_L = 4 (C tuned)     device
+  knee_nys    the search's selected cheap design for this resample (results_pareto_control, q_knee), with
+              Nystroem on 10 of the 40 training points (25%, as in pareto_device.py)          device
+  knee_exact  the same circuit with the exact kernel                                          device
+  rbf_best    the search's optimized RBF design for this resample (rbf_best), re-tuned on the subset, NO noise
+Endpoints (balanced accuracy; pooled over datasets per resample; corrected t, ratio n_test/n_train = 0.5):
+  primary   device(q) - rbf_best for oracle, knee_nys, knee_exact, per backend: the advantage SURVIVES if the lower
+            95% bound > 0
+  secondary ideal(q) - rbf_best on the same subsets (the advantage before noise); the noise part device - shot-only;
+            share of the ideal advantage that survives.
+
+RUN: label construction (QK_LABELS) = teacher, datasets = ['breast_cancer', 'ionosphere', 'sonar', 'spambase'], R = 10, backends = ['FakeFez', 'FakeSherbrooke']

@@ -1,0 +1,197 @@
+Data-size / Nystrom study (angle fidelity, 4 qubits). tie rule = middle, grid = [0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0]
+datasets: banknote, blood, breast_cancer, ilpd, pima, spambase; repetitions: 5; run time 6.2 min
+
+MATCHED LOADING BUDGET: best Nystrom model (chosen by inner CV) with MORE points and NO MORE circuits
+than the exact kernel on N_exact points; diff = Nystrom - exact (pooled over datasets per repetition; corrected t)
+ N_exact  n_datasets  mean_acc_exact  mean_acc_nys  mean_N_nys    mean      lo     hi      p
+     100           6          0.8100        0.8348    200.0000  0.0248 -0.0206 0.0703 0.2038
+     200           6          0.8364        0.8387    537.4333  0.0023 -0.0152 0.0198 0.7343
+     400           6          0.8365        0.8403    831.8333  0.0038 -0.0075 0.0150 0.4065
+     800           2          0.9374        0.9372   1509.0000 -0.0002 -0.0091 0.0087 0.9531
+    1600           1          0.8740        0.8820   3560.4000  0.0080 -0.0038 0.0198 0.1324
+    3200           1          0.8788        0.8832   4101.0000  0.0044 -0.0108 0.0196 0.4672
+
+LEARNING CURVES (mean test accuracy over repetitions)
+                    q_exact  rbf_exact  q_nys_best  q_exact_minus_rbf
+dataset       N                                                      
+banknote      100    0.9788     0.9818      0.9788            -0.0029
+              200    0.9876     0.9920      0.9869            -0.0044
+              400    0.9985     1.0000      0.9985            -0.0015
+              800    1.0000     1.0000      1.0000             0.0000
+              1098   1.0000     1.0000      1.0000             0.0000
+blood         100    0.7613     0.7653      0.7520            -0.0040
+              200    0.7880     0.7680      0.7840             0.0200
+              400    0.7813     0.7920      0.7880            -0.0107
+              598    0.8053     0.8027      0.8053             0.0027
+breast_cancer 100    0.9491     0.9491      0.9491             0.0000
+              200    0.9561     0.9526      0.9579             0.0035
+              400    0.9737     0.9632      0.9737             0.0105
+              455    0.9649     0.9719      0.9649            -0.0070
+ilpd          100    0.6154     0.6274      0.6120            -0.0120
+              200    0.6923     0.6786      0.6872             0.0137
+              400    0.6684     0.6923      0.6752            -0.0239
+              466    0.6547     0.6940      0.6684            -0.0393
+pima          100    0.6857     0.6870      0.6442            -0.0013
+              200    0.7273     0.7182      0.7182             0.0091
+              400    0.7273     0.7299      0.7260            -0.0026
+              614    0.7312     0.7416      0.7260            -0.0104
+spambase      100    0.8696     0.8716      0.8576            -0.0020
+              200    0.8672     0.8644      0.8588             0.0028
+              400    0.8700     0.8652      0.8668             0.0048
+              800    0.8748     0.8756      0.8748            -0.0008
+              1600   0.8740     0.8820      0.8744            -0.0080
+              3200   0.8788     0.8836      0.8788            -0.0048
+              4101   0.8832     0.8956      0.8832            -0.0124
+
+ALL MODELS: accuracy and loading circuits
+      dataset    N     model    acc       circuits
+     banknote  100   q_exact 0.9788     86800.0000
+     banknote  100  q_nys_25 0.9796     32950.0000
+     banknote  100  q_nys_50 0.9788     58400.0000
+     banknote  100 rbf_exact 0.9818         0.0000
+     banknote  200   q_exact 0.9876    293600.0000
+     banknote  200 q_nys_100 0.9876    206800.0000
+     banknote  200  q_nys_25 0.9869     62950.0000
+     banknote  200  q_nys_50 0.9876    118400.0000
+     banknote  200 rbf_exact 0.9920         0.0000
+     banknote  400   q_exact 0.9985   1067200.0000
+     banknote  400 q_nys_100 0.9985    446800.0000
+     banknote  400 q_nys_200 0.9985    773600.0000
+     banknote  400  q_nys_25 0.9985    122950.0000
+     banknote  400  q_nys_50 0.9985    238400.0000
+     banknote  400 rbf_exact 1.0000         0.0000
+     banknote  800   q_exact 1.0000   4054400.0000
+     banknote  800 q_nys_100 1.0000    926800.0000
+     banknote  800 q_nys_200 1.0000   1733600.0000
+     banknote  800  q_nys_25 1.0000    242950.0000
+     banknote  800  q_nys_50 1.0000    478400.0000
+     banknote  800 rbf_exact 1.0000         0.0000
+     banknote 1098   q_exact 1.0000   7527888.0000
+     banknote 1098 q_nys_100 1.0000   1284400.0000
+     banknote 1098 q_nys_200 1.0000   2448800.0000
+     banknote 1098  q_nys_25 1.0000    332350.0000
+     banknote 1098  q_nys_50 1.0000    657200.0000
+     banknote 1098 rbf_exact 1.0000         0.0000
+        blood  100   q_exact 0.7613     74400.0000
+        blood  100  q_nys_25 0.7480     29850.0000
+        blood  100  q_nys_50 0.7640     52200.0000
+        blood  100 rbf_exact 0.7653         0.0000
+        blood  200   q_exact 0.7880    268800.0000
+        blood  200 q_nys_100 0.7880    194400.0000
+        blood  200  q_nys_25 0.7920     59850.0000
+        blood  200  q_nys_50 0.7867    112200.0000
+        blood  200 rbf_exact 0.7680         0.0000
+        blood  400   q_exact 0.7813   1017600.0000
+        blood  400 q_nys_100 0.7813    434400.0000
+        blood  400 q_nys_200 0.7813    748800.0000
+        blood  400  q_nys_25 0.7987    119850.0000
+        blood  400  q_nys_50 0.7813    232200.0000
+        blood  400 rbf_exact 0.7920         0.0000
+        blood  598   q_exact 0.8053   2231736.0000
+        blood  598 q_nys_100 0.8067    672000.0000
+        blood  598 q_nys_200 0.8067   1224000.0000
+        blood  598  q_nys_25 0.7973    179250.0000
+        blood  598  q_nys_50 0.8013    351000.0000
+        blood  598 rbf_exact 0.8027         0.0000
+breast_cancer  100   q_exact 0.9491     70800.0000
+breast_cancer  100  q_nys_25 0.9491     28950.0000
+breast_cancer  100  q_nys_50 0.9491     50400.0000
+breast_cancer  100 rbf_exact 0.9491         0.0000
+breast_cancer  200   q_exact 0.9561    261600.0000
+breast_cancer  200 q_nys_100 0.9561    190800.0000
+breast_cancer  200  q_nys_25 0.9579     58950.0000
+breast_cancer  200  q_nys_50 0.9561    110400.0000
+breast_cancer  200 rbf_exact 0.9526         0.0000
+breast_cancer  400   q_exact 0.9737   1003200.0000
+breast_cancer  400 q_nys_100 0.9737    430800.0000
+breast_cancer  400 q_nys_200 0.9737    741600.0000
+breast_cancer  400  q_nys_25 0.9737    118950.0000
+breast_cancer  400  q_nys_50 0.9737    230400.0000
+breast_cancer  400 rbf_exact 0.9632         0.0000
+breast_cancer  455   q_exact 0.9649   1291290.0000
+breast_cancer  455 q_nys_100 0.9649    496800.0000
+breast_cancer  455 q_nys_200 0.9649    873600.0000
+breast_cancer  455  q_nys_25 0.9684    135450.0000
+breast_cancer  455  q_nys_50 0.9667    263400.0000
+breast_cancer  455 rbf_exact 0.9719         0.0000
+         ilpd  100   q_exact 0.6154     71100.0000
+         ilpd  100  q_nys_25 0.6103     29025.0000
+         ilpd  100  q_nys_50 0.6444     50550.0000
+         ilpd  100 rbf_exact 0.6274         0.0000
+         ilpd  200   q_exact 0.6923    262200.0000
+         ilpd  200 q_nys_100 0.6923    191100.0000
+         ilpd  200  q_nys_25 0.6940     59025.0000
+         ilpd  200  q_nys_50 0.6855    110550.0000
+         ilpd  200 rbf_exact 0.6786         0.0000
+         ilpd  400   q_exact 0.6684   1004400.0000
+         ilpd  400 q_nys_100 0.6684    431100.0000
+         ilpd  400 q_nys_200 0.6684    742200.0000
+         ilpd  400  q_nys_25 0.6872    119025.0000
+         ilpd  400  q_nys_50 0.6667    230550.0000
+         ilpd  400 rbf_exact 0.6923         0.0000
+         ilpd  466   q_exact 0.6547   1354662.0000
+         ilpd  466 q_nys_100 0.6547    510300.0000
+         ilpd  466 q_nys_200 0.6547    900600.0000
+         ilpd  466  q_nys_25 0.6889    138825.0000
+         ilpd  466  q_nys_50 0.6872    270150.0000
+         ilpd  466 rbf_exact 0.6940         0.0000
+         pima  100   q_exact 0.6857     74800.0000
+         pima  100  q_nys_25 0.6727     29950.0000
+         pima  100  q_nys_50 0.6792     52400.0000
+         pima  100 rbf_exact 0.6870         0.0000
+         pima  200   q_exact 0.7273    269600.0000
+         pima  200 q_nys_100 0.7273    194800.0000
+         pima  200  q_nys_25 0.7195     59950.0000
+         pima  200  q_nys_50 0.7169    112400.0000
+         pima  200 rbf_exact 0.7182         0.0000
+         pima  400   q_exact 0.7273   1019200.0000
+         pima  400 q_nys_100 0.7273    434800.0000
+         pima  400 q_nys_200 0.7273    749600.0000
+         pima  400  q_nys_25 0.7390    119950.0000
+         pima  400  q_nys_50 0.7286    232400.0000
+         pima  400 rbf_exact 0.7299         0.0000
+         pima  614   q_exact 0.7312   2352848.0000
+         pima  614 q_nys_100 0.7312    691600.0000
+         pima  614 q_nys_200 0.7312   1263200.0000
+         pima  614  q_nys_25 0.7312    184150.0000
+         pima  614  q_nys_50 0.7299    360800.0000
+         pima  614 rbf_exact 0.7416         0.0000
+     spambase  100   q_exact 0.8696    109400.0000
+     spambase  100  q_nys_25 0.8576     38600.0000
+     spambase  100  q_nys_50 0.8588     69700.0000
+     spambase  100 rbf_exact 0.8716         0.0000
+     spambase  200   q_exact 0.8672    338800.0000
+     spambase  200 q_nys_100 0.8672    229400.0000
+     spambase  200  q_nys_25 0.8588     68600.0000
+     spambase  200  q_nys_50 0.8672    129700.0000
+     spambase  200 rbf_exact 0.8644         0.0000
+     spambase  400   q_exact 0.8700   1157600.0000
+     spambase  400 q_nys_100 0.8696    469400.0000
+     spambase  400 q_nys_200 0.8648    818800.0000
+     spambase  400  q_nys_25 0.8668    128600.0000
+     spambase  400  q_nys_50 0.8692    249700.0000
+     spambase  400 rbf_exact 0.8652         0.0000
+     spambase  800   q_exact 0.8748   4235200.0000
+     spambase  800 q_nys_100 0.8744    949400.0000
+     spambase  800 q_nys_200 0.8748   1778800.0000
+     spambase  800  q_nys_25 0.8740    248600.0000
+     spambase  800  q_nys_50 0.8772    489700.0000
+     spambase  800 rbf_exact 0.8756         0.0000
+     spambase 1600   q_exact 0.8740  16150400.0000
+     spambase 1600 q_nys_100 0.8744   1909400.0000
+     spambase 1600 q_nys_200 0.8740   3698800.0000
+     spambase 1600  q_nys_25 0.8752    488600.0000
+     spambase 1600  q_nys_50 0.8748    969700.0000
+     spambase 1600 rbf_exact 0.8820         0.0000
+     spambase 3200   q_exact 0.8788  63020800.0000
+     spambase 3200 q_nys_100 0.8796   3829400.0000
+     spambase 3200 q_nys_200 0.8788   7538800.0000
+     spambase 3200  q_nys_25 0.8800    968600.0000
+     spambase 3200  q_nys_50 0.8804   1929700.0000
+     spambase 3200 rbf_exact 0.8836         0.0000
+     spambase 4101   q_exact 0.8832 102935100.0000
+     spambase 4101 q_nys_100 0.8848   4910600.0000
+     spambase 4101 q_nys_200 0.8832   9701200.0000
+     spambase 4101  q_nys_25 0.8852   1238900.0000
+     spambase 4101  q_nys_50 0.8860   2470300.0000
+     spambase 4101 rbf_exact 0.8956         0.0000

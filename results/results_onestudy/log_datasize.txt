@@ -1,0 +1,10 @@
+
+$ C:\Users\ASUS\AppData\Local\Programs\Python\Python313\python.exe data_size_study.py --out C:\Users\ASUS\Desktop\Data-Loading Cost\code\results_onestudy\datasize --n-jobs 8
+30 jobs (dataset x repetition); tie rule middle; grid [0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0]
+[Parallel(n_jobs=8)]: Using backend LokyBackend with 8 concurrent workers.
+[Parallel(n_jobs=8)]: Done   2 tasks      | elapsed:   50.4s
+[Parallel(n_jobs=8)]: Done  22 out of  30 | elapsed:  3.5min remaining:  1.3min
+[Parallel(n_jobs=8)]: Done  30 out of  30 | elapsed:  6.2min finished
+C:\Users\ASUS\Desktop\Data-Loading Cost\code\data_size_study.py:207: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  best_nys = cells[cells.model.str.startswith("q_nys")].groupby(["dataset", "rep", "N"]).apply(
+done in 6.2 min -> C:\Users\ASUS\Desktop\Data-Loading Cost\code\results_onestudy\datasize\ds_report.txt

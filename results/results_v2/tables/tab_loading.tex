@@ -1,0 +1,25 @@
+\begin{table}[t]
+\centering
+\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.15}
+\caption{Two-qubit gates of exact amplitude loading of a dense real vector and the resulting cost ratio $Q_{\mathrm{entry}}/C_{\mathrm{cl}}=S(\varepsilon)G_{\mathrm{load}}/N$ (Qiskit optimisation level 1 counts). Routed: heavy-hex map of the stored FakeSherbrooke snapshot.}
+\label{tab:load}
+\begin{tabular}{rrrrrrrr}
+\toprule
+$n$ & $N$ & PennyLane & Qiskit & Qiskit routed & \multicolumn{3}{c}{$Q_{\mathrm{entry}}/C_{\mathrm{cl}}$ at $\varepsilon=$} \\
+\cmidrule(lr){6-8}
+ & & CNOT & CX & CX & 0.1 & 0.05 & 0.01 \\
+\midrule
+2 & 4 & 2 & 1 & 1 & 6.2 & 25.0 & 625.0 \\
+3 & 8 & 6 & 4 & 7 & 12.5 & 50.0 & 1250.0 \\
+4 & 16 & 14 & 11 & 23 & 17.2 & 68.8 & 1718.8 \\
+5 & 32 & 30 & 26 & 62 & 20.3 & 81.2 & 2031.2 \\
+6 & 64 & 62 & 57 & 129 & 22.3 & 89.1 & 2226.6 \\
+7 & 128 & 126 & 120 & 285 & 23.4 & 93.8 & 2343.8 \\
+8 & 256 & 254 & 247 & 598 & 24.1 & 96.5 & 2412.1 \\
+9 & 512 & 510 & 502 & -- & 24.5 & 98.0 & 2451.2 \\
+10 & 1024 & 1022 & 1013 & -- & 24.7 & 98.9 & 2473.1 \\
+11 & 2048 & 2046 & 2036 & -- & 24.9 & 99.4 & 2485.4 \\
+12 & 4096 & 4094 & 4083 & -- & 24.9 & 99.7 & 2492.1 \\
+\bottomrule
+\end{tabular}
+\end{table}

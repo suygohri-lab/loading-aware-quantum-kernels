@@ -1,0 +1,26 @@
+Re-uploading (G) at more qubits and more features, each compared with a classical RBF on the SAME features.
+
+PRE-SPECIFIED DESIGN (written to rs_design.txt at the start of every run, before any result is computed)
+------------------------------------------------------------------------------------------------------
+Encoding G(n, B) on n qubits: B distinct "dense blocks" of 2n features each (qubit q gets RY(s x) then RZ(s x') from
+  the block), applied in the order block_1 .. block_B, then block_1 .. block_B again (re-upload), with a CZ chain on
+  neighbouring qubits between consecutive blocks.  Features loaded k = 2nB; two-qubit gates per embedding
+  = (2B - 1)(n - 1).  G(4, 1) is exactly the q_reup4 model of dense_encoding_study.py.
+Configurations (n qubits, B blocks -> k features):  (4,1)->8  (4,2)->16  (8,1)->16  (8,2)->32  (12,1)->24
+A configuration is run on a dataset only if the dataset has at least k features (PCA to k components).
+Datasets: pima, ilpd, wine, breast_cancer, ionosphere, sonar, spambase, digits17, digits38, digits49.
+Resampling: datasets_cv.py (cap 500, repeated stratified 10-fold, 2 repeats = 20 resamples; --pilot: 1 repeat).
+Preprocessing (train part only): standardise; PCA to k components; scaling to [0, pi] by
+  --scale minmax (default, main-study convention: each component separately) or
+  --scale common (one common min-max over all components, so the variance ratios of PCA are kept).
+Classical controls (same tuning): rbf_k = RBF on the same k PCA features (the fair match for every configuration),
+  rbf4 = RBF on 4 PCA features (main-study baseline), rbf_all = RBF on all features (ceiling).
+Tuning: bandwidth grid S_WIDE (QK_S_GRID) x C grid, inner 3-fold CV, tie rule QK_TIE; RBF gamma = s^2.
+Endpoints (pooled over the datasets of each configuration, per resample; corrected resampled t, ratio 1/9;
+  margin 0.02):
+  primary   G(n,B) - rbf_k for every configuration        (quantum vs classical on identical information)
+  secondary G(n,B) - rbf4, rbf_k - rbf4, share of the reduction gap (rbf_all - rbf4) recovered,
+            balanced accuracy, macro-F1, qubits, features, two-qubit gates, Gram concentration.
+
+
+RUN: datasets = ['pima', 'ilpd', 'wine', 'breast_cancer', 'ionosphere', 'sonar', 'spambase', 'digits17', 'digits38', 'digits49', 'pneumonia', 'breast_us', 'ecg200', 'forda'], repeats = 2, quick = False, scale = common, tie rule = middle, grid = [0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0]

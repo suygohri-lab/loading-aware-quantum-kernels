@@ -1,0 +1,53 @@
+Equivalence to the tuned RBF kernel across datasets (unit = dataset, TOST margin 0.02, 90% intervals)
+
+TEST_ACC
+                    kernel  datasets    mean  sd_between    lo90    hi90  tost_p  equivalent  boot_lo90  boot_hi90  boot_equivalent
+        amplitude/fidelity        16 -0.0478      0.0488 -0.0691 -0.0264  0.9811       False    -0.0675    -0.0285            False
+            angle/fidelity        16  0.0011      0.0060 -0.0015  0.0038  0.0000        True    -0.0014     0.0035             True
+           angle/projected        16  0.0023      0.0046  0.0003  0.0043  0.0000        True     0.0005     0.0042             True
+             classical/gbm        16 -0.0088      0.0130 -0.0145 -0.0031  0.0018        True    -0.0139    -0.0036             True
+             classical/knn        16 -0.0035      0.0103 -0.0080  0.0010  0.0000        True    -0.0077     0.0006             True
+          classical/linear        16 -0.0419      0.1201 -0.0946  0.0107  0.7619       False    -0.0974    -0.0050            False
+             classical/mlp        16 -0.0078      0.0152 -0.0145 -0.0012  0.0030        True    -0.0140    -0.0020             True
+classical/poly2_normalised        16 -0.0468      0.0483 -0.0679 -0.0256  0.9788       False    -0.0669    -0.0284            False
+       classical/rbf_scale        16  0.0031      0.0060  0.0004  0.0057  0.0000        True     0.0007     0.0056             True
+              classical/rf        16 -0.0059      0.0087 -0.0097 -0.0020  0.0000        True    -0.0093    -0.0023             True
+              iqp/fidelity        16 -0.0002      0.0082 -0.0038  0.0034  0.0000        True    -0.0036     0.0029             True
+             iqp/projected        16 -0.0017      0.0082 -0.0052  0.0019  0.0000        True    -0.0049     0.0017             True
+               zz/fidelity        16 -0.0033      0.0064 -0.0061 -0.0004  0.0000        True    -0.0059    -0.0009             True
+              zz/projected        16 -0.0051      0.0116 -0.0102 -0.0000  0.0001        True    -0.0102    -0.0010             True
+
+TEST_BACC
+                    kernel  datasets    mean  sd_between    lo90    hi90  tost_p  equivalent  boot_lo90  boot_hi90  boot_equivalent
+        amplitude/fidelity        16 -0.0581      0.0491 -0.0796 -0.0365  0.9963       False    -0.0776    -0.0395            False
+            angle/fidelity        16 -0.0012      0.0122 -0.0065  0.0042  0.0000        True    -0.0063     0.0033             True
+           angle/projected        16 -0.0000      0.0093 -0.0041  0.0040  0.0000        True    -0.0039     0.0033             True
+             classical/gbm        16 -0.0068      0.0231 -0.0169  0.0033  0.0187        True    -0.0149     0.0029             True
+             classical/knn        16  0.0024      0.0161 -0.0046  0.0095  0.0003        True    -0.0037     0.0090             True
+          classical/linear        16 -0.0529      0.1194 -0.1053 -0.0006  0.8562       False    -0.1079    -0.0145            False
+             classical/mlp        16 -0.0134      0.0209 -0.0226 -0.0043  0.1132       False    -0.0219    -0.0052            False
+classical/poly2_normalised        16 -0.0554      0.0471 -0.0760 -0.0347  0.9956       False    -0.0743    -0.0371            False
+       classical/rbf_scale        16  0.0010      0.0117 -0.0041  0.0061  0.0000        True    -0.0039     0.0054             True
+              classical/rf        16 -0.0028      0.0134 -0.0087  0.0030  0.0001        True    -0.0080     0.0027             True
+              iqp/fidelity        16 -0.0028      0.0154 -0.0095  0.0040  0.0002        True    -0.0096     0.0029             True
+             iqp/projected        16 -0.0056      0.0152 -0.0123  0.0011  0.0009        True    -0.0120     0.0002             True
+               zz/fidelity        16 -0.0066      0.0140 -0.0127 -0.0004  0.0008        True    -0.0124    -0.0015             True
+              zz/projected        16 -0.0092      0.0177 -0.0169 -0.0015  0.0137        True    -0.0167    -0.0027             True
+
+TEST_F1
+                    kernel  datasets    mean  sd_between    lo90    hi90  tost_p  equivalent  boot_lo90  boot_hi90  boot_equivalent
+        amplitude/fidelity        16 -0.0647      0.0481 -0.0858 -0.0436  0.9990       False    -0.0840    -0.0461            False
+            angle/fidelity        16 -0.0043      0.0208 -0.0134  0.0048  0.0043        True    -0.0135     0.0032             True
+           angle/projected        16 -0.0025      0.0163 -0.0096  0.0047  0.0003        True    -0.0097     0.0031             True
+             classical/gbm        16 -0.0060      0.0321 -0.0201  0.0080  0.0511       False    -0.0165     0.0083             True
+             classical/knn        16  0.0063      0.0256 -0.0049  0.0175  0.0243        True    -0.0029     0.0170             True
+          classical/linear        16 -0.0641      0.1299 -0.1210 -0.0071  0.9026       False    -0.1214    -0.0203            False
+             classical/mlp        16 -0.0165      0.0303 -0.0298 -0.0032  0.3246       False    -0.0291    -0.0049            False
+classical/poly2_normalised        16 -0.0612      0.0463 -0.0815 -0.0409  0.9986       False    -0.0802    -0.0429            False
+       classical/rbf_scale        16 -0.0022      0.0211 -0.0114  0.0071  0.0020        True    -0.0114     0.0049             True
+              classical/rf        16 -0.0025      0.0153 -0.0092  0.0042  0.0002        True    -0.0085     0.0037             True
+              iqp/fidelity        16 -0.0052      0.0223 -0.0150  0.0046  0.0091        True    -0.0148     0.0029             True
+             iqp/projected        16 -0.0085      0.0215 -0.0180  0.0009  0.0250        True    -0.0177    -0.0006             True
+               zz/fidelity        16 -0.0087      0.0214 -0.0181  0.0007  0.0257        True    -0.0179    -0.0013             True
+              zz/projected        16 -0.0120      0.0239 -0.0224 -0.0015  0.0990       False    -0.0222    -0.0032            False
+

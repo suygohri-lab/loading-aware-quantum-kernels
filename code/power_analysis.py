@@ -1,13 +1,13 @@
 """Power analysis for the equivalence margin delta = 0.02 BEFORE running a larger study.
 
 Model: the paired accuracy difference of two classifiers on one test split has variance sigma^2 ~ c / n_test
-(binomial sampling noise of the test set).  c is estimated from the repetitions of the pilot study
-(cells.csv from gram_spread.py).  The corrected resampled t interval half-width is
+(binomial sampling noise of the test set).  c is estimated from the paper's own repetitions (cells.csv from
+gram_spread.py).  The corrected resampled t interval half-width is
     h = t_{R-1,0.975} * sqrt( (1/R + n_test/n_train) * c / n_test ).
 This prints h for candidate designs, so the study design can be chosen so that h < delta.  It also finds the smallest
 number of datasets needed for a pooled interval (assuming independent datasets).
 
-Usage: python power_analysis.py --cells ../results/design/pilot_cells.csv
+Usage: python power_analysis.py --cells results/cells.csv
 """
 from __future__ import annotations
 
@@ -46,7 +46,7 @@ def main():
     print(out.to_string(index=False))
     print(f"\nRows with meets_delta=True can in principle show equivalence within +/-{a.delta} per dataset "
           "if the true difference is ~0.")
-    print("Pooled over K independent datasets the half-width shrinks roughly as 1/sqrt(K); the pilot's "
+    print("Pooled over K independent datasets the half-width shrinks roughly as 1/sqrt(K); the paper's current "
           "pooled intervals (+/-0.011 to 0.017) come from K = 6 datasets of 150 points.")
 
 

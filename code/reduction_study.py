@@ -1,4 +1,4 @@
-"""Dimension and sample reduction before amplitude loading (hypothesis H1 of the paper).
+"""Dimension and sample reduction before amplitude loading (hypothesis H2, rebuilt).
 
 For every dataset: standardise -> reduce (none | PCA | Gaussian random projection to k = dpad/8, dpad/4, dpad/2)
 -> min-max to [0, 1] -> zero-pad to a power of two -> amplitude kernel |<x|x'>|^2 = (x.x')^2/(|x|^2|x'|^2) (closed form)
@@ -15,7 +15,7 @@ paired accuracy difference to the unreduced amplitude kernel on the same resampl
 that an inconclusive result (half-width > delta) is visible as such.
 
 Datasets: synth_r4/r16/r64 (d = 64 features, r informative; sklearn make_classification, 2 clusters per class,
-class_sep 2.0, 2% label noise), breast_cancer,
+class_sep 2.0, 2% label noise - a reconstruction, the original generator is not in the manuscript source), breast_cancer,
 wine, digits38; --latent adds low-rank latent sets lat_r4/r16/r64 (x = zW + 0.1 eta, class shift +/-1.5 along one latent
 direction, orthonormal W): EXPLORATORY / post hoc, labelled so in the output.
 

@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\footnotesize\setlength{\tabcolsep}{6pt}\renewcommand{\arraystretch}{1.15}
+\caption{Where the tuned bandwidth lands on the grid $s\in[0.002,8]$ (12 values; share of the 320 dataset--resample cells; poly-2 searches an offset instead of $s$).}
+\label{tab:gridedge}
+\begin{tabular}{lrrr}
+\toprule
+Kernel & Lower edge (\%) & Upper edge (\%) & Median $s$ \\
+\midrule
+Angle-F & 0.0 & 3.4 & 1 \\
+Angle-P & 0.0 & 4.7 & 0.5 \\
+IQP-F & 0.0 & 0.0 & 0.25 \\
+IQP-P & 0.0 & 1.2 & 0.25 \\
+ZZ-F & 0.0 & 0.3 & 0.1 \\
+ZZ-P & 0.3 & 0.3 & 0.1 \\
+RBF (tuned) & 0.0 & 2.5 & 0.5 \\
+Poly-2 (tuned) & 5.3 & 13.1 & 0.5 \\
+\bottomrule
+\end{tabular}
+\end{table}

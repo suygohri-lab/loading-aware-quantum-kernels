@@ -1,0 +1,28 @@
+\begin{table}[t]
+\centering
+\footnotesize\setlength{\tabcolsep}{6pt}\renewcommand{\arraystretch}{1.15}
+\caption{Datasets. $N_{\mathrm{used}}$ is the stratified subsample (cap 500); $d$ the number of raw features; Majority the share of the largest class; $n$ the number of qubits after PCA. OpenML entries give the data identifier.}
+\label{tab:datasets}
+\begin{tabular}{llrrrrr}
+\toprule
+Dataset & Source & $N_{\mathrm{used}}/N$ & $d$ & Classes & Majority & $n$ \\
+\midrule
+moons & scikit-learn & 500/500 & 4 & 2 & 0.50 & 4 \\
+circles & scikit-learn & 500/500 & 4 & 2 & 0.50 & 4 \\
+breast cancer & scikit-learn & 500/569 & 30 & 2 & 0.63 & 4 \\
+iris & scikit-learn & 150/150 & 4 & 3 & 0.33 & 4 \\
+wine & scikit-learn & 178/178 & 13 & 3 & 0.40 & 4 \\
+digits 3/8 & scikit-learn & 357/357 & 64 & 2 & 0.51 & 4 \\
+digits 1/7 & scikit-learn & 361/361 & 64 & 2 & 0.50 & 4 \\
+digits 4/9 & scikit-learn & 361/361 & 64 & 2 & 0.50 & 4 \\
+ionosphere & OpenML 59 & 351/351 & 34 & 2 & 0.64 & 4 \\
+sonar & OpenML 40 & 208/208 & 60 & 2 & 0.53 & 4 \\
+banknote & OpenML 1462 & 500/1372 & 4 & 2 & 0.56 & 4 \\
+Pima & OpenML 37 & 500/768 & 8 & 2 & 0.65 & 4 \\
+blood transf. & OpenML 1464 & 500/748 & 4 & 2 & 0.76 & 4 \\
+Haberman & OpenML 43 & 306/306 & 3 & 2 & 0.74 & 3 \\
+ILPD & OpenML 1480 & 500/583 & 10 & 2 & 0.71 & 4 \\
+spambase & OpenML 44 & 500/4601 & 57 & 2 & 0.61 & 4 \\
+\bottomrule
+\end{tabular}
+\end{table}

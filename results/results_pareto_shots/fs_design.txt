@@ -1,0 +1,31 @@
+Finite shots and routed gate counts for the designs selected by the loading-aware search (results_pareto).
+
+Same rule as the finite-shot study of Part 1: the bandwidth s* and C* are those chosen on exact kernels (here: read
+from results_pareto/ps_cells.csv, so the exact models are exactly the ones already reported), and only the chosen
+kernel is sampled.  A fidelity entry K is estimated from the all-zero outcome of the compute-uncompute circuit:
+K_hat = Binomial(shots, K) / shots, diagonal = 1, symmetric training block.
+
+PRE-SPECIFIED DESIGN (written to fs_design.txt before any result is computed)
+------------------------------------------------------------------------------------------------------
+Rules (per dataset and outer resample, as selected in results_pareto):
+  q_knee     cheapest design within 0.01 of the best inner-CV balanced accuracy     (the recommended design)
+  q_best     design with the best inner-CV balanced accuracy
+  q_exact    best design among those with the exact kernel (no landmarks)            (cost reference)
+  q_default  angle encoding on 4 PCA features, exact kernel                         (hand-picked design of Part 1)
+Shots per circuit: 1000, 2000, 5000, 10000, 20000, 50000, and exact (no sampling; must reproduce the stored test accuracy).
+Exact kernel: sampled training block, negative eigenvalues clipped to zero (as in Part 1); sampled test block.
+Nystroem (m landmarks, the same landmarks as results_pareto): sampled K_mm (symmetric) and K_xm, then
+  plain      K ~ K_xm K_mm^+ K_xm^T, eigenvalues of K_mm below 1e-10 * max dropped (as in the search)
+  threshold  eigenvalues of K_mm below tau = sqrt(m / shots) dropped (about the spectral norm of the shot noise;
+             secondary, pre-specified in case the plain inverse amplifies the noise)
+Endpoints (pooled over datasets per resample; corrected resampled t, ratio 1/9; margin 0.02):
+  primary   noisy - exact of the same rule, at each shot count           (noise penalty; non-inferior if lo > -0.02)
+            noisy - rbf_best (classical, from results_pareto)            (equivalence, as in Part 1)
+            accuracy-preserving shots: smallest count at which this and every larger tested count are equivalent to
+            rbf_best (95% CI within +-0.02)
+  secondary threshold vs plain Nystroem; balanced accuracy, accuracy and AUC.
+Loading cost in the unit of Part 1: circuit executions = circuits (tuning on the 12-value grid + test) x shots;
+  two-qubit-gate executions = circuit executions x routed two-qubit gates per fidelity circuit (FakeSherbrooke,
+  optimisation level 3, median over 5 transpiler seeds; gate_counts.py's method).  Angle: no two-qubit gate.
+
+RUN: pareto = results_pareto, quick = False

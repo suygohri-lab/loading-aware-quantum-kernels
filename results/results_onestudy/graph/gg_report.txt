@@ -1,0 +1,153 @@
+Graph-guided ZZ study.  tie rule = middle, grid = [0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0]
+datasets: breast_cancer, breast_us, digits17, digits38, digits49, ecg200, forda, ilpd, ionosphere, pima, pneumonia, sonar, spambase, wine;  resamples per dataset: {'breast_cancer': 20, 'breast_us': 20, 'digits17': 20, 'digits38': 20, 'digits49': 20, 'ecg200': 20, 'forda': 20, 'ilpd': 20, 'ionosphere': 20, 'pima': 20, 'pneumonia': 20, 'sonar': 20, 'spambase': 20, 'wine': 20};  run time 27.2 min
+
+POOLED PAIRED DIFFERENCES (model - reference; corrected resampled t, 95% CI; margin 0.02)
+   metric           model       reference  n_resamples    mean      lo      hi      p  noninferior  equivalent_95ci
+ test_acc     zz_corr_top         zz_full           20 -0.0043 -0.0188  0.0101 0.5385         True             True
+ test_acc     zz_corr_top       zz_random           20 -0.0050 -0.0212  0.0111 0.5227        False            False
+ test_acc     zz_corr_top  zz_corr_bottom           20 -0.0018 -0.0153  0.0117 0.7830         True             True
+ test_acc        zz_chain         zz_full           20  0.0005 -0.0149  0.0159 0.9484         True             True
+ test_acc         zz_none         zz_full           20  0.0019 -0.0071  0.0109 0.6638         True             True
+ test_acc         zz_none             rbf           20 -0.0079 -0.0166  0.0009 0.0747         True             True
+ test_acc        zz_chain             rbf           20 -0.0093 -0.0213  0.0027 0.1214        False            False
+ test_acc         zz_full             rbf           20 -0.0098 -0.0182 -0.0013 0.0254         True             True
+ test_acc     zz_corr_top             rbf           20 -0.0141 -0.0275 -0.0007 0.0402        False            False
+ test_acc  zz_corr_bottom             rbf           20 -0.0123 -0.0198 -0.0047 0.0030         True             True
+ test_acc       zz_random             rbf           20 -0.0091 -0.0185  0.0003 0.0578         True             True
+ test_acc        sur_none             rbf           20  0.0000  0.0000  0.0000 1.0000         True             True
+ test_acc       sur_chain             rbf           20 -0.0099 -0.0187 -0.0010 0.0302         True             True
+ test_acc        sur_full             rbf           20 -0.0179 -0.0281 -0.0078 0.0015        False            False
+ test_acc    sur_corr_top             rbf           20 -0.0097 -0.0219  0.0025 0.1114        False            False
+ test_acc sur_corr_bottom             rbf           20 -0.0154 -0.0275 -0.0034 0.0149        False            False
+ test_acc      sur_random             rbf           20 -0.0083 -0.0208  0.0041 0.1772        False            False
+ test_acc         zz_none        sur_none           20 -0.0079 -0.0166  0.0009 0.0747         True             True
+ test_acc        zz_chain       sur_chain           20  0.0006 -0.0093  0.0105 0.9006         True             True
+ test_acc         zz_full        sur_full           20  0.0082 -0.0014  0.0177 0.0895         True             True
+ test_acc     zz_corr_top    sur_corr_top           20 -0.0044 -0.0133  0.0045 0.3166         True             True
+ test_acc  zz_corr_bottom sur_corr_bottom           20  0.0031 -0.0048  0.0111 0.4190         True             True
+ test_acc       zz_random      sur_random           20 -0.0007 -0.0107  0.0092 0.8796         True             True
+test_bacc     zz_corr_top         zz_full           20 -0.0060 -0.0218  0.0097 0.4333        False            False
+test_bacc     zz_corr_top       zz_random           20 -0.0059 -0.0231  0.0113 0.4792        False            False
+test_bacc     zz_corr_top  zz_corr_bottom           20 -0.0028 -0.0184  0.0129 0.7157         True             True
+test_bacc        zz_chain         zz_full           20 -0.0004 -0.0170  0.0161 0.9578         True             True
+test_bacc         zz_none         zz_full           20  0.0007 -0.0109  0.0124 0.8975         True             True
+test_bacc         zz_none             rbf           20 -0.0082 -0.0172  0.0008 0.0729         True             True
+test_bacc        zz_chain             rbf           20 -0.0093 -0.0225  0.0038 0.1545        False            False
+test_bacc         zz_full             rbf           20 -0.0089 -0.0193  0.0015 0.0889         True             True
+test_bacc     zz_corr_top             rbf           20 -0.0149 -0.0306  0.0008 0.0611        False            False
+test_bacc  zz_corr_bottom             rbf           20 -0.0122 -0.0219 -0.0024 0.0172        False            False
+test_bacc       zz_random             rbf           20 -0.0090 -0.0179 -0.0001 0.0469         True             True
+test_bacc        sur_none             rbf           20  0.0000  0.0000  0.0000 1.0000         True             True
+test_bacc       sur_chain             rbf           20 -0.0110 -0.0190 -0.0030 0.0096         True             True
+test_bacc        sur_full             rbf           20 -0.0187 -0.0302 -0.0072 0.0030        False            False
+test_bacc    sur_corr_top             rbf           20 -0.0111 -0.0238  0.0016 0.0828        False            False
+test_bacc sur_corr_bottom             rbf           20 -0.0161 -0.0289 -0.0032 0.0168        False            False
+test_bacc      sur_random             rbf           20 -0.0090 -0.0213  0.0033 0.1432        False            False
+test_bacc         zz_none        sur_none           20 -0.0082 -0.0172  0.0008 0.0729         True             True
+test_bacc        zz_chain       sur_chain           20  0.0017 -0.0117  0.0150 0.7977         True             True
+test_bacc         zz_full        sur_full           20  0.0098 -0.0015  0.0210 0.0849         True            False
+test_bacc     zz_corr_top    sur_corr_top           20 -0.0038 -0.0144  0.0068 0.4586         True             True
+test_bacc  zz_corr_bottom sur_corr_bottom           20  0.0039 -0.0046  0.0124 0.3501         True             True
+test_bacc       zz_random      sur_random           20 -0.0000 -0.0104  0.0104 0.9978         True             True
+  test_f1     zz_corr_top         zz_full           20 -0.0056 -0.0214  0.0102 0.4657        False            False
+  test_f1     zz_corr_top       zz_random           20 -0.0048 -0.0228  0.0131 0.5812        False            False
+  test_f1     zz_corr_top  zz_corr_bottom           20 -0.0026 -0.0184  0.0132 0.7363         True             True
+  test_f1        zz_chain         zz_full           20 -0.0004 -0.0170  0.0161 0.9553         True             True
+  test_f1         zz_none         zz_full           20  0.0010 -0.0100  0.0120 0.8526         True             True
+  test_f1         zz_none             rbf           20 -0.0082 -0.0179  0.0015 0.0931         True             True
+  test_f1        zz_chain             rbf           20 -0.0097 -0.0228  0.0035 0.1407        False            False
+  test_f1         zz_full             rbf           20 -0.0092 -0.0199  0.0015 0.0877         True             True
+  test_f1     zz_corr_top             rbf           20 -0.0148 -0.0313  0.0016 0.0742        False            False
+  test_f1  zz_corr_bottom             rbf           20 -0.0122 -0.0221 -0.0024 0.0173        False            False
+  test_f1       zz_random             rbf           20 -0.0100 -0.0187 -0.0013 0.0262         True             True
+  test_f1        sur_none             rbf           20  0.0000  0.0000  0.0000 1.0000         True             True
+  test_f1       sur_chain             rbf           20 -0.0114 -0.0202 -0.0026 0.0139        False            False
+  test_f1        sur_full             rbf           20 -0.0193 -0.0318 -0.0069 0.0043        False            False
+  test_f1    sur_corr_top             rbf           20 -0.0107 -0.0237  0.0022 0.0983        False            False
+  test_f1 sur_corr_bottom             rbf           20 -0.0160 -0.0295 -0.0026 0.0218        False            False
+  test_f1      sur_random             rbf           20 -0.0091 -0.0218  0.0037 0.1526        False            False
+  test_f1         zz_none        sur_none           20 -0.0082 -0.0179  0.0015 0.0931         True             True
+  test_f1        zz_chain       sur_chain           20  0.0017 -0.0116  0.0151 0.7905         True             True
+  test_f1         zz_full        sur_full           20  0.0101 -0.0013  0.0215 0.0783         True            False
+  test_f1     zz_corr_top    sur_corr_top           20 -0.0041 -0.0150  0.0069 0.4449         True             True
+  test_f1  zz_corr_bottom sur_corr_bottom           20  0.0038 -0.0049  0.0125 0.3746         True             True
+  test_f1       zz_random      sur_random           20 -0.0009 -0.0119  0.0100 0.8601         True             True
+
+MEAN TEST ACCURACY PER DATASET
+model           rbf  sur_chain  sur_corr_bottom  sur_corr_top  sur_full  sur_none  sur_random  zz_chain  zz_corr_bottom  zz_corr_top  zz_full  zz_none  zz_random
+dataset                                                                                                                                                          
+breast_cancer 0.950      0.952            0.952         0.940     0.947     0.950       0.951     0.946           0.956        0.952    0.946    0.952      0.954
+breast_us     0.747      0.723            0.736         0.720     0.722     0.747       0.733     0.711           0.743        0.724    0.731    0.738      0.729
+digits17      1.000      1.000            0.993         1.000     0.997     1.000       0.997     0.999           0.997        1.000    1.000    0.999      1.000
+digits38      0.979      0.978            0.973         0.976     0.973     0.979       0.979     0.979           0.979        0.971    0.973    0.982      0.976
+digits49      0.989      0.992            0.989         0.985     0.990     0.989       0.989     0.994           0.988        0.986    0.989    0.992      0.989
+ecg200        0.835      0.820            0.782         0.820     0.800     0.835       0.812     0.843           0.797        0.807    0.823    0.812      0.805
+forda         0.566      0.537            0.542         0.555     0.515     0.566       0.565     0.534           0.530        0.529    0.537    0.550      0.552
+ilpd          0.697      0.681            0.682         0.716     0.690     0.697       0.694     0.688           0.692        0.679    0.701    0.651      0.690
+ionosphere    0.936      0.917            0.926         0.910     0.924     0.936       0.914     0.914           0.930        0.917    0.914    0.936      0.923
+pima          0.789      0.776            0.775         0.781     0.770     0.789       0.773     0.772           0.780        0.787    0.785    0.781      0.775
+pneumonia     0.857      0.848            0.849         0.865     0.847     0.857       0.864     0.860           0.846        0.860    0.852    0.859      0.852
+sonar         0.791      0.769            0.736         0.743     0.719     0.791       0.760     0.755           0.748        0.733    0.743    0.755      0.769
+spambase      0.877      0.885            0.881         0.866     0.886     0.877       0.873     0.891           0.877        0.870    0.882    0.888      0.886
+wine          0.969      0.966            0.950         0.969     0.950     0.969       0.961     0.966           0.947        0.969    0.969    0.978      0.955
+
+COST PER GRAPH (mean over resamples): edges, two-qubit gates per embedding / per fidelity circuit, CX after routing to a line (NaN = Qiskit not installed)
+             n_edges  twoq_embed  twoq_fidelity  routed_cx_embed
+graph                                                           
+chain            7.0        28.0           56.0             28.0
+corr_bottom      8.0        32.0           64.0             63.0
+corr_top         8.0        32.0           64.0             53.9
+full            28.0       112.0          224.0            238.9
+none             0.0         0.0            0.0              0.0
+random           8.0        32.0           64.0             54.9
+
+STRUCTURE: Spearman(data distance, kernel distance) and off-diagonal SD of the tuned training Gram
+                 dist_spearman  offdiag_sd
+model                                     
+rbf                      0.994       0.169
+sur_chain                0.943       0.196
+sur_corr_bottom          0.825       0.212
+sur_corr_top             0.881       0.217
+sur_full                 0.800       0.229
+sur_none                 0.994       0.169
+sur_random               0.895       0.207
+zz_chain                 0.811       0.184
+zz_corr_bottom           0.706       0.184
+zz_corr_top              0.725       0.185
+zz_full                  0.648       0.215
+zz_none                  0.880       0.179
+zz_random                0.757       0.173
+
+FRACTION OF RESAMPLES WITH THE TUNED BANDWIDTH AT THE GRID EDGE
+                 at_lower_edge  at_upper_edge
+model                                        
+rbf                       0.00           0.01
+sur_chain                 0.00           0.00
+sur_corr_bottom           0.00           0.00
+sur_corr_top              0.00           0.00
+sur_full                  0.01           0.00
+sur_none                  0.00           0.01
+sur_random                0.01           0.00
+zz_chain                  0.00           0.00
+zz_corr_bottom            0.00           0.00
+zz_corr_top               0.00           0.00
+zz_full                   0.01           0.00
+zz_none                   0.00           0.03
+zz_random                 0.01           0.00
+
+Dataset information
+      dataset  n_full  n_used  n_features  n_classes  majority_share status
+         pima     768     500           8          2        0.652000   used
+         ilpd     583     500          10          2        0.714000   used
+         wine     178     178          13          3        0.398876   used
+breast_cancer     569     500          30          2        0.628000   used
+   ionosphere     351     351          34          2        0.641026   used
+        sonar     208     208          60          2        0.533654   used
+     spambase    4601     500          57          2        0.606000   used
+     digits17     361     361          64          2        0.504155   used
+     digits38     357     357          64          2        0.512605   used
+     digits49     361     361          64          2        0.501385   used
+    pneumonia    5856     500         784          2        0.730000   used
+    breast_us     780     500         784          2        0.730000   used
+       ecg200     200     200          96          2        0.665000   used
+        forda    4921     500         500          2        0.514000   used

@@ -1,0 +1,28 @@
+Does a finer bandwidth search recover the engineered advantage that the shared 12-point grid misses?
+
+PRE-SPECIFIED DESIGN (fixed on 2026-11-04, before any result of this script was seen; written to finer_grid_design.txt)
+Motivation: bandwidth_labels.py showed that when the labelling bandwidth s_L lies between grid points, the grid-tuned
+IQP/ZZ kernel can lose much of the advantage that the kernel at s_L (oracle) has, up to 0.19 for ZZ.  The paper then
+recommends a finer search for the most sensitive encodings.  This script tests that recommendation and prices it.
+
+Labels: exactly those of bandwidth_labels.py (same function, datasets, preprocessing, lam = 0.01, median threshold):
+IQP and ZZ fidelity kernels with L = 2 at s_L in {0.15, 0.3, 0.7, 1.0}; n in {4, 6}; 20 resamples (10-fold x 2).
+Searches, all with the same inner 3-fold CV over the bandwidth and C in {0.1, 1, 10, 100} and the tie rule of QK_TIE:
+  coarse   the shared 12-point grid of the paper (QK_S_GRID)
+  refine   coarse search, then 4 extra bandwidths s* x {0.64, 0.8, 1.25, 1.5625} around its choice s*; the final choice
+           is re-tuned over s* and the 4 new points (16 bandwidths built in total)
+  fine     36 bandwidths log-spaced from 0.002 to 8 (ratio about 1.27 between neighbours, against 2 to 2.5 on the grid)
+  oracle   the labelling bandwidth s_L (C tuned), as in bandwidth_labels.py
+The tuned RBF kernel gets the same three searches (rbf_coarse, rbf_refine, rbf_fine), so every advantage is measured
+against an RBF kernel with the same search budget.
+Endpoints (pooled over datasets, corrected resampled t, per setting = labeller x s_L x n):
+  E1 fine - coarse and E2 refine - coarse          (does the finer search gain accuracy?)
+  E3 oracle - fine and E4 oracle - refine           (how much is still missing?)
+  E5 each quantum search - the RBF kernel with the same search (advantage detected if lo > 0)
+  cost: circuits of one tuned fidelity model at M = 100 training and 50 test points, |S| x M(M-1)/2 + 50 M
+A finer search is said to RECOVER the advantage in a setting where oracle - coarse has lo > 0 if (i) its gain over
+coarse has lo > 0 and (ii) oracle minus it has lo > -0.02.  The recovered share (search - coarse) / (oracle - coarse)
+is reported for those settings.  Nothing else in the study is changed; the result is reported whatever it is.
+
+
+RUN: tie rule = middle, coarse grid = [0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0], fine grid = [0.002, 0.0025, 0.0032, 0.0041, 0.0052, 0.0065, 0.0083, 0.0105, 0.0133, 0.0169, 0.0214, 0.0271, 0.0344, 0.0435, 0.0552, 0.0699, 0.0887, 0.1124, 0.1424, 0.1805, 0.2287, 0.2899, 0.3674, 0.4657, 0.5902, 0.748, 0.9481, 1.2016, 1.5229, 1.9302, 2.4463, 3.1005, 3.9295, 4.9803, 6.3121, 8.0], refine factors = [0.64, 0.8, 1.25, 1.5625], datasets = ['breast_cancer', 'ionosphere', 'sonar', 'spambase', 'synth_r16', 'synth_r64'], n = [4, 6], settings = [('iqp', [0.15, 0.3, 0.7, 1.0]), ('zz', [0.15, 0.3, 0.7, 1.0])], 10-fold x 2

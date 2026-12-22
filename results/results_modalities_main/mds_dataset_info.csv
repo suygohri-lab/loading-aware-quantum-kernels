@@ -1,0 +1,5 @@
+dataset,n_full,n_used,n_features,n_classes,majority_share,status
+pneumonia,5856,500,784,2,0.73,used
+breast_us,780,500,784,2,0.73,used
+ecg200,200,200,96,2,0.665,used
+forda,4921,500,500,2,0.514,used

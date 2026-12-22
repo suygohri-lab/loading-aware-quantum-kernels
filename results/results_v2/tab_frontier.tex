@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\caption{Accuracy and kernel-evaluation cost of one train+test Gram matrix ($M=100$, 50 test points, $n=4$). Shots per circuit follow the rule $\varepsilon=\mathrm{SD}/2$ of the tuned off-diagonal entries.}
+\label{tab:frontier}
+\begin{tabular}{lrrrrr}
+\hline
+Kernel & Acc. & 2q gates/circuit & Circuits & Shots/circuit & 2q-gate executions \\
+\hline
+Angle-F & 0.894 & 0 & 9950 & 17 & 0 \\
+Angle-P & 0.895 & 0 & 450 & 100 & 0 \\
+IQP-F & 0.893 & 64 & 9950 & 58 & 3.73e+07 \\
+IQP-P & 0.892 & 33 & 450 & 200 & 2.97e+06 \\
+ZZ-F & 0.890 & 64 & 9950 & 14 & 8.92e+06 \\
+ZZ-P & 0.888 & 33 & 450 & 400 & 5.94e+06 \\
+\hline
+RBF (tuned) & 0.893 & \multicolumn{3}{c}{13 ops/entry} & 1.29e+05 ops \\
+Linear & 0.851 & \multicolumn{3}{c}{8 ops/entry} & 7.96e+04 ops \\
+Angle-F closed form (classical) & 0.894 & \multicolumn{3}{c}{16 ops/entry} & 1.59e+05 ops \\
+\hline
+\end{tabular}
+\end{table}

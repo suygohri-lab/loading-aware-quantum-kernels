@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.15}
+\caption{Accuracy difference to the tuned RBF on the same $n$-dimensional data, pooled over 8 datasets (10-fold, one repeat), as mean (95\% half-width). $^{\ddagger}$: interval inside the $\pm0.02$ margin. All values are exact statevector (infinite-shot) kernels.}
+\label{tab:qubits}
+\begin{tabular}{lrrrrr}
+\toprule
+Kernel & $n=4$ & $n=6$ & $n=8$ & $n=10$ & $n=12$ \\
+\midrule
+Angle-F & +0.002 (0.006)$^{\ddagger}$ & +0.002 (0.007)$^{\ddagger}$ & $-$0.001 (0.006)$^{\ddagger}$ & $-$0.002 (0.006)$^{\ddagger}$ & $-$0.001 (0.008)$^{\ddagger}$ \\
+Angle-P & +0.003 (0.007)$^{\ddagger}$ & +0.002 (0.008)$^{\ddagger}$ & +0.000 (0.006)$^{\ddagger}$ & +0.001 (0.008)$^{\ddagger}$ & $-$0.004 (0.006)$^{\ddagger}$ \\
+IQP-F & +0.000 (0.006)$^{\ddagger}$ & +0.003 (0.009)$^{\ddagger}$ & $-$0.002 (0.009)$^{\ddagger}$ & $-$0.001 (0.009)$^{\ddagger}$ & $-$0.006 (0.008)$^{\ddagger}$ \\
+IQP-P & $-$0.001 (0.006)$^{\ddagger}$ & +0.001 (0.011)$^{\ddagger}$ & $-$0.002 (0.009)$^{\ddagger}$ & $-$0.004 (0.009)$^{\ddagger}$ & $-$0.005 (0.014)$^{\ddagger}$ \\
+ZZ-F & $-$0.003 (0.007)$^{\ddagger}$ & $-$0.001 (0.010)$^{\ddagger}$ & $-$0.005 (0.007)$^{\ddagger}$ & $-$0.004 (0.007)$^{\ddagger}$ & $-$0.009 (0.011) \\
+ZZ-P & $-$0.005 (0.006)$^{\ddagger}$ & $-$0.004 (0.012)$^{\ddagger}$ & $-$0.005 (0.011)$^{\ddagger}$ & $-$0.002 (0.009)$^{\ddagger}$ & $-$0.006 (0.010)$^{\ddagger}$ \\
+Amplitude-F & $-$0.051 (0.010) & $-$0.020 (0.012) & $-$0.017 (0.012) & $-$0.010 (0.014) & $-$0.007 (0.011)$^{\ddagger}$ \\
+Poly-2 (tuned) & $-$0.049 (0.011) & $-$0.020 (0.011) & $-$0.016 (0.013) & $-$0.011 (0.012) & $-$0.008 (0.011)$^{\ddagger}$ \\
+Linear & $-$0.045 (0.009) & $-$0.010 (0.012) & $-$0.011 (0.010) & $-$0.014 (0.014) & $-$0.018 (0.011) \\
+\bottomrule
+\end{tabular}
+\end{table}

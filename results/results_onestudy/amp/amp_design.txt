@@ -1,0 +1,22 @@
+Is the low accuracy of amplitude encoding an artefact of non-negative inputs?
+
+PRE-SPECIFIED DESIGN (fixed on 2026-11-05, before any result of this script was seen; written to amp_design.txt)
+Motivation: in the main study (multi_dataset_study.py) every model sees features min-max scaled to [0, pi].  Amplitude
+encoding normalises this vector, so all amplitudes are non-negative: the encoded states lie in one orthant and the sign
+of each centred feature is lost.  The amplitude kernel was 0.048 below the tuned RBF kernel.  This script tests how much of
+that gap comes from the preprocessing.
+Data and splits: exactly those of the main study (16 datasets, <= 500 points, stratified 10-fold x 2 = 20 resamples,
+PCA to n = min(d, 4) fitted on the training part, seed 2026).
+Models, all tuned with the same inner 3-fold CV over C in {0.1, 1, 10, 100} and the tie rule of QK_TIE:
+  rbf            tuned RBF on the [0, pi] features of the main study (s on the shared 12-point grid), the reference
+  amp_pos        amplitude kernel (x.x')^2 / (|x|^2 |x'|^2) on the [0, pi] features (as in the main study)
+  amp_centred    the same kernel on the standardised PCA features (centred, signed), no min-max scaling
+  amp_centred_c  amplitude encoding of the centred vector with one extra constant amplitude c (one more amplitude, at most
+                 one extra qubit): kernel ((x.x' + c^2) / sqrt((|x|^2 + c^2)(|x'|^2 + c^2)))^2, c tuned over the shared
+                 12-point grid (same budget as the bandwidth); keeps the norm information that normalisation discards
+  rbf_centred    tuned RBF on the centred features (secondary reference)
+Endpoints: pooled paired difference to rbf (corrected resampled t, 95% interval, equivalence margin 0.02), and
+amp_centred - amp_pos, amp_centred_c - amp_pos.  Nothing else in the study is changed; the result is reported whatever it is.
+
+
+RUN: tie rule = middle, grid = [0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0], datasets = ['moons', 'circles', 'breast_cancer', 'iris', 'wine', 'digits38', 'digits17', 'digits49', 'ionosphere', 'sonar', 'banknote', 'pima', 'blood', 'haberman', 'ilpd', 'spambase', 'pneumonia', 'breast_us', 'ecg200', 'forda'], 10-fold x 2

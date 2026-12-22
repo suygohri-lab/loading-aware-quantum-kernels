@@ -1,0 +1,9 @@
+
+$ C:\Users\ASUS\AppData\Local\Programs\Python\Python313\python.exe reduction_methods_study.py --out C:\Users\ASUS\Desktop\Data-Loading Cost\code\results_onestudy\reduce --datasets pima ilpd wine breast_cancer ionosphere sonar spambase digits17 digits38 digits49 pneumonia breast_us ecg200 forda --n-jobs 8
+280 resamples; tie rule middle; grid [0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0]
+[Parallel(n_jobs=8)]: Using backend LokyBackend with 8 concurrent workers.
+[Parallel(n_jobs=8)]: Done   2 tasks      | elapsed:   20.4s
+[Parallel(n_jobs=8)]: Done  56 tasks      | elapsed:  1.7min
+[Parallel(n_jobs=8)]: Done 146 tasks      | elapsed:  3.9min
+[Parallel(n_jobs=8)]: Done 280 out of 280 | elapsed:  8.9min finished
+done in 9.0 min -> C:\Users\ASUS\Desktop\Data-Loading Cost\code\results_onestudy\reduce\rm_report.txt

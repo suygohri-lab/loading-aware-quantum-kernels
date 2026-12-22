@@ -1,0 +1,5 @@
+search,bandwidths,circuits,factor_vs_coarse
+coarse,12,64400,1.0
+refine,16,84200,1.31
+fine,36,183200,2.84
+oracle,1,9950,0.15

@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\footnotesize\setlength{\tabcolsep}{6pt}\renewcommand{\arraystretch}{1.15}
+\caption{Effect of tuning the bandwidth (16 datasets, 20 resamples, accuracy). Fixed: $s=1$ and projected width $\gamma=1/(3n\,\mathrm{Var}(F))$, only $C$ tuned. The last column is what a benchmark without bandwidth tuning would have reported against the tuned RBF.}
+\label{tab:fixed}
+\begin{tabular}{lrrcc}
+\toprule
+Kernel & Fixed $s{=}1$ & Tuned & Gain (tuned $-$ fixed) & Fixed $-$ tuned RBF \\
+\midrule
+Angle-F & 0.896 & 0.894 & $-$0.002 [$-$0.005, +0.002] & +0.003 [$-$0.004, +0.009] \\
+Angle-P & 0.896 & 0.895 & $-$0.001 [$-$0.007, +0.005] & +0.003 [$-$0.004, +0.011] \\
+IQP-F & 0.878 & 0.893 & +0.015 [+0.008, +0.023] & $-$0.016 [$-$0.025, $-$0.006] \\
+IQP-P & 0.853 & 0.892 & +0.038 [+0.025, +0.052] & $-$0.040 [$-$0.054, $-$0.026] \\
+ZZ-F & 0.792 & 0.890 & +0.098 [+0.087, +0.109] & $-$0.101 [$-$0.115, $-$0.087] \\
+ZZ-P & 0.712 & 0.888 & +0.176 [+0.159, +0.193] & $-$0.181 [$-$0.196, $-$0.166] \\
+\bottomrule
+\end{tabular}
+\end{table}

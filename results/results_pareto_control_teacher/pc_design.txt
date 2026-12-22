@@ -1,0 +1,38 @@
+Positive control for the loading-aware search: if the labels contain a quantum advantage, does the search keep it,
+or does its preference for cheap (few-qubit, Nystroem) designs throw it away?
+
+PRE-SPECIFIED DESIGN (written to pc_design.txt at the start of every run, before any result is computed)
+------------------------------------------------------------------------------------------------------
+Datasets: breast_cancer, ionosphere, sonar, spambase (the four real datasets of the Part-1 positive control; capped at
+  500 points).  The search sees the RAW features, as in results_pareto: it must find the reduction too.
+Engineered labels (Huang et al. 2021; construction of relabel_study.py): global features Z = standardise, PCA to k
+  components, then scaled to [0, pi], fitted once on the whole capped dataset (transductive, as in Part 1).
+  K_Q = labelling kernel on Z at its labelling bandwidth s_L (on the shared grid); K_C = RBF with gamma = 1/(k Var Z); both
+  trace-normalised; S = sqrt(K_Q), M = S (K_C + 0.01 I)^-1 S, v = top eigenvector, label = 1 if (S v)_i > median.
+  Label sets:
+    G41   re-uploading G(4, 1), k = 8, common min-max (the search's own scaling), s_L = 4   inside the search space
+    G81   re-uploading G(8, 1), k = 16, common min-max, s_L = 4                              inside the search space
+    IQP4  IQP fidelity kernel, n = 4, per-component min-max, s_L = 1 (Part 1's labels)      OUTSIDE the search space
+  Choice of s_L for G, fixed from label geometry only, before any accuracy result of the full run: at s_L = 1 the
+  G labels were nearly reproducible by the RBF (geometric difference g = 2.8 on breast cancer, against 11.0 for the
+  IQP labels of Part 1), so no advantage could exist; s_L = 4 is the smallest grid bandwidth >= 1 with g > 10 on
+  breast cancer (G41: 15.1, G81: 11.0).
+Protocol: exactly results_pareto (pareto_search.evaluate_split and select: nested, 20 resamples, inner 3-fold CV
+  scored by balanced accuracy, tie rule QK_TIE, same design space, same RBF search with the same budget).
+Added references (inside each training fold):
+  oracle    the labelling kernel on the transductive features Z at its s_L, C tuned   (how much advantage exists)
+  rbf_ext   best RBF design (exact kernels) with the bandwidth grid extended to s = 64 (Part 1: the RBF optimum can
+            lie above the shared grid on engineered labels)
+Endpoints (balanced accuracy; pooled over the 4 datasets per resample; corrected resampled t, ratio 1/9):
+  E1  oracle - rbf_best          advantage exists if lower 95% bound > 0
+  E2  q_best - rbf_best          the search finds the advantage if lower bound > 0
+  E3  q_knee - rbf_best          the cheap design keeps it if lower bound > 0     (the key test)
+  E4  q_sh - rbf_best            successive halving keeps it
+  E5  q_knee - q_best            price of the cost rule (non-inferior if lower bound > -0.02)
+  E6  q_best - rbf_ext           E2 against the RBF with the extended grid
+  Also: share of resamples in which q_best / q_knee use the labelling structure (n, B) and the exact kernel;
+  share of the oracle's gain over rbf_best kept by q_best and q_knee.
+Expectation stated in advance: an advantage for the oracle on every label set; for G41 and G81 the search finds part
+  of it; open whether the 50-landmark designs keep it; little or none for IQP4 (outside the design space).
+
+RUN: datasets = ['breast_cancer', 'ionosphere', 'sonar', 'spambase'], labels = ['G41', 'G81', 'IQP4'], quick = False, grid = [0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0], label construction (QK_LABELS) = teacher, label bandwidths = {'G41': 4.0, 'G81': 4.0, 'IQP4': 4.0}

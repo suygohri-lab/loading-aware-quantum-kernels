@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.15}
+\caption{Accuracy change of the amplitude kernel after reduction before loading, relative to the unreduced amplitude kernel (mean paired difference; in brackets: 95\% half-width and two-qubit-gate saving). Non-inferiority at $\delta=0.02$ requires the lower bound above $-0.02$. All 84 pre-specified configurations are in Online Resource 2.}
+\label{tab:reduction}
+\begin{tabular}{lcccc}
+\toprule
+Dataset & \mstack{PCA\\$k=8$} & \mstack{PCA\\largest $k$} & \mstack{Random proj.\\largest $k$} & \mstack{$k$-means\\50\% of points} \\
+\midrule
+breast cancer & \mstack{+0.009\\($\pm$0.023, 6.5$\times$)} & \mstack{+0.007\\($\pm$0.023, 2.4$\times$)} & \mstack{$-$0.004\\($\pm$0.024, 2.4$\times$)} & \mstack{$-$0.011\\($\pm$0.016, 3.4$\times$)} \\
+wine & \mstack{$-$0.008\\($\pm$0.032, 2.8$\times$)} & \mstack{$-$0.008\\($\pm$0.032, 2.8$\times$)} & \mstack{$-$0.045\\($\pm$0.063, 2.8$\times$)} & \mstack{$-$0.003\\($\pm$0.024, 3.4$\times$)} \\
+digits 3/8 & \mstack{$-$0.036\\($\pm$0.024, 14.2$\times$)} & \mstack{$-$0.017\\($\pm$0.018, 2.2$\times$)} & \mstack{$-$0.021\\($\pm$0.019, 2.2$\times$)} & \mstack{$-$0.003\\($\pm$0.007, 3.4$\times$)} \\
+synth r4 & \mstack{$-$0.127\\($\pm$0.052, 14.2$\times$)} & \mstack{$-$0.068\\($\pm$0.045, 2.2$\times$)} & \mstack{$-$0.107\\($\pm$0.054, 2.2$\times$)} & \mstack{$-$0.014\\($\pm$0.027, 3.4$\times$)} \\
+synth r16 & \mstack{$-$0.023\\($\pm$0.036, 14.2$\times$)} & \mstack{$-$0.034\\($\pm$0.025, 2.2$\times$)} & \mstack{$-$0.117\\($\pm$0.048, 2.2$\times$)} & \mstack{$-$0.023\\($\pm$0.032, 3.4$\times$)} \\
+synth r64 & \mstack{$-$0.018\\($\pm$0.031, 14.2$\times$)} & \mstack{$-$0.018\\($\pm$0.020, 2.2$\times$)} & \mstack{$-$0.055\\($\pm$0.034, 2.2$\times$)} & \mstack{$-$0.012\\($\pm$0.022, 3.4$\times$)} \\
+\bottomrule
+\end{tabular}
+\end{table}

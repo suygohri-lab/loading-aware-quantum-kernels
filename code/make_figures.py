@@ -69,29 +69,53 @@ def style_of(k):
 
 # ---------------------------------------------------------------- pipeline diagram
 def fig_pipeline(out):
-    fig, ax = plt.subplots(figsize=(W2, 5.3))
-    ax.set_xlim(0, 100); ax.set_ylim(0, 100); ax.axis("off"); ax.grid(False)
-    left = [("Datasets", "16 datasets (8 scikit-learn,\n8 OpenML), $N\\leq500$", "#eef3fb"),
-            ("Resampling", "stratified 10-fold,\n2 repeats = 20 paired splits", "#eef3fb"),
-            ("Preprocessing", "standardise, PCA to $n$, min-max\nto $[0,\\pi]$ (fit on train only)", "#eef3fb"),
-            ("Equal tuning budget", "3-fold CV, same bandwidth and\n$C$ grid for every kernel", "#fdf0ea"),
-            ("Scores", "accuracy, balanced accuracy,\nmacro-F1 (paired per split)", "#fdf0ea")]
-    right = [("Loading circuits", "angle, IQP, ZZ, amplitude;\nfidelity and projected; $n=4$ to 12", "#e9f6f1"),
-             ("Classical baselines", "tuned RBF, linear, poly-2,\ntree ensembles, $k$NN, MLP", "#e9f6f1"),
-             ("Loading bill and levers", "gates, circuits, shots, grid;\nreduction, surrogate, Nystrom", "#e9f6f1"),
-             ("Controls", "fixed bandwidth; positive control\nand detection limit; device replay", "#e9f6f1"),
-             ("Statistics and diagnostics", "corrected $t$, TOST $\\pm0.02$;\ngeometry, stationarity, rank", "#fdf0ea")]
-    w, h, pitch = 44, 13, 19
-    for col, (rows, x0, title) in enumerate(((left, 2, "Protocol"), (right, 54, "Models, cost and inference"))):
-        ax.text(x0, 98, title, fontsize=9, color=INK2, va="top", fontweight="bold")
-        for i, (head, body, c) in enumerate(rows):
-            y = 80 - i * pitch
-            ax.add_patch(FancyBboxPatch((x0, y), w, h, boxstyle="round,pad=0.3,rounding_size=1.2", fc=c, ec=INK2, lw=0.8))
-            ax.text(x0 + w / 2, y + h - 3.2, head, ha="center", va="center", fontsize=9, fontweight="bold")
-            ax.text(x0 + w / 2, y + 4.4, body, ha="center", va="center", fontsize=8, linespacing=1.3)
-            if i < 4:
-                ax.annotate("", xy=(x0 + w / 2, y - pitch + h + 0.8 - 0.3), xytext=(x0 + w / 2, y - 0.6),
-                            arrowprops=dict(arrowstyle="->", color=INK2, lw=1.0))
+    """Study design: one shared protocol for every model, then accuracy, loading bill and diagnostics, and the controls."""
+    from matplotlib.patches import FancyArrowPatch
+    fig, ax = plt.subplots(figsize=(W2, 4.0))
+    ax.set_xlim(0, 100); ax.set_ylim(0, 80); ax.axis("off"); ax.grid(False)
+
+    def box(x, y, w, h, head, body, fc, ec=INK2, lw=0.9):
+        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.25,rounding_size=1.0", fc=fc, ec=ec, lw=lw))
+        ax.text(x + w / 2, y + h - 3.3, head, ha="center", va="center", fontsize=7.8, fontweight="bold")
+        ax.text(x + w / 2, y + (h - 5.5) / 2, body, ha="center", va="center", fontsize=6.4, linespacing=1.3, color=INK)
+
+    def arrow(x0, y0, x1, y1, col=INK2):
+        ax.add_patch(FancyArrowPatch((x0, y0), (x1, y1), arrowstyle="-|>", mutation_scale=9, color=col, lw=1.0))
+
+    # 1. data and splits (shared by every model)
+    yA, hA = 66, 13
+    box(1, yA, 29, hA, "Datasets", "16 tabular datasets\n$N\\leq500$ points each", "#eef3fb")
+    box(35.5, yA, 29, hA, "Resampling", "stratified 10-fold $\\times$ 2\n= 20 paired splits", "#eef3fb")
+    box(70, yA, 29, hA, "Preprocessing", "PCA to $n$ features,\nscaled to $[0,\\pi]$ (train only)", "#eef3fb")
+    arrow(30.4, yA + hA / 2, 35.1, yA + hA / 2)
+    arrow(64.9, yA + hA / 2, 69.6, yA + hA / 2)
+    arrow(84.5, yA - 0.4, 84.5, 60.4)
+
+    # 2. models under one tuning budget
+    ax.add_patch(FancyBboxPatch((1, 35), 98, 25, boxstyle="round,pad=0.3,rounding_size=1.5", fc="none", ec=INK2,
+                                lw=1.0, ls=(0, (4, 3))))
+    ax.text(50, 56.6, "Same tuning budget for every model: 3-fold CV on one bandwidth and $C$ grid",
+            ha="center", va="center", fontsize=7.2, color=INK2, fontweight="bold")
+    box(4, 37.5, 44, 15, "Quantum kernels", "angle, IQP, ZZ, amplitude encodings;\nfidelity and projected; $n=4$ to 12",
+        "#fdf0ea", ec=COL["iqp"], lw=1.4)
+    box(52, 37.5, 44, 15, "Classical baselines", "tuned RBF, linear, poly-2 kernels;\nforests, boosting, $k$NN, MLP",
+        "#e9f6f1")
+
+    # 3. what is measured
+    yC, hC = 13, 16
+    box(4, yC, 28, hC, "Accuracy", "paired differences to RBF;\ncorrected $t$, TOST $\\pm0.02$", "#f6f5f2")
+    box(36, yC, 28, hC, "Loading bill", "two-qubit gates $\\times$ circuits\n$\\times$ shots $\\times$ bandwidths",
+        "#fdf0ea", ec=COL["iqp"], lw=1.4)
+    box(68, yC, 28, hC, "Diagnostics", "geometric difference,\nstationarity, effective dim.", "#f6f5f2")
+    arrow(18, 34.6, 18, yC + hC + 0.4)
+    arrow(26, 37.1, 47, yC + hC + 0.4, col=COL["iqp"])
+    arrow(82, 34.6, 82, yC + hC + 0.4)
+
+    # 4. controls
+    ax.add_patch(FancyBboxPatch((1, 0.8), 98, 8.2, boxstyle="round,pad=0.25,rounding_size=1.0", fc="#f6f5f2", ec=INK2, lw=0.7))
+    ax.text(50, 4.9, "Controls: fixed bandwidth  $\\cdot$  positive control  $\\cdot$  detection limit  $\\cdot$  labelling bandwidth\n"
+            "surrogate tuning  $\\cdot$  Nystr\u00f6m landmarks  $\\cdot$  finite shots  $\\cdot$  device-model replay",
+            ha="center", va="center", fontsize=6.4, linespacing=1.35, color=INK)
     save(fig, out, "fig_pipeline")
 
 
@@ -313,8 +337,8 @@ def fig_device(res, out):
         ax.set_title(title, fontsize=8.5)
         ax.set_ylabel("accuracy change (95% CI)")
         ax.grid(axis="x", visible=False)
-    fig.legend(handles=[Line2D([], [], marker=marks[i % 4], color=INK2, ls="", ms=5, mfc="none", label=b)
-                               for i, b in enumerate(backs)], title="device model (2025 snapshot)", fontsize=8,
+    fig.legend(handles=[Line2D([], [], marker=marks[i % 4], color=INK2, ls="", ms=5, mfc="none", label={"FakeFez": "ibm_fez", "FakeSherbrooke": "ibm_sherbrooke", "FakeCusco": "ibm_cusco"}.get(b, b))
+                               for i, b in enumerate(backs)], title="IBM Quantum noise model (2025 calibration)", fontsize=8,
                       title_fontsize=8, loc="lower center", ncol=3, bbox_to_anchor=(0.5, -0.01))
     fig.tight_layout(rect=(0, 0.09, 1, 1))
     save(fig, out, "fig_device")
@@ -415,7 +439,7 @@ def fig_loading(res, out):
     ax.set_xlim(-0.3, max(1.0, np.nanmax(g.values)) * 1.6)
     ax.set_xlabel("two-qubit gates to load one point\n(routed, opt. level 3)")
     ax.set_ylabel("accuracy minus tuned RBF")
-    ax.set_title("(a) what extra loading cost buys")
+    ax.set_title("(a) accuracy gained by extra loading cost")
     h_, l_ = ax.get_legend_handles_labels()
     if two:
         r = pd.read_csv(fr)
@@ -435,7 +459,7 @@ def fig_loading(res, out):
         ax2.set_xticks([1, 2, 5, 10, 20]); ax2.set_xticklabels(["1", "2", "5", "10", "20"]); ax2.minorticks_off()
         ax2.set_xlabel("two-qubit-gate saving\n(unreduced / reduced)")
         ax2.set_ylabel("accuracy change vs. unreduced")
-        ax2.set_title("(b) what cheaper loading costs")
+        ax2.set_title("(b) accuracy cost of reducing the data")
         ax2.legend(fontsize=6.5, loc="lower left")
     fig.legend(h_, l_, loc="lower center", ncol=7, fontsize=6.5, bbox_to_anchor=(0.5, -0.01), handletextpad=0.3,
                columnspacing=0.9)
@@ -632,7 +656,7 @@ def fig_motivation(out):
                                  mutation_scale=9, color=COL["iqp"], lw=1.3))
     ax.text(49, 16.8, "repeated for every kernel entry, shot and bandwidth tried", ha="center", va="center",
             fontsize=6.3, color=COL["iqp"])
-    ax.text(49, 6.5, "loading bill = (bandwidths tried $\\times$ circuits) $\\times$ shots $\\times$ two-qubit gates per load",
+    ax.text(49, 6.5, "loading cost = (bandwidths tried $\\times$ circuits) $\\times$ shots $\\times$ two-qubit gates per load",
             ha="center", va="center", fontsize=7.3, color=INK)
     save(fig, out, "fig_motivation")
 

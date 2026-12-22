@@ -1,0 +1,9 @@
+
+$ C:\Users\ASUS\AppData\Local\Programs\Python\Python313\python.exe graph_device.py --out C:\Users\ASUS\Desktop\Data-Loading Cost\code\results_onestudy\gdevice --R 5 --n-jobs 8
+20 resamples x 2 backends
+[Parallel(n_jobs=8)]: Using backend LokyBackend with 8 concurrent workers.
+[Parallel(n_jobs=8)]: Done   2 tasks      | elapsed: 24.2min
+[Parallel(n_jobs=8)]: Done  10 out of  20 | elapsed: 48.6min remaining: 48.6min
+[Parallel(n_jobs=8)]: Done  15 out of  20 | elapsed: 49.6min remaining: 16.5min
+[Parallel(n_jobs=8)]: Done  20 out of  20 | elapsed: 63.2min finished
+done in 63.2 min -> C:\Users\ASUS\Desktop\Data-Loading Cost\code\results_onestudy\gdevice\gd_report.txt

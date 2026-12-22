@@ -1,0 +1,9 @@
+
+$ C:\Users\ASUS\AppData\Local\Programs\Python\Python313\python.exe reupload_scaling_study.py --out C:\Users\ASUS\Desktop\Data-Loading Cost\code\results_onestudy\reupc --scale common --datasets pima ilpd wine breast_cancer ionosphere sonar spambase digits17 digits38 digits49 pneumonia breast_us ecg200 forda --n-jobs 8
+280 resamples; scale common; tie rule middle; grid [0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0]
+[Parallel(n_jobs=8)]: Using backend LokyBackend with 8 concurrent workers.
+[Parallel(n_jobs=8)]: Done   2 tasks      | elapsed:    6.2s
+[Parallel(n_jobs=8)]: Done  56 tasks      | elapsed:   23.2s
+[Parallel(n_jobs=8)]: Done 146 tasks      | elapsed:  9.2min
+[Parallel(n_jobs=8)]: Done 280 out of 280 | elapsed: 23.1min finished
+done in 23.1 min -> C:\Users\ASUS\Desktop\Data-Loading Cost\code\results_onestudy\reupc\rs_report.txt

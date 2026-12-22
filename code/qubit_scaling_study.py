@@ -98,6 +98,8 @@ def main():
              f"design: {a.folds}-fold x {a.repeats}, cap {a.cap}; paired difference to tuned RBF on the same n-dimensional data", "",
              "POOLED PAIRED DIFFERENCE (accuracy)",
              st[st.metric == "test_acc"][["n_qubits", "kernel", "n_datasets", "mean", "lo", "hi", "equivalent_95ci"]].round(4).to_string(index=False),
+             "", "POOLED PAIRED DIFFERENCE (balanced accuracy)",
+             st[st.metric == "test_bacc"][["n_qubits", "kernel", "n_datasets", "mean", "lo", "hi", "equivalent_95ci"]].round(4).to_string(index=False),
              "", "KERNEL CONCENTRATION AND GRID EDGES", conc.round(4).to_string(index=False)]
     (out / "qs_report.txt").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
