@@ -1,0 +1,219 @@
+Loading-aware multi-objective search, designs selected by inner-CV balanced accuracy. tie rule = middle; grid = [0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0]; EPS = 0.01; N0 = 150; reductions = ['pca', 'pls']; cost ranking = all
+datasets: breast_cancer, breast_us, digits17, digits38, digits49, ecg200, forda, ilpd, ionosphere, pima, pneumonia, sonar, spambase, wine; run time 0.0 min
+
+COST RATIOS (both units) AND SEARCH COST
+  cost     q_exact / q_knee: median 3.67, geometric mean 3.78  (q_knee has zero two-qubit gates in 0% of splits)
+  cost_2q  q_exact / q_knee: median 4.03, geometric mean 4.01  (q_knee has zero two-qubit gates in 0% of splits)
+  cost     q_best / q_knee: median 1.26, geometric mean 1.7  (q_knee has zero two-qubit gates in 0% of splits)
+  cost_2q  q_best / q_knee: median 1.22, geometric mean 1.8  (q_knee has zero two-qubit gates in 0% of splits)
+  exhaustive search / q_knee (cost): median 100; search / q_exact: median 18.8
+  exhaustive search / q_knee (cost_2q): median 103; search / q_exact: median 21.2
+  exhaustive search / q_knee (circuits): median 87.9; search / q_exact: median 22.9
+  q_knee is the same design as q_best in 49% of splits
+  share of selections without CZ gates: q_best 0%, q_knee 0%
+
+PER-DATASET BALANCED-ACCURACY DIFFERENCES (corrected resampled t, 95% CI)
+      dataset  model reference    mean      lo     hi
+breast_cancer q_best  rbf_best  0.0002 -0.0145 0.0149
+breast_cancer q_knee  rbf_best  0.0018 -0.0111 0.0148
+    breast_us q_best  rbf_best -0.0134 -0.0509 0.0240
+    breast_us q_knee  rbf_best  0.0055 -0.0458 0.0568
+     digits17 q_best  rbf_best  0.0000  0.0000 0.0000
+     digits17 q_knee  rbf_best  0.0000  0.0000 0.0000
+     digits38 q_best  rbf_best -0.0082 -0.0232 0.0068
+     digits38 q_knee  rbf_best -0.0056 -0.0216 0.0105
+     digits49 q_best  rbf_best -0.0056 -0.0151 0.0040
+     digits49 q_knee  rbf_best -0.0069 -0.0198 0.0059
+       ecg200 q_best  rbf_best -0.0168 -0.0850 0.0515
+       ecg200 q_knee  rbf_best -0.0201 -0.0875 0.0474
+        forda q_best  rbf_best -0.0232 -0.0856 0.0392
+        forda q_knee  rbf_best -0.0498 -0.1229 0.0233
+         ilpd q_best  rbf_best -0.0449 -0.1122 0.0224
+         ilpd q_knee  rbf_best -0.0510 -0.1275 0.0254
+   ionosphere q_best  rbf_best -0.0101 -0.0464 0.0263
+   ionosphere q_knee  rbf_best -0.0109 -0.0404 0.0186
+         pima q_best  rbf_best -0.0025 -0.0615 0.0565
+         pima q_knee  rbf_best -0.0003 -0.0543 0.0538
+    pneumonia q_best  rbf_best -0.0007 -0.0266 0.0252
+    pneumonia q_knee  rbf_best -0.0029 -0.0380 0.0322
+        sonar q_best  rbf_best  0.0317 -0.0496 0.1129
+        sonar q_knee  rbf_best  0.0050 -0.0742 0.0842
+     spambase q_best  rbf_best -0.0141 -0.0412 0.0131
+     spambase q_knee  rbf_best -0.0029 -0.0384 0.0327
+         wine q_best  rbf_best -0.0014 -0.0251 0.0223
+         wine q_knee  rbf_best -0.0038 -0.0290 0.0214
+
+HEADLINE NUMBERS
+  median loading cost q_knee / q_best          = 0.793
+  median loading cost q_best / q_default       = 4.02
+  successive halving: same design as q_best in 68% of resamples; median search circuits saved = 44%
+
+POOLED PAIRED DIFFERENCES (corrected resampled t, 95% CI; margin 0.02)
+   metric    model reference  n_datasets    mean      lo      hi      p  noninferior  equivalent_95ci
+ test_acc   q_best q_default          14  0.0302  0.0178  0.0426 0.0001         True            False
+ test_acc   q_knee    q_best          14 -0.0011 -0.0062  0.0040 0.6536         True             True
+ test_acc   q_best  rbf_best          14 -0.0058 -0.0162  0.0046 0.2549         True             True
+ test_acc   q_knee  rbf_best          14 -0.0070 -0.0157  0.0018 0.1120         True             True
+ test_acc     q_sh    q_best          14  0.0003 -0.0050  0.0055 0.9128         True             True
+ test_acc rbf_best  rbf_pca4          14  0.0348  0.0195  0.0500 0.0001         True            False
+ test_acc   q_best   rbf_all          14 -0.0064 -0.0180  0.0053 0.2659         True             True
+ test_acc   q_knee q_default          14  0.0291  0.0185  0.0398 0.0000         True            False
+ test_acc   q_knee   q_exact          14 -0.0007 -0.0088  0.0073 0.8472         True             True
+ test_acc   q_knee   rbf_all          14 -0.0075 -0.0161  0.0011 0.0833         True             True
+test_bacc   q_best q_default          14  0.0408  0.0267  0.0548 0.0000         True            False
+test_bacc   q_knee    q_best          14 -0.0023 -0.0077  0.0030 0.3696         True             True
+test_bacc   q_best  rbf_best          14 -0.0078 -0.0187  0.0032 0.1537         True             True
+test_bacc   q_knee  rbf_best          14 -0.0101 -0.0211  0.0009 0.0686        False            False
+test_bacc     q_sh    q_best          14  0.0003 -0.0047  0.0053 0.9084         True             True
+test_bacc rbf_best  rbf_pca4          14  0.0396  0.0224  0.0567 0.0001         True            False
+test_bacc   q_best   rbf_all          14 -0.0092 -0.0224  0.0039 0.1589        False            False
+test_bacc   q_knee q_default          14  0.0384  0.0251  0.0517 0.0000         True            False
+test_bacc   q_knee   q_exact          14 -0.0011 -0.0103  0.0081 0.8062         True             True
+test_bacc   q_knee   rbf_all          14 -0.0116 -0.0226 -0.0005 0.0412        False            False
+test_prec   q_best q_default          14  0.0327  0.0156  0.0498 0.0007         True            False
+test_prec   q_knee    q_best          14 -0.0021 -0.0078  0.0036 0.4541         True             True
+test_prec   q_best  rbf_best          14 -0.0081 -0.0198  0.0035 0.1606         True             True
+test_prec   q_knee  rbf_best          14 -0.0102 -0.0216  0.0011 0.0744        False            False
+test_prec     q_sh    q_best          14  0.0015 -0.0067  0.0098 0.7005         True             True
+test_prec rbf_best  rbf_pca4          14  0.0385  0.0201  0.0569 0.0003         True            False
+test_prec   q_best   rbf_all          14 -0.0098 -0.0230  0.0035 0.1395        False            False
+test_prec   q_knee q_default          14  0.0306  0.0154  0.0458 0.0005         True            False
+test_prec   q_knee   q_exact          14 -0.0013 -0.0104  0.0077 0.7606         True             True
+test_prec   q_knee   rbf_all          14 -0.0118 -0.0227 -0.0010 0.0339        False            False
+  test_f1   q_best q_default          14  0.0425  0.0275  0.0576 0.0000         True            False
+  test_f1   q_knee    q_best          14 -0.0026 -0.0077  0.0026 0.3152         True             True
+  test_f1   q_best  rbf_best          14 -0.0083 -0.0193  0.0027 0.1292         True             True
+  test_f1   q_knee  rbf_best          14 -0.0109 -0.0220  0.0002 0.0548        False            False
+  test_f1     q_sh    q_best          14  0.0008 -0.0041  0.0056 0.7453         True             True
+  test_f1 rbf_best  rbf_pca4          14  0.0401  0.0228  0.0575 0.0001         True            False
+  test_f1   q_best   rbf_all          14 -0.0101 -0.0236  0.0033 0.1310        False            False
+  test_f1   q_knee q_default          14  0.0400  0.0253  0.0546 0.0000         True            False
+  test_f1   q_knee   q_exact          14 -0.0015 -0.0108  0.0077 0.7361         True             True
+  test_f1   q_knee   rbf_all          14 -0.0127 -0.0241 -0.0013 0.0303        False            False
+ test_auc   q_best q_default          14  0.0345  0.0199  0.0492 0.0001         True            False
+ test_auc   q_knee    q_best          14  0.0002 -0.0072  0.0076 0.9581         True             True
+ test_auc   q_best  rbf_best          14 -0.0076 -0.0168  0.0016 0.0995         True             True
+ test_auc   q_knee  rbf_best          14 -0.0074 -0.0157  0.0009 0.0777         True             True
+ test_auc     q_sh    q_best          14 -0.0034 -0.0112  0.0044 0.3780         True             True
+ test_auc rbf_best  rbf_pca4          14  0.0399  0.0270  0.0527 0.0000         True            False
+ test_auc   q_best   rbf_all          14 -0.0091 -0.0192  0.0010 0.0734         True             True
+ test_auc   q_knee q_default          14  0.0347  0.0237  0.0457 0.0000         True            False
+ test_auc   q_knee   q_exact          14  0.0004 -0.0092  0.0099 0.9364         True             True
+ test_auc   q_knee   rbf_all          14 -0.0089 -0.0175 -0.0003 0.0424         True             True
+
+MEAN OUTER-TEST ACCURACY PER DATASET AND RULE
+rule           q_best  q_default  q_exact  q_knee  q_sh  rbf_all  rbf_best  rbf_pca4
+dataset                                                                             
+breast_cancer   0.972      0.959    0.975   0.974 0.970    0.967     0.971     0.955
+breast_us       0.772      0.727    0.775   0.792 0.776    0.804     0.791     0.719
+digits17        1.000      1.000    1.000   1.000 1.000    1.000     1.000     1.000
+digits38        0.987      0.970    0.987   0.990 0.989    0.999     0.996     0.972
+digits49        0.994      0.994    0.994   0.993 0.996    0.996     1.000     0.996
+ecg200          0.905      0.840    0.905   0.905 0.905    0.912     0.922     0.863
+forda           0.710      0.652    0.719   0.683 0.719    0.694     0.732     0.670
+ilpd            0.669      0.702    0.669   0.676 0.668    0.683     0.694     0.700
+ionosphere      0.936      0.887    0.917   0.936 0.939    0.932     0.939     0.880
+pima            0.768      0.716    0.773   0.772 0.773    0.789     0.762     0.727
+pneumonia       0.937      0.896    0.931   0.933 0.932    0.946     0.938     0.898
+sonar           0.882      0.817    0.872   0.856 0.884    0.882     0.853     0.805
+spambase        0.890      0.858    0.899   0.900 0.887    0.900     0.904     0.856
+wine            0.983      0.963    0.983   0.981 0.972    0.992     0.986     0.960
+
+MEAN LOADING COST (gate executions) PER DATASET AND RULE
+rule            q_best  q_default  q_exact   q_knee     q_sh  rbf_all  rbf_best  rbf_pca4
+dataset                                                                                  
+breast_cancer 2.53e+07   9.88e+06 8.47e+07 1.03e+07 3.94e+07        0         0         0
+breast_us        1e+08   9.88e+06 1.54e+08 4.41e+07 8.78e+07        0         0         0
+digits17      6.89e+06   5.15e+06 2.44e+07 6.89e+06 6.89e+06        0         0         0
+digits38      2.46e+07   5.03e+06  5.2e+07 7.17e+06 2.55e+07        0         0         0
+digits49       1.4e+07   5.15e+06  4.6e+07 6.89e+06 1.62e+07        0         0         0
+ecg200        1.48e+07   1.58e+06 2.29e+07 1.13e+07 1.59e+07        0         0         0
+forda         1.42e+08   9.88e+06 1.59e+08 9.98e+07 1.41e+08        0         0         0
+ilpd          2.66e+07   9.88e+06 4.69e+07 2.07e+07 2.37e+07        0         0         0
+ionosphere    4.62e+07   4.86e+06 8.69e+07 2.09e+07 4.87e+07        0         0         0
+pima          1.49e+07   9.88e+06 4.69e+07 9.77e+06 1.41e+07        0         0         0
+pneumonia     5.46e+07   9.88e+06 9.63e+07  1.5e+07 5.03e+07        0         0         0
+sonar         1.74e+07    1.7e+06 1.99e+07  1.4e+07 1.79e+07        0         0         0
+spambase      5.32e+07   9.88e+06 1.15e+08 1.75e+07 5.08e+07        0         0         0
+wine           3.6e+06   1.25e+06 5.92e+06  3.1e+06  3.5e+06        0         0         0
+
+HOW OFTEN EACH DESIGN WAS SELECTED
+  rule            choice  times
+q_best    pls_n4_B1 m=50     50
+q_best    pca_n4_B1 m=50     34
+q_best pca_n12_B1 m=full     17
+q_best    pca_n8_B1 m=50     16
+q_best  pca_n8_B1 m=full     13
+q_best   pca_n12_B1 m=50     11
+q_best   pls_n4_B1 m=100     11
+q_best   pca_n4_B1 m=100     10
+q_best   pca_n8_B1 m=100     10
+q_best    pca_n8_B2 m=50     10
+q_best  pca_n12_B1 m=100      9
+q_best   pca_n8_B2 m=200      8
+q_best  pca_n8_B2 m=full      8
+q_best   pca_n8_B2 m=100      7
+q_best   pls_n12_B1 m=50      7
+q_best    pls_n8_B1 m=50      6
+q_best   pca_n8_B1 m=200      5
+q_best  pls_n4_B1 m=full      5
+q_best   pls_n8_B2 m=200      5
+q_best   pls_n4_B1 m=200      4
+q_best   pls_n4_B2 m=100      4
+q_best   pls_n8_B1 m=100      4
+q_best    pls_n8_B2 m=50      4
+q_best  pca_n12_B1 m=200      3
+q_best  pls_n12_B1 m=100      3
+q_best pls_n12_B1 m=full      3
+q_best   pca_n4_B1 m=200      2
+q_best  pls_n12_B1 m=200      2
+q_best    pls_n4_B2 m=50      2
+q_best   pls_n8_B2 m=100      2
+q_best  pca_n4_B1 m=full      1
+q_best   pca_n4_B2 m=100      1
+q_best    pca_n4_B2 m=50      1
+q_best  pls_n4_B2 m=full      1
+q_best   pls_n8_B1 m=200      1
+q_knee    pls_n4_B1 m=50     98
+q_knee    pca_n4_B1 m=50     56
+q_knee    pca_n8_B1 m=50     22
+q_knee    pls_n8_B1 m=50     11
+q_knee  pca_n12_B1 m=100      9
+q_knee pca_n12_B1 m=full      9
+q_knee    pls_n4_B2 m=50      9
+q_knee   pca_n8_B1 m=100      8
+q_knee  pca_n8_B1 m=full      8
+q_knee   pca_n12_B1 m=50      7
+q_knee    pca_n8_B2 m=50      6
+q_knee   pca_n4_B1 m=100      5
+q_knee   pls_n4_B1 m=100      5
+q_knee   pls_n4_B1 m=200      4
+q_knee  pca_n12_B1 m=200      3
+q_knee   pca_n4_B2 m=100      3
+q_knee  pls_n12_B1 m=100      3
+q_knee   pls_n12_B1 m=50      3
+q_knee   pca_n8_B2 m=200      2
+q_knee  pca_n8_B2 m=full      2
+q_knee    pls_n8_B2 m=50      2
+q_knee   pca_n4_B1 m=200      1
+q_knee    pca_n4_B2 m=50      1
+q_knee   pca_n8_B2 m=100      1
+q_knee  pls_n4_B1 m=full      1
+q_knee   pls_n8_B1 m=100      1
+
+Dataset information
+      dataset status
+breast_cancer   used
+    breast_us   used
+     digits17   used
+     digits38   used
+     digits49   used
+       ecg200   used
+        forda   used
+         ilpd   used
+   ionosphere   used
+         pima   used
+    pneumonia   used
+        sonar   used
+     spambase   used
+         wine   used

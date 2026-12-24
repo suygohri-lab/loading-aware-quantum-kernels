@@ -64,7 +64,31 @@ from reupload_scaling_study import reupload_states
 DATASETS = ["pima", "ilpd", "wine", "breast_cancer", "ionosphere", "sonar", "spambase",
             "digits17", "digits38", "digits49"]
 STRUCTS = [(4, 1), (4, 2), (8, 1), (8, 2), (12, 1)]
-METHODS = ["pca", "pls"]
+import os as _os
+# Leak fix (pre-submission review, 23 Dec 2026): PLS is fitted on the whole outer training part before the inner CV
+# splits it, so its labels leak into model selection.  QK_METHODS=pca restricts the search to the unsupervised
+# reduction.  QK_NOCZ_ONLY=1 computes only the circuits without CZ gates (product states, zero two-qubit gates), to be
+# merged with earlier cells by --reselect.  QK_COST=2q ranks cost by two-qubit-gate executions (ties: all gates).
+METHODS = [m.strip() for m in _os.environ.get("QK_METHODS", "pca,pls").split(",") if m.strip()]
+NOCZ_ONLY = _os.environ.get("QK_NOCZ_ONLY", "0").strip() == "1"
+# Option 2 (keeps the pre-specified design space): supervised reductions are refitted inside every inner fold.
+# QK_RECOMPUTE=pls computes only what the leak or the new no-CZ circuits change (designs of the methods listed, no-CZ
+# designs of every method, RBF designs of the methods listed); --reselect merges them with the saved clean cells.
+RECOMPUTE = [m.strip() for m in _os.environ.get("QK_RECOMPUTE", "").split(",") if m.strip()]
+ADD_NOCZ = _os.environ.get("QK_ADD_NOCZ", "0").strip() == "1" or NOCZ_ONLY
+SUPERVISED = {"pls"}
+PARTIAL = bool(RECOMPUTE) or NOCZ_ONLY
+COST_KEY = _os.environ.get("QK_COST", "all").strip().lower()
+if COST_KEY not in ("all", "2q"):
+    raise ValueError("QK_COST must be 'all' or '2q'")
+
+
+def is_nocz(design):
+    return str(design).endswith("_nocz")
+
+
+# QK_DROP_NOCZ=1: --reselect leaves out the circuits without CZ gates (the v9 design space, leak fix only)
+DROP_NOCZ = _os.environ.get("QK_DROP_NOCZ", "0").strip() == "1"
 LANDMARKS = [50, 100, 200]          # plus "full" (exact kernel)
 RBF_K = [8, 16, 24, 32]
 EPS = 0.01
@@ -146,8 +170,8 @@ def evaluate_split(name, ri, Xtr_raw, Xte_raw, ytr, yte):
     classes = np.unique(ytr)
     rows = []
 
-    def score(grams, model_info, cv0=np.nan):
-        cv, s, C = tune(grams, ytr, ntr, seed)
+    def score(grams, model_info, cv0=np.nan, tuned=None):
+        cv, s, C = tune(grams, ytr, ntr, seed) if tuned is None else tuned
         K = grams[s]
         clf = SVC(kernel="precomputed", C=C).fit(K[:ntr, :ntr], ytr)
         pred = clf.predict(K[ntr:, :ntr])
@@ -155,9 +179,10 @@ def evaluate_split(name, ri, Xtr_raw, Xte_raw, ytr, yte):
         rows.append(dict(dataset=name, resample=ri, **model_info, cv0=cv0, cv_bacc=cv, s_star=s, C_star=C,
                          test_acc=float((pred == yte).mean()), test_bacc=float(balanced_accuracy_score(yte, pred)),
                          test_prec=float(precision_score(yte, pred, average="macro", zero_division=0)),
-                         test_f1=float(f1_score(yte, pred, average="macro")), test_auc=auc(yte, dec, classes)))
+                         test_f1=float(f1_score(yte, pred, average="macro")), test_auc=auc(yte, dec, classes),
+                         infold=tuned is not None))
 
-    def variants(grams, info, gates, cv0=np.nan):
+    def variants(grams, info, gates, cv0=np.nan, tuned=None):
         g_all, g_2q = gates
         for m in ["full"] + list(land):
             if m == "full":
@@ -166,7 +191,8 @@ def evaluate_split(name, ri, Xtr_raw, Xte_raw, ytr, yte):
                 L = land[m]
                 G = {s: nystrom_gram(K[:, L], K[np.ix_(L, L)]) for s, K in grams.items()}
             circ = n_circuits(ntr, nte, m)
-            score(G, dict(info, landmarks=m, circuits=circ, cost=circ * g_all, cost_2q=circ * g_2q), cv0)
+            score(G, dict(info, landmarks=m, circuits=circ, cost=circ * g_all, cost_2q=circ * g_2q), cv0,
+                  None if tuned is None else tuned[m])
 
     def rung0(grams):
         return tune({s: K[np.ix_(sub, sub)] for s, K in grams.items()}, ytr[sub], len(sub), seed)[0]
@@ -175,25 +201,69 @@ def evaluate_split(name, ri, Xtr_raw, Xte_raw, ytr, yte):
         D = ((X[:, None, :] - X[None, :, :]) ** 2).sum(-1)
         return {s: np.exp(-s * s * D) for s in S_WIDE}
 
-    # main-study default and baselines
-    sc = StandardScaler().fit(Xtr_raw)
-    a, b = sc.transform(Xtr_raw), sc.transform(Xte_raw)
-    p = PCA(n_components=min(4, a.shape[1]), random_state=seed).fit(a)
-    mm = MinMaxScaler(feature_range=(0.0, np.pi)).fit(p.transform(a))
-    X4 = np.vstack([mm.transform(p.transform(a)), mm.transform(p.transform(b))])
-    grams = {}
-    for s in S_WIDE:
-        P = qk_states(X4, s, "angle", n=4)
-        grams[s] = fidelity_gram(P, P)
-    circ = n_circuits(ntr, nte, "full")
-    score(grams, dict(family="q_default", design="angle_pca4", method="pca4", n=4, B=0, k=4, landmarks="full",
-                      circuits=circ, cost=circ * 8, cost_2q=0))
-    score(rbf(X4), dict(family="rbf_pca4", design="rbf_pca4", method="pca4", n=0, B=0, k=4, landmarks="full",
-                        circuits=0, cost=0, cost_2q=0))
-    mm = MinMaxScaler(feature_range=(0.0, np.pi)).fit(a)
-    score(rbf(np.vstack([mm.transform(a), mm.transform(b)])),
-          dict(family="rbf", design="rbf_all", method="all", n=0, B=0, k=d, landmarks="full", circuits=0, cost=0,
-               cost_2q=0))
+    def infold(method, k, gram_fn, Ms, idx):
+        """Inner 3-fold CV with the reduction refitted on the inner training part of every fold (leak fix).
+        Same folds, metric, grids and tie rule as tune(); Nystroem landmarks as in variants().  -> {m: (cv, s, C)}"""
+        yi = ytr[idx]
+        folds = list(StratifiedKFold(3, shuffle=True, random_state=seed).split(np.zeros(len(idx)), yi))
+        acc = {m: np.zeros((len(S_WIDE), len(C_GRID))) for m in Ms}
+        for tr, va in folds:
+            a, b = idx[tr], idx[va]
+            Fa, Fb = reduce(method, Xtr_raw[a], Xtr_raw[b], ytr[a], k, seed)
+            G = gram_fn(np.vstack([Fa, Fb]))
+            pos = np.empty(ntr, int)
+            pos[np.concatenate([a, b])] = np.arange(len(a) + len(b))
+            na = len(a)
+            for m in Ms:
+                for i_s, s_ in enumerate(S_WIDE):
+                    K = G[s_]
+                    if m != "full":
+                        Lp = pos[land[m]]
+                        K = nystrom_gram(K[:, Lp], K[np.ix_(Lp, Lp)])
+                    for i_c, C in enumerate(C_GRID):
+                        clf = SVC(kernel="precomputed", C=C).fit(K[:na, :na], ytr[a])
+                        acc[m][i_s, i_c] += balanced_accuracy_score(ytr[b], clf.predict(K[na:, :na])) / len(folds)
+        out = {}
+        tie = tie_rule()
+        for m in Ms:
+            cands = [(float(acc[m][i, j]), i, j, S_WIDE[i], C_GRID[j]) for i in range(len(S_WIDE)) for j in range(len(C_GRID))]
+            top = max(c[0] for c in cands)
+            ties = [c for c in cands if c[0] >= top - 1e-12]
+            if tie == "first":
+                c = ties[0]
+            else:
+                ms, mc = (len(S_WIDE) - 1) / 2.0, (len(C_GRID) - 1) / 2.0
+                c = min(ties, key=lambda c: (abs(c[1] - ms) + abs(c[2] - mc), c[1], c[2]))
+            out[m] = (c[0], c[3], c[4])
+        return out
+
+    Ms = ["full"] + list(land)
+
+    def q_gram_fn(n, B, cz):
+        if cz:
+            return lambda F: {s: (lambda P: fidelity_gram(P, P))(reupload_states(F, s, n, B)) for s in S_WIDE}
+        return lambda F: {s: product_gram(F, s, n, B) for s in S_WIDE}
+
+    if not PARTIAL:
+        # main-study default and baselines
+        sc = StandardScaler().fit(Xtr_raw)
+        a, b = sc.transform(Xtr_raw), sc.transform(Xte_raw)
+        p = PCA(n_components=min(4, a.shape[1]), random_state=seed).fit(a)
+        mm = MinMaxScaler(feature_range=(0.0, np.pi)).fit(p.transform(a))
+        X4 = np.vstack([mm.transform(p.transform(a)), mm.transform(p.transform(b))])
+        grams = {}
+        for s in S_WIDE:
+            P = qk_states(X4, s, "angle", n=4)
+            grams[s] = fidelity_gram(P, P)
+        circ = n_circuits(ntr, nte, "full")
+        score(grams, dict(family="q_default", design="angle_pca4", method="pca4", n=4, B=0, k=4, landmarks="full",
+                          circuits=circ, cost=circ * 8, cost_2q=0))
+        score(rbf(X4), dict(family="rbf_pca4", design="rbf_pca4", method="pca4", n=0, B=0, k=4, landmarks="full",
+                            circuits=0, cost=0, cost_2q=0))
+        mm = MinMaxScaler(feature_range=(0.0, np.pi)).fit(a)
+        score(rbf(np.vstack([mm.transform(a), mm.transform(b)])),
+              dict(family="rbf", design="rbf_all", method="all", n=0, B=0, k=d, landmarks="full", circuits=0, cost=0,
+                   cost_2q=0))
 
     feats = {}
     for method in METHODS:
@@ -202,57 +272,96 @@ def evaluate_split(name, ri, Xtr_raw, Xte_raw, ytr, yte):
                 tr, te = reduce(method, Xtr_raw, Xte_raw, ytr, k, seed)
                 feats[(method, k)] = np.vstack([tr, te])
 
-    # quantum designs
+    # quantum designs: with the CZ chain (the original circuits) and, with QK_ADD_NOCZ, without it
     for method in METHODS:
         for n, B in STRUCTS:
             k = 2 * n * B
             if (method, k) not in feats:
                 continue
             X = feats[(method, k)]
-            grams = {}
-            for s in S_WIDE:
-                P = reupload_states(X, s, n, B)
-                grams[s] = fidelity_gram(P, P)
-            info = dict(family="q", design=f"{method}_n{n}_B{B}", method=method, n=n, B=B, k=k)
-            variants(grams, info, gates_per_fidelity(n, B), cv0=rung0(grams))
+            for cz in ([True, False] if ADD_NOCZ else [True]):
+                if cz and (NOCZ_ONLY or (RECOMPUTE and method not in RECOMPUTE)):
+                    continue                                   # saved cells are clean; not recomputed
+                gfn = q_gram_fn(n, B, cz)
+                grams = gfn(X)
+                info = dict(family="q", design=f"{method}_n{n}_B{B}" + ("" if cz else "_nocz"), method=method, n=n, B=B, k=k)
+                gates = gates_per_fidelity(n, B) if cz else (2 * 4 * n * B, 0)
+                if method in SUPERVISED:
+                    tuned = infold(method, k, gfn, Ms, np.arange(ntr))
+                    cv0 = infold(method, k, gfn, ["full"], sub)["full"][0]
+                    variants(grams, info, gates, cv0=cv0, tuned=tuned)
+                else:
+                    variants(grams, info, gates, cv0=rung0(grams))
 
     # classical designs, same search space shape
     for method in METHODS:
+        if NOCZ_ONLY or (RECOMPUTE and method not in RECOMPUTE):
+            continue
         for k in RBF_K:
             if (method, k) in feats:
                 info = dict(family="rbf", design=f"rbf_{method}_k{k}", method=method, n=0, B=0, k=k)
-                variants(rbf(feats[(method, k)]), info, (0, 0))
+                tuned = infold(method, k, rbf, Ms, np.arange(ntr)) if method in SUPERVISED else None
+                variants(rbf(feats[(method, k)]), info, (0, 0), tuned=tuned)
     return rows
 
 
+def product_gram(X, s, n, B):
+    """Fidelity kernel of G(n, B) WITHOUT the CZ chains: a product state, so the fidelity is the product of the
+    single-qubit fidelities (same gates and order as reupload_states(..., cz=False); checked in the self-test)."""
+    X = np.atleast_2d(np.asarray(X, float))
+    N = X.shape[0]
+    K = np.ones((N, N))
+    for q in range(n):
+        psi = np.zeros((N, 2), complex)
+        psi[:, 0] = 1.0
+        for b in list(range(B)) * 2:
+            th = s * X[:, 2 * n * b + q]
+            ph = s * X[:, 2 * n * b + q + n]
+            c, sn = np.cos(th / 2), np.sin(th / 2)
+            psi = np.stack([c * psi[:, 0] - sn * psi[:, 1], sn * psi[:, 0] + c * psi[:, 1]], 1)
+            psi = psi * np.stack([np.exp(-0.5j * ph), np.exp(0.5j * ph)], 1)
+        K *= np.abs(psi.conj() @ psi.T) ** 2
+    return K
+
+
 # --------------------------------------------------------------------------------------------- selection
+def _cost_cols():
+    return ["cost_2q", "cost"] if COST_KEY == "2q" else ["cost"]
+
+
 def select(cells):
-    """One row per (dataset, resample, rule) with the selected design and its outer-test scores."""
+    """One row per (dataset, resample, rule) with the selected design and its outer-test scores.
+    Cost ranking: QK_COST=all -> gate executions (original); QK_COST=2q -> two-qubit-gate executions, ties by all gates."""
     out = []
+    cc = _cost_cols()
     for (ds, ri), g in cells.groupby(["dataset", "resample"]):
         q = g[g.family == "q"].copy()
         q["key"] = q.design + "_m" + q.landmarks.astype(str)
         r = g[g.family == "rbf"]
+        search = dict(search_circuits_exhaustive=float(q.circuits.sum()), search_cost=float(q.cost.sum()),
+                      search_cost_2q=float(q.cost_2q.sum()))
 
         def pick(df, rule, extra=None):
             row = df.iloc[0]
             out.append(dict(dataset=ds, resample=ri, rule=rule, design=row.design, landmarks=row.landmarks,
                             cv_bacc=row.cv_bacc, test_acc=row.test_acc, test_bacc=row.test_bacc, test_prec=row.test_prec,
                             test_f1=row.test_f1, test_auc=row.test_auc, cost=row.cost,
-                            cost_2q=row.cost_2q, circuits=row.circuits, **(extra or {})))
+                            cost_2q=row.cost_2q, circuits=row.circuits, **search, **(extra or {})))
 
-        best = q.sort_values(["cv_bacc", "cost"], ascending=[False, True])
+        best = q.sort_values(["cv_bacc"] + cc, ascending=[False] + [True] * len(cc))
         pick(best, "q_best")
         ok = q[q.cv_bacc >= best.cv_bacc.iloc[0] - EPS - 1e-12]
-        pick(ok.sort_values(["cost", "cv_bacc"], ascending=[True, False]), "q_knee")
+        pick(ok.sort_values(cc + ["cv_bacc"], ascending=[True] * len(cc) + [False]), "q_knee")
+        ex = q[q.landmarks.astype(str) == "full"].sort_values(["cv_bacc"] + cc, ascending=[False] + [True] * len(cc))
+        pick(ex, "q_exact")
         st = q.drop_duplicates("design")[["design", "cv0", "n", "B"]].sort_values("cv0", ascending=False)
         keep = st.design.iloc[: int(np.ceil(len(st) / 2))]
-        sh = q[q.design.isin(keep)].sort_values(["cv_bacc", "cost"], ascending=[False, True])
+        sh = q[q.design.isin(keep)].sort_values(["cv_bacc"] + cc, ascending=[False] + [True] * len(cc))
         full_search = q.circuits.sum()
         # successive-halving search circuits: rung 0 on N0 points for every structure + rung 1 for the survivors
         r0 = sum(len(S_WIDE) * N0 * (N0 - 1) // 2 for _ in range(len(st)))
         r1 = q[q.design.isin(keep)].circuits.sum()
-        pick(sh, "q_sh", dict(search_circuits=r0 + r1, search_circuits_exhaustive=full_search))
+        pick(sh, "q_sh", dict(search_circuits=r0 + r1))
         pick(g[g.family == "q_default"], "q_default")
         pick(r.sort_values(["cv_bacc", "k"], ascending=[False, True]), "rbf_best")
         pick(g[g.family == "rbf_pca4"], "rbf_pca4")
@@ -261,7 +370,8 @@ def select(cells):
 
 
 COMPS = [("q_best", "q_default"), ("q_knee", "q_best"), ("q_best", "rbf_best"), ("q_knee", "rbf_best"),
-         ("q_sh", "q_best"), ("rbf_best", "rbf_pca4"), ("q_best", "rbf_all"), ("q_knee", "q_default")]
+         ("q_sh", "q_best"), ("rbf_best", "rbf_pca4"), ("q_best", "rbf_all"), ("q_knee", "q_default"),
+         ("q_knee", "q_exact"), ("q_knee", "rbf_all")]
 
 
 def pooled(sel, metric):
@@ -293,9 +403,44 @@ def write_report(cells, sel, out, info, elapsed):
     freq = (sel[sel.rule.isin(["q_best", "q_knee"])].assign(choice=lambda t: t.design + " m=" + t.landmarks.astype(str))
             .groupby(["rule", "choice"]).size().rename("times").reset_index()
             .sort_values(["rule", "times"], ascending=[True, False]))
+    def gmean(x):
+        x = np.asarray(x, float)
+        x = x[np.isfinite(x) & (x > 0)]
+        return float(np.exp(np.log(x).mean())) if len(x) else float("nan")
+
+    pv = {u: sel.pivot_table(index=["dataset", "resample"], columns="rule", values=u) for u in ("cost", "cost_2q", "circuits")}
+    kn = sel[sel.rule == "q_knee"].set_index(["dataset", "resample"])
+    lines = []
+    for a_, b_ in (("q_exact", "q_knee"), ("q_best", "q_knee")):
+        for u in ("cost", "cost_2q"):
+            r_ = pv[u][a_] / pv[u][b_]
+            lines.append(f"  {u:8s} {a_} / {b_}: median {r_.replace(np.inf, np.nan).median():.3g}, geometric mean "
+                         f"{gmean(r_):.3g}  (q_knee has zero two-qubit gates in {(pv['cost_2q'][b_] == 0).mean():.0%} of splits)")
+    for u, col in (("cost", "search_cost"), ("cost_2q", "search_cost_2q"), ("circuits", "search_circuits_exhaustive")):
+        lines.append(f"  exhaustive search / q_knee ({u}): median {(kn[col] / kn[u]).replace(np.inf, np.nan).median():.3g}; "
+                     f"search / q_exact: median {(kn[col] / pv[u]['q_exact']).replace(np.inf, np.nan).median():.3g}")
+    same = (sel[sel.rule == "q_knee"].set_index(["dataset", "resample"])[["design", "landmarks"]].astype(str).agg("|".join, axis=1) ==
+            sel[sel.rule == "q_best"].set_index(["dataset", "resample"])[["design", "landmarks"]].astype(str).agg("|".join, axis=1)).mean()
+    lines.append(f"  q_knee is the same design as q_best in {same:.0%} of splits")
+    nocz_share = sel[sel.rule.isin(["q_knee", "q_best"])].assign(nz=lambda t: t.design.map(is_nocz)).groupby("rule").nz.mean()
+    lines.append("  share of selections without CZ gates: " + ", ".join(f"{k} {v:.0%}" for k, v in nocz_share.items()))
+    pdl = []
+    pb = sel.pivot_table(index=["dataset", "resample"], columns="rule", values="test_bacc")
+    for ds_, gg in pb.groupby(level="dataset"):
+        for a_, b_ in (("q_best", "rbf_best"), ("q_knee", "rbf_best")):
+            dd = (gg[a_] - gg[b_]).dropna().values
+            if len(dd) > 1:
+                rr = corrected(dd, 1.0, 1.0 / 9.0)
+                pdl.append(dict(dataset=ds_, model=a_, reference=b_, mean=rr["mean"], lo=rr["lo"], hi=rr["hi"]))
+    pdt = pd.DataFrame(pdl)
+    pdt.to_csv(out / "ps_per_dataset.csv", index=False)
     with open(out / "ps_report.txt", "w") as f:
         f.write(f"Loading-aware multi-objective search, designs selected by inner-CV balanced accuracy. tie rule = {tie_rule()}; grid = {S_WIDE}; EPS = {EPS}; "
-                f"N0 = {N0}\ndatasets: {', '.join(sorted(cells.dataset.unique()))}; run time {elapsed / 60:.1f} min\n\n")
+                f"N0 = {N0}; reductions = {sorted(cells[cells.family == 'q'].method.unique())}; cost ranking = {COST_KEY}\n"
+                f"datasets: {', '.join(sorted(cells.dataset.unique()))}; run time {elapsed / 60:.1f} min\n\n")
+        f.write("COST RATIOS (both units) AND SEARCH COST\n" + "\n".join(lines) + "\n\n")
+        f.write("PER-DATASET BALANCED-ACCURACY DIFFERENCES (corrected resampled t, 95% CI)\n"
+                + pdt.to_string(index=False, float_format=lambda v: f"{v:.4f}") + "\n\n")
         f.write("HEADLINE NUMBERS\n")
         f.write(f"  median loading cost q_knee / q_best          = {ratio_knee:.3f}\n")
         f.write(f"  median loading cost q_best / q_default       = {ratio_def:.2f}\n")
@@ -370,6 +515,12 @@ def selftest():
     if np.abs(nystrom_gram(K[:, L], K) - K).max() > 1e-6:
         ok = False
         print("FAIL Nystroem with all landmarks should be exact")
+    Xp = rng.uniform(0, np.pi, (15, 16))
+    for n_, B_ in ((4, 1), (4, 2), (8, 1)):
+        P = reupload_states(Xp[:, :2 * n_ * B_], 0.7, n_, B_, cz=False)
+        if np.abs(product_gram(Xp[:, :2 * n_ * B_], 0.7, n_, B_) - fidelity_gram(P, P)).max() > 1e-9:
+            ok = False
+            print(f"FAIL product_gram ({n_},{B_})")
     if list(pareto_mask([0.9, 0.8, 0.95, 0.85], [10, 1, 100, 50])) != [True, True, True, False]:
         ok = False
         print("FAIL Pareto mask")
@@ -400,9 +551,30 @@ def main():
     ap.add_argument("--cache", default="data_cache")
     ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--replot", action="store_true", help="redraw ps_pareto from ps_cells.csv in --out, no computing")
+    ap.add_argument("--reselect", nargs="*", default=None,
+                    help="merge ps_cells.csv of these folders, keep the reductions in QK_METHODS, select again, no computing")
     a = ap.parse_args()
     if a.selftest:
         raise SystemExit(0 if selftest() else 1)
+    if a.reselect:
+        out = Path(a.out)
+        out.mkdir(parents=True, exist_ok=True)
+        cells = pd.concat([pd.read_csv(Path(d) / "ps_cells.csv") for d in a.reselect], ignore_index=True)
+        keep = (~cells.family.isin(["q", "rbf"])) | cells.method.isin(METHODS) | (cells.design == "rbf_all")
+        # later folders replace earlier ones for the same design (the recomputed, leak-free cells win)
+        cells = cells[keep].drop_duplicates(["dataset", "resample", "family", "design", "landmarks"], keep="last")
+        if DROP_NOCZ:
+            cells = cells[~cells.design.map(is_nocz)]
+        cells.to_csv(out / "ps_cells.csv", index=False)
+        sel = select(cells)
+        sel.to_csv(out / "ps_selected.csv", index=False)
+        info = [dict(dataset=d_, status="used") for d_ in sorted(cells.dataset.unique())]
+        write_report(cells, sel, out, info, 0.0)
+        make_figure(cells, sel, out)
+        (out / "ps_design.txt").write_text(f"RESELECT from {a.reselect}; reductions kept = {METHODS}; cost ranking = "
+                                           f"{COST_KEY}; circuits without CZ dropped = {DROP_NOCZ}; no new computing\n")
+        print(f"reselected {len(sel)} rows -> {out / 'ps_report.txt'}")
+        return
     if a.replot:
         out = Path(a.out)
         cells = pd.read_csv(out / "ps_cells.csv")
@@ -432,6 +604,9 @@ def main():
     elapsed = time.time() - t0
     cells = pd.DataFrame([r for rows in res for r in rows])
     cells.to_csv(out / "ps_cells.csv", index=False)
+    if PARTIAL:
+        print(f"partial run (QK_RECOMPUTE={RECOMPUTE}, no-CZ={ADD_NOCZ}) only, {len(cells)} rows in {elapsed / 60:.1f} min -> {out / 'ps_cells.csv'} (merge with --reselect)")
+        return
     sel = select(cells)
     sel.to_csv(out / "ps_selected.csv", index=False)
     write_report(cells, sel, out, info, elapsed)

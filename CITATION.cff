@@ -1,19 +1,13 @@
 cff-version: 1.2.0
 message: "If you use this code, please cite it as below."
 title: "Loading-Aware Design of Quantum Kernels: code and results"
-version: 2.0.0
-date-released: 2026-12-22
+version: 2.1.0
+date-released: 2026-12-24
+doi: 10.5281/zenodo.25514598
+repository-code: "https://github.com/suygohri-lab/loading-aware-quantum-kernels"
 license: MIT
 authors:
   - given-names: Suyash
     affiliation: "Department of Computer Science & Engineering, Punjab Engineering College, Chandigarh, India"
     email: suyashsuyash.phd26cse@pec.edu.in
-preferred-citation:
-  type: article
-  title: "Loading-Aware Design of Quantum Kernels: Minimising Data-Loading Cost at Near-Optimal Accuracy"
-  authors:
-    - given-names: Suyash
-      affiliation: "Department of Computer Science & Engineering, Punjab Engineering College, Chandigarh, India"
-  journal: "Quantum Machine Intelligence"
-  year: 2026
-  status: submitted
+    orcid: "https://orcid.org/0009-0004-4541-1417"

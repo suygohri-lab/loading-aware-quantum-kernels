@@ -75,18 +75,19 @@ def prep(Xtr, Xte, k, seed, scale):
 
 
 # --------------------------------------------------------------------------------------------- encoding
-def reupload_states(X, s, n, B):
-    """G(n, B): X has k = 2nB columns; blocks b = 0..B-1 use columns [2nb, 2n(b+1)); order blocks twice."""
+def reupload_states(X, s, n, B, cz=True):
+    """G(n, B): X has k = 2nB columns; blocks b = 0..B-1 use columns [2nb, 2n(b+1)); order blocks twice.
+    cz=False drops the CZ chains (a product state; no two-qubit gates)."""
     X = np.atleast_2d(np.asarray(X, float))
     Bsz = X.shape[0]
     assert X.shape[1] == 2 * n * B
     psi = np.zeros((Bsz, 2 ** n), complex)
     psi[:, 0] = 1.0
-    cz = _cz_chain_phase(n)
+    czp = _cz_chain_phase(n)
     seq = list(range(B)) * 2
     for j, b in enumerate(seq):
-        if j > 0:
-            psi = psi * cz[None, :]
+        if j > 0 and cz is not False:
+            psi = psi * czp[None, :]
         blk = X[:, 2 * n * b: 2 * n * (b + 1)]
         for q in range(n):
             psi = _apply_1q(psi, n, q, _ry(s * blk[:, q]))

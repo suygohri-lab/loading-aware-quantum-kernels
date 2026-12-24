@@ -1,0 +1,56 @@
+Noisy positive control (G41 labels; stored calibration replays, NOT hardware). 4 datasets x 10 resamples; 40/20 points, 1000 shots, 10 landmarks. run time 9.0 min
+Selected designs skipped on device (more than 8 qubits): 1 of 40 dataset x resample cells; their oracle rows are kept.
+
+MEAN BALANCED ACCURACY (rbf_best: no noise)
+                           bacc_ideal  bacc_shotonly  bacc_device
+backend        model                                             
+FakeFez        knee_exact       0.745          0.719        0.727
+               knee_nys         0.703          0.680        0.673
+               oracle           0.824          0.825        0.823
+FakeSherbrooke knee_exact       0.745          0.719        0.720
+               knee_nys         0.703          0.680        0.677
+               oracle           0.824          0.825        0.818
+none           rbf_best         0.682          0.682        0.682
+
+ADVANTAGE OVER THE OPTIMIZED RBF (pooled; corrected t, ratio 0.5, 95% CI)
+       backend      model                              comparison    mean      lo     hi      p survives
+       FakeFez     oracle                        ideal - rbf_best  0.1428  0.0289 0.2568 0.0195     None
+       FakeFez     oracle                    shot-only - rbf_best  0.1430  0.0233 0.2626 0.0243     None
+       FakeFez     oracle                       DEVICE - rbf_best  0.1416  0.0113 0.2719 0.0363     True
+       FakeFez     oracle share of ideal advantage left on device  0.9912     NaN    NaN    NaN      NaN
+       FakeFez   knee_nys                        ideal - rbf_best  0.0191 -0.1254 0.1636 0.7718     None
+       FakeFez   knee_nys                    shot-only - rbf_best -0.0039 -0.1695 0.1618 0.9591     None
+       FakeFez   knee_nys                       DEVICE - rbf_best -0.0103 -0.1581 0.1374 0.8777    False
+       FakeFez   knee_nys share of ideal advantage left on device -0.4551     NaN    NaN    NaN      NaN
+       FakeFez knee_exact                        ideal - rbf_best  0.0606 -0.0608 0.1820 0.2880     None
+       FakeFez knee_exact                    shot-only - rbf_best  0.0345 -0.0689 0.1379 0.4701     None
+       FakeFez knee_exact                       DEVICE - rbf_best  0.0435 -0.0698 0.1567 0.4077    False
+       FakeFez knee_exact share of ideal advantage left on device  0.7074     NaN    NaN    NaN      NaN
+FakeSherbrooke     oracle                        ideal - rbf_best  0.1428  0.0289 0.2568 0.0195     None
+FakeSherbrooke     oracle                    shot-only - rbf_best  0.1430  0.0233 0.2626 0.0243     None
+FakeSherbrooke     oracle                       DEVICE - rbf_best  0.1366  0.0056 0.2675 0.0426     True
+FakeSherbrooke     oracle share of ideal advantage left on device  0.9562     NaN    NaN    NaN      NaN
+FakeSherbrooke   knee_nys                        ideal - rbf_best  0.0191 -0.1254 0.1636 0.7718     None
+FakeSherbrooke   knee_nys                    shot-only - rbf_best -0.0039 -0.1695 0.1618 0.9591     None
+FakeSherbrooke   knee_nys                       DEVICE - rbf_best -0.0055 -0.1575 0.1466 0.9371    False
+FakeSherbrooke   knee_nys share of ideal advantage left on device -0.2753     NaN    NaN    NaN      NaN
+FakeSherbrooke knee_exact                        ideal - rbf_best  0.0606 -0.0608 0.1820 0.2880     None
+FakeSherbrooke knee_exact                    shot-only - rbf_best  0.0345 -0.0689 0.1379 0.4701     None
+FakeSherbrooke knee_exact                       DEVICE - rbf_best  0.0361 -0.0569 0.1291 0.4023    False
+FakeSherbrooke knee_exact share of ideal advantage left on device  0.5944     NaN    NaN    NaN      NaN
+
+PER DATASET (device balanced accuracy)
+model                         knee_exact  knee_nys  oracle  rbf_best
+backend        dataset                                              
+FakeFez        breast_cancer       0.739     0.639   0.800       NaN
+               ionosphere          0.825     0.765   0.890       NaN
+               sonar               0.560     0.525   0.733       NaN
+               spambase            0.785     0.760   0.870       NaN
+FakeSherbrooke breast_cancer       0.733     0.644   0.790       NaN
+               ionosphere          0.820     0.780   0.890       NaN
+               sonar               0.552     0.519   0.733       NaN
+               spambase            0.775     0.760   0.860       NaN
+none           breast_cancer         NaN       NaN     NaN     0.695
+               ionosphere            NaN       NaN     NaN     0.645
+               sonar                 NaN       NaN     NaN     0.571
+               spambase              NaN       NaN     NaN     0.815

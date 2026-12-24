@@ -54,7 +54,8 @@ from sklearn.svm import SVC
 
 from datasets_cv import BASE_SEED, DatasetSkip, load_full, resamples
 from extended_study import S_WIDE, corrected, psd_sqrt, trace_norm
-from pareto_search import RBF_K, METHODS, evaluate_split, select, tune
+from pareto_search import DROP_NOCZ, is_nocz, NOCZ_ONLY, PARTIAL, RBF_K, METHODS, SUPERVISED, evaluate_split, select, tune
+from foldtune import tune_infold
 from pls_reupload_study import reduce
 from qkcommon import fidelity_gram
 from qkcommon import states as qk_states
@@ -125,9 +126,10 @@ def evaluate(label, name, ri, Xtr, Xte, ytr, yte, Ztr, Zte):
                          cv_bacc=cv, s_star=s, C_star=C, test_acc=float((pred == yte).mean()),
                          test_bacc=float(balanced_accuracy_score(yte, pred)), cost=np.nan))
 
-    Z = np.vstack([Ztr, Zte])
-    P = label_states(Z, label, S_LABEL[label])
-    add("oracle", f"oracle_{label}", {S_LABEL[label]: fidelity_gram(P, P)})
+    if not PARTIAL:                                            # the oracle is unchanged; keep it from the first run
+        Z = np.vstack([Ztr, Zte])
+        P = label_states(Z, label, S_LABEL[label])
+        add("oracle", f"oracle_{label}", {S_LABEL[label]: fidelity_gram(P, P)})
     best = None
     for method in METHODS:                                     # RBF with the extended grid, exact kernels
         for k in RBF_K:
@@ -136,9 +138,16 @@ def evaluate(label, name, ri, Xtr, Xte, ytr, yte, Ztr, Zte):
             except ValueError:
                 continue
             X = np.vstack([a, b])
-            D = ((X[:, None, :] - X[None, :, :]) ** 2).sum(-1)
-            G = {s: np.exp(-s * s * D) for s in S_EXT}
-            cv, s, C = tune(G, ytr, ntr, seed)
+
+            def ext(F):
+                D_ = ((F[:, None, :] - F[None, :, :]) ** 2).sum(-1)
+                return {s: np.exp(-s * s * D_) for s in S_EXT}
+
+            G = ext(X)
+            if method in SUPERVISED:                           # leak fix: reduction refitted in every inner fold
+                cv, s, C = tune_infold(lambda Xa, Xb, ya, k=k: reduce(method, Xa, Xb, ya, k, seed), ext, Xtr, ytr, seed)
+            else:
+                cv, s, C = tune(G, ytr, ntr, seed)
             if best is None or cv > best[0] + 1e-12:
                 best = (cv, G, f"rbf_ext_{method}_k{k}")
     add("rbf_ext", best[2], best[1])
@@ -270,9 +279,31 @@ def main():
     ap.add_argument("--csv-dir", default=None)
     ap.add_argument("--cache", default="data_cache")
     ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--reselect", nargs=2, default=None, metavar=("BASE", "NOCZ"),
+                    help="merge pc_cells.csv of BASE (first run) and NOCZ (QK_NOCZ_ONLY run), keep the reductions in "
+                         "QK_METHODS, take rbf_ext from NOCZ, select again; no computing")
     a = ap.parse_args()
     if a.selftest:
         raise SystemExit(0 if selftest() else 1)
+    if a.reselect:
+        out = Path(a.out)
+        out.mkdir(parents=True, exist_ok=True)
+        base = pd.read_csv(Path(a.reselect[0]) / "pc_cells.csv")
+        nocz = pd.read_csv(Path(a.reselect[1]) / "pc_cells.csv")
+        base = base[base.family != "rbf_ext"]
+        cells = pd.concat([base, nocz], ignore_index=True)
+        keep = (~cells.family.isin(["q", "rbf"])) | cells.method.isin(METHODS) | (cells.design == "rbf_all")
+        cells = cells[keep].drop_duplicates(["label", "dataset", "resample", "family", "design", "landmarks"], keep="last")
+        if DROP_NOCZ:
+            cells = cells[~cells.design.map(is_nocz)]
+        cells.to_csv(out / "pc_cells.csv", index=False)
+        info = pd.read_csv(Path(a.reselect[0]) / "pc_labels.csv").to_dict("records")
+        pd.DataFrame(info).to_csv(out / "pc_labels.csv", index=False)
+        sel, tab = report(cells, out, info, 0.0)
+        make_figure(tab, out)
+        (out / "pc_design.txt").write_text(f"RESELECT from {a.reselect}; reductions kept = {METHODS}; circuits without CZ dropped = {DROP_NOCZ}; no new computing\n")
+        print(f"reselected -> {out / 'pc_report.txt'}")
+        return
     names = a.datasets or (["breast_cancer"] if a.quick else DATASETS)
     labels = a.labels or list(LABELS)
     out = Path(a.out)
@@ -302,6 +333,9 @@ def main():
     elapsed = time.time() - t0
     cells = pd.DataFrame([r for rows in res for r in rows])
     cells.to_csv(out / "pc_cells.csv", index=False)
+    if PARTIAL:
+        print(f"partial run only, {len(cells)} rows in {elapsed / 60:.1f} min -> {out / 'pc_cells.csv'} (merge with --reselect)")
+        return
     sel, tab = report(cells, out, info, elapsed)
     make_figure(tab, out)
     print(f"done in {elapsed / 60:.1f} min -> {out / 'pc_report.txt'}")

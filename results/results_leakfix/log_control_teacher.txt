@@ -1,0 +1,3 @@
+
+$ QK_LABELS=teacher python pareto_control.py --reselect results_pareto_control_teacher results_leakfix\part_teacher --out results_leakfix\control_teacher
+reselected -> results_leakfix\control_teacher\pc_report.txt

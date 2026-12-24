@@ -1,0 +1,22 @@
+Lever 2: which reduction to 4 features loses the least information?  (4 qubits, main-study protocol)
+
+PRE-SPECIFIED DESIGN (written to rm_design.txt at the start of every run, before any result is computed)
+------------------------------------------------------------------------------------------------------
+Datasets: the 10 datasets with at least 8 features (pima, ilpd, wine, breast_cancer, ionosphere, sonar, spambase,
+  digits17, digits38, digits49).  Resampling: datasets_cv.py (cap 500, repeated stratified 10-fold x 2 = 20; --pilot 1).
+Reductions to 4 features (all fitted on the training part only, after standardising):
+  pca         PCA to 4 components, per-component min-max to [0, pi]        (= main study)
+  pca_common  PCA to 4 components, one common min-max (keeps the PCA variance ratios)
+  pca_mi      PCA to min(16, d) components, keep the 4 with the largest mutual information with the label
+  mi_select   keep the 4 ORIGINAL features with the largest mutual information with the label
+  pls         partial least squares, 4 components (supervised directions; one-hot labels for multiclass)
+  All but pca_common use per-component min-max to [0, pi].
+Kernels on every reduction: angle fidelity and ZZ fidelity (qkcommon.py, 4 qubits, L = 2) and the RBF on the same
+  4 features (the fair classical match).  Ceiling: rbf_all = RBF on all features.
+Tuning: grid S_WIDE (QK_S_GRID) x C grid, inner 3-fold CV, tie rule QK_TIE; RBF gamma = s^2.
+Endpoints (pooled over datasets per resample; corrected resampled t, ratio 1/9; margin 0.02):
+  primary   <kernel>_<method> - <kernel>_pca for each method and kernel   (does the reduction beat PCA?)
+            q_<method> - rbf_<method>                                     (quantum vs classical, same 4 features)
+  secondary share of the reduction gap (rbf_all - rbf_pca) recovered; balanced accuracy; macro-F1.
+
+RUN: datasets = ['pima', 'ilpd', 'wine', 'breast_cancer', 'ionosphere', 'sonar', 'spambase', 'digits17', 'digits38', 'digits49', 'pneumonia', 'breast_us', 'ecg200', 'forda'], repeats = 2, quick = False, tie rule = middle, grid = [0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0]

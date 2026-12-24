@@ -1,0 +1,37 @@
+Loading-aware design of quantum kernel classifiers as a multi-objective optimization problem.
+
+Decision variables x (the levers the lever audit found to matter):
+  reduction r in {pca, pls};  circuit G(n, B) in {(4,1), (4,2), (8,1), (8,2), (12,1)} (k = 2nB features);
+  landmarks m in {50, 100, 200, full} (Nystroem; full = exact kernel);  bandwidth s and SVM C (inner grid).
+Fixed by the lever audit (no accuracy effect, lowest cost): CZ chain entanglement; one common min-max scaling.
+Objectives:  f1(x) = inner-CV BALANCED accuracy (maximise; robust to class imbalance, e.g. ilpd, pima);  f2(x) = loading cost (minimise) = number of fidelity circuits
+  needed to train (all bandwidths of the grid) and to predict, times the gates in one fidelity circuit
+  (two embeddings: 4nB data rotations + (2B-1)(n-1) CZ each).  Two-qubit-gate executions and circuit counts are
+  reported too.  Shots per circuit are taken as equal for every x and leave the ranking unchanged.
+
+PRE-SPECIFIED DESIGN (written to ps_design.txt at the start of every run, before any result is computed)
+------------------------------------------------------------------------------------------------------
+Datasets: pima, ilpd, wine, breast_cancer, ionosphere, sonar, spambase, digits17, digits38, digits49.
+Outer loop: datasets_cv.py (cap 500, repeated stratified 10-fold x 2 = 20 resamples).  Everything below happens on
+  the outer training part only (nested); the outer test part is used once, to score the selected designs.
+Every design x whose k fits the dataset (k <= number of features) is evaluated (inner 3-fold CV over the s x C
+  grid scored by balanced accuracy, tie rule QK_TIE) and scored on the outer test part.  Landmarks: a seeded random subset of the training part.
+Selection rules (applied per outer resample, using inner-CV balanced accuracy only; same for quantum and RBF):
+  q_best   design with the highest inner-CV accuracy (ties -> lower cost)
+  q_knee   cheapest design whose inner-CV accuracy is within EPS = 0.01 of q_best   (epsilon-constraint)
+  q_sh     successive halving: rung 0 scores every circuit structure (r, n, B) on a stratified subsample of
+           N0 = 150 training points; the better half (by rung-0 CV) goes on to rung 1 (full training part, all
+           landmark settings); q_best rule among the survivors.  Its search cost (circuits it would need) is
+           compared with the exhaustive search.
+  q_default  the main study's hand-picked design: angle encoding on 4 PCA features (per-component min-max), exact.
+Classical search with the same budget: RBF over r x k in {8, 16, 24, 32} x m in {50, 100, 200, full}, plus RBF on
+  all features; rbf_best = highest inner-CV accuracy.  rbf_pca4 = RBF on 4 PCA features (main-study baseline).
+Endpoints (pooled over datasets per resample; corrected resampled t, ratio 1/9; margin 0.02):
+  primary   q_best - q_default          (what the optimization gains over the hand-picked design)
+            q_knee - q_best             (same accuracy at lower cost?)  + median cost ratio q_knee / q_best
+            q_best - rbf_best           (optimised quantum vs optimised classical)
+  secondary q_knee - rbf_best; q_sh - q_best + share of search circuits saved; rbf_best - rbf_pca4;
+            same comparisons for balanced accuracy (= macro recall), macro precision, macro F1 and ROC AUC;
+            how often each design is selected; Pareto front of mean test accuracy vs loading cost.
+
+RUN: datasets = ['pima', 'ilpd', 'wine', 'breast_cancer', 'ionosphere', 'sonar', 'spambase', 'digits17', 'digits38', 'digits49', 'pneumonia', 'breast_us', 'ecg200', 'forda'], quick = False, tie rule = middle, grid = [0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0]

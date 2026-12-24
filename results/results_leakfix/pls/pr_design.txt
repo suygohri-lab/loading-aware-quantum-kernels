@@ -1,0 +1,25 @@
+PLS + re-uploading: load the label-relevant directions (PLS) instead of the high-variance ones (PCA) into the
+re-uploading circuit G, at 4, 8 and 12 qubits; compare with the same circuit fed PCA features and with a classical
+RBF on the same features.
+
+PRE-SPECIFIED DESIGN (written to pr_design.txt at the start of every run, before any result is computed)
+------------------------------------------------------------------------------------------------------
+Datasets: pima, ilpd, wine, breast_cancer, ionosphere, sonar, spambase, digits17, digits38, digits49.
+Resampling: datasets_cv.py (cap 500, repeated stratified 10-fold x 2 = 20 resamples; --pilot 1 repeat).
+Circuit G(n, 1) of reupload_scaling_study.py: one dense block of k = 2n features (qubit q: RY(s x_q), RZ(s x_{q+n})),
+  uploaded twice with a CZ chain in between; (n - 1) two-qubit gates.  Configurations n = 4, 8, 12 -> k = 8, 16, 24;
+  a configuration runs on a dataset only if it has at least k features.
+Reductions (train part only, after standardising and dropping constant columns), each to k features, then ONE common
+  min-max to [0, pi] (keeps the relative scale of the components; the better scaling in reupload_scaling_study):
+  pls   partial least squares, k components (one-hot labels for multiclass)
+  pca   PCA, k components
+Models per configuration: q_pls_k, q_pca_k (quantum, G(n,1)); rbf_pls_k, rbf_pca_k (classical RBF, same features).
+References: rbf_pca4 (RBF on 4 PCA features, per-component min-max = main study), rbf_all (RBF on all features).
+Tuning: grid S_WIDE (QK_S_GRID) x C grid, inner 3-fold CV, tie rule QK_TIE; RBF gamma = s^2.
+Endpoints (pooled over the datasets of each configuration per resample; corrected resampled t, ratio 1/9; margin 0.02):
+  primary   q_pls_k - q_pca_k    (does PLS beat PCA inside the same circuit?)
+            q_pls_k - rbf_pls_k  (quantum vs classical on identical PLS features)
+  secondary rbf_pls_k - rbf_pca_k; share of the reduction gap (rbf_all - rbf_pca4) recovered by every model;
+            balanced accuracy, macro-F1.
+
+RUN: datasets = ['pima', 'ilpd', 'wine', 'breast_cancer', 'ionosphere', 'sonar', 'spambase', 'digits17', 'digits38', 'digits49', 'pneumonia', 'breast_us', 'ecg200', 'forda'], repeats = 2, quick = False, tie rule = middle, grid = [0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0]

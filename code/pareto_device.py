@@ -49,7 +49,8 @@ from sklearn.svm import SVC
 
 from datasets_cv import BASE_SEED, load_full, resamples
 from extended_study import S_WIDE, corrected
-from pareto_search import tune
+from pareto_search import SUPERVISED, tune
+from foldtune import tune_infold_subset
 from pareto_shots import chosen_designs, exact_gram, nystrom_from, sample_rect, sample_sym, clip_psd
 from pls_reupload_study import reduce
 from qkcommon import fidelity_gram
@@ -62,14 +63,14 @@ N_TRAIN, N_TEST, SHOTS, M_LAND, R_DEVICE = 40, 20, 1000, 10, 10
 RATIO = N_TEST / N_TRAIN
 
 
-def reupload_template(n, B, prefix):
+def reupload_template(n, B, prefix, cz=True):
     from qiskit import QuantumCircuit
     from qiskit.circuit import ParameterVector
 
     a = ParameterVector(prefix, 2 * n * B)            # a_i = s * x_i
     qc = QuantumCircuit(n)
     for j, b in enumerate(list(range(B)) * 2):
-        if j > 0:
+        if j > 0 and cz:
             for q in range(n - 1):
                 qc.cz(q, q + 1)
         for q in range(n):
@@ -78,15 +79,15 @@ def reupload_template(n, B, prefix):
     return qc, a
 
 
-def fid_template(be, kind, n, B):
+def fid_template(be, kind, n, B, cz=True):
     from qiskit import transpile
 
     if kind == "angle":
         st, a1 = template("angle", n, "p")
         st2, a2 = template("angle", n, "q")
     else:
-        st, a1 = reupload_template(n, B, "p")
-        st2, a2 = reupload_template(n, B, "q")
+        st, a1 = reupload_template(n, B, "p", cz)
+        st2, a2 = reupload_template(n, B, "q", cz)
     fid = st.compose(st2.inverse())
     fid.measure_all()
     tf = transpile(fid, backend=be, optimization_level=3, seed_transpiler=0, initial_layout=list(range(n)))
@@ -152,10 +153,19 @@ def evaluate(name, ri, Xtr_raw, Xte_raw, ytr_full, yte_full, chosen, backends):
             continue
         a, b = design_features(row, Xtr_raw, Xte_raw, ytr_full, seed)
         X = np.vstack([a[itr], b[ite]])
-        P = {s: (qk_states(X, s, "angle", n=4) if row is None else reupload_states(X, s, n, B)) for s in S_WIDE}
+        cz = True if row is None else not str(row.design).endswith("_nocz")
+        P = {s: (qk_states(X, s, "angle", n=4) if row is None else reupload_states(X, s, n, B, cz=cz)) for s in S_WIDE}
         K = {s: fidelity_gram(p, p) for s, p in P.items()}
         G = {s: exact_gram(k, L if nys else None) for s, k in K.items()}
-        _, s, C = tune(G, ytr, ntr, seed)
+        if row is not None and row.method in SUPERVISED:       # leak fix: refit without the fold's validation points
+            def gram_fn(F):
+                Pf = {s_: reupload_states(F, s_, n, B, cz=cz) for s_ in S_WIDE}
+                return {s_: exact_gram(fidelity_gram(p, p), L if nys else None) for s_, p in Pf.items()}
+
+            _, s, C = tune_infold_subset(lambda Xa, Xb, ya: reduce(row.method, Xa, Xb, ya, int(row.k), seed),
+                                         gram_fn, Xtr_raw, ytr_full, itr, seed)
+        else:
+            _, s, C = tune(G, ytr, ntr, seed)
         Kid, Gid = K[s], G[s]
         bacc_i, acc_i = score(Gid[:ntr, :ntr], Gid[ntr:, :ntr], C, ytr, yte)
         rng_s = np.random.default_rng([seed, 5, len(rows)])
@@ -174,9 +184,9 @@ def evaluate(name, ri, Xtr_raw, Xte_raw, ytr_full, yte_full, chosen, backends):
         A = s * X
         for bname in backends:
             be, sim = sims[bname]
-            key = (bname, "angle" if row is None else "reupload", n, B)
+            key = (bname, "angle" if row is None else "reupload", n, B, cz)
             if key not in templates:
-                templates[key] = fid_template(be, key[1], n, B)
+                templates[key] = fid_template(be, key[1], n, B, cz)
             T = templates[key]
             diag = device_block(sim, T, A, [(i, i) for i in range(ntr + nte)], seed + 777777)
             if nys:

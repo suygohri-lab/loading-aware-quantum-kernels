@@ -1,0 +1,7 @@
+rule,variant,accuracy_preserving_shots,median_circuits,median_twoq_per_circuit,median_circuit_executions,median_twoq_executions,twoq_unit
+q_knee,plain,,257200.0,6.0,,,"routed, FakeSherbrooke, opt 3"
+q_knee,threshold,,257200.0,6.0,,,"routed, FakeSherbrooke, opt 3"
+q_best,plain,,257200.0,14.0,,,"routed, FakeSherbrooke, opt 3"
+q_best,threshold,,257200.0,14.0,,,"routed, FakeSherbrooke, opt 3"
+q_exact,plain,,939150.0,14.0,,,"routed, FakeSherbrooke, opt 3"
+q_default,plain,,939150.0,0.0,,,"routed, FakeSherbrooke, opt 3"

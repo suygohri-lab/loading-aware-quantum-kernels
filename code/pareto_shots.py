@@ -164,7 +164,7 @@ def design_states(row, Xtr, Xte, ytr, seed):
         X = np.vstack([mm.transform(p.transform(a)), mm.transform(p.transform(b))])
         return qk_states(X, s, "angle", n=4)
     tr, te = reduce(row.method, Xtr, Xte, ytr, int(row.k), seed)
-    return reupload_states(np.vstack([tr, te]), s, int(row.n), int(row.B))
+    return reupload_states(np.vstack([tr, te]), s, int(row.n), int(row.B), cz=not str(row.design).endswith("_nocz"))
 
 
 def evaluate(name, ri, Xtr, Xte, ytr, yte, chosen):

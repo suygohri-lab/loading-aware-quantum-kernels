@@ -1,0 +1,10 @@
+
+$ QK_LABELS=teacher python noisy_control.py --control results_leakfix\control_teacher --out results_leakfix\noisy_teacher --n-jobs 8
+40 resamples x 2 backends
+[Parallel(n_jobs=8)]: Using backend LokyBackend with 8 concurrent workers.
+skip knee_nys pca_n12_B1 on breast_cancer resample 2: 12 qubits > 8
+skip knee_exact pca_n12_B1 on breast_cancer resample 2: 12 qubits > 8
+[Parallel(n_jobs=8)]: Done   2 tasks      | elapsed:  1.6min
+[Parallel(n_jobs=8)]: Done  34 out of  40 | elapsed:  8.0min remaining:  1.4min
+[Parallel(n_jobs=8)]: Done  40 out of  40 | elapsed:  9.0min finished
+done in 9.0 min -> results_leakfix\noisy_teacher\nc_report.txt

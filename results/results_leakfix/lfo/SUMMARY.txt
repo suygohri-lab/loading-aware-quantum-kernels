@@ -1,0 +1,5 @@
+LEAK FIX ONLY replays (no circuits without CZ); ALL STEPS FINISHED; total 66 min
+shots          OK    5.7 min
+device         OK   37.7 min
+noisy_teacher  OK   10.6 min
+noisy_huang    OK    8.8 min

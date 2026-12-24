@@ -42,6 +42,7 @@ from sklearn.svm import SVC
 from datasets_cv import BASE_SEED, DatasetSkip, load_full, resamples
 from extended_study import S_WIDE, corrected
 from gram_spread import tie_rule, tune
+from foldtune import tune_infold
 from qkcommon import fidelity_gram
 from reupload_scaling_study import reupload_states, twoq_gates
 
@@ -84,8 +85,8 @@ def evaluate_split(name, ri, Xtr_raw, Xte_raw, ytr, yte):
     d = int((StandardScaler().fit(Xtr_raw).scale_ > 1e-12).sum())
     rows = []
 
-    def run(model, method, n, k, G, g2):
-        cv, s, C = tune(G, ytr, ntr, seed)
+    def run(model, method, n, k, G, g2, tuned=None):
+        cv, s, C = tune(G, ytr, ntr, seed) if tuned is None else tuned
         Kmat = G[s]
         pred = SVC(kernel="precomputed", C=C).fit(Kmat[:ntr, :ntr], ytr).predict(Kmat[ntr:, :ntr])
         rows.append(dict(dataset=name, resample=ri, model=model, method=method, n_qubits=n, features=k,
@@ -113,8 +114,14 @@ def evaluate_split(name, ri, Xtr_raw, Xte_raw, ytr, yte):
             for s in S_WIDE:
                 P = reupload_states(X, s, n, 1)
                 G[s] = fidelity_gram(P, P)
-            run(f"q_{method}_{k}", method, n, k, G, twoq_gates(n, 1))
-            run(f"rbf_{method}_{k}", method, 0, k, rbf_grams(X), 0)
+            tq = tr_ = None
+            if method == "pls":        # supervised: refit inside every inner fold (leak fix, 23 Dec 2026)
+                feat = (lambda Xa, Xb, ya, k=k: reduce("pls", Xa, Xb, ya, k, seed))
+                tq = tune_infold(feat, lambda F, n=n: {s: (lambda P: fidelity_gram(P, P))(reupload_states(F, s, n, 1))
+                                                       for s in S_WIDE}, Xtr_raw, ytr, seed)
+                tr_ = tune_infold(feat, rbf_grams, Xtr_raw, ytr, seed)
+            run(f"q_{method}_{k}", method, n, k, G, twoq_gates(n, 1), tq)
+            run(f"rbf_{method}_{k}", method, 0, k, rbf_grams(X), 0, tr_)
     return rows
 
 

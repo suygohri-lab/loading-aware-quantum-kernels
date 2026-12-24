@@ -1,0 +1,16 @@
+LEAK-FIX RUN, option 2 (PCA + PLS search, PLS refitted per inner fold; circuits without CZ added)
+started 2026-12-23 21:51, last update 2026-12-24 08:31
+ALL STEPS FINISHED; total 10.7 h
+
+search_part OK        127.0 min   results_leakfix\search_part
+search     OK          0.1 min   results_leakfix\search
+shots      OK          1.7 min   results_leakfix\shots
+device     OK         20.8 min   results_leakfix\device
+part_teacher OK        131.6 min   results_leakfix\part_teacher
+control_teacher OK          0.1 min   results_leakfix\control_teacher
+noisy_teacher OK          9.1 min   results_leakfix\noisy_teacher
+reduce     OK         10.4 min   results_leakfix\reduce
+pls        OK        188.6 min   results_leakfix\pls
+part_huang OK        133.3 min   results_leakfix\part_huang
+control_huang OK          0.1 min   results_leakfix\control_huang
+noisy_huang OK          8.8 min   results_leakfix\noisy_huang

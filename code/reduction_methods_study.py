@@ -40,6 +40,7 @@ from sklearn.svm import SVC
 from datasets_cv import BASE_SEED, DatasetSkip, load_full, resamples
 from extended_study import S_WIDE, corrected
 from gram_spread import tie_rule, tune
+from foldtune import tune_infold
 from qkcommon import fidelity_gram
 from qkcommon import states as qk_states
 
@@ -106,8 +107,8 @@ def evaluate_split(name, ri, Xtr_raw, Xte_raw, ytr, yte):
     ntr = len(ytr)
     rows = []
 
-    def run(model, method, kernel, G):
-        cv, s, C = tune(G, ytr, ntr, seed)
+    def run(model, method, kernel, G, tuned=None):
+        cv, s, C = tune(G, ytr, ntr, seed) if tuned is None else tuned
         acc, bacc, f1 = scores(G[s], ytr, yte, ntr, C)
         rows.append(dict(dataset=name, resample=ri, model=model, method=method, kernel=kernel, s_star=s, C_star=C,
                          cv_acc=cv, test_acc=acc, test_bacc=bacc, test_f1=f1))
@@ -116,7 +117,11 @@ def evaluate_split(name, ri, Xtr_raw, Xte_raw, ytr, yte):
         a, b = reduce(m, Xtr_raw, Xte_raw, ytr, seed)
         X = np.vstack([a, b])
         for k in KERNELS:
-            run(f"{k}_{m}", m, k, grams(k, X))
+            tuned = None
+            if m in ("pca_mi", "mi_select", "pls"):   # use the labels: refit inside every inner fold (leak fix)
+                tuned = tune_infold(lambda Xa, Xb, ya, m=m: reduce(m, Xa, Xb, ya, seed),
+                                    lambda F, k=k: grams(k, F), Xtr_raw, ytr, seed)
+            run(f"{k}_{m}", m, k, grams(k, X), tuned)
     sc = StandardScaler().fit(Xtr_raw)
     a, b = _scale(sc.transform(Xtr_raw), sc.transform(Xte_raw), False)
     run("rbf_all", "all", "rbf", grams("rbf", np.vstack([a, b])))

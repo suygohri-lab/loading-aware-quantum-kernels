@@ -1,0 +1,9 @@
+
+$ QK_LABELS=teacher QK_RECOMPUTE=pls QK_ADD_NOCZ=1 python pareto_control.py --out results_leakfix\part_teacher --n-jobs 8
+240 resamples
+[Parallel(n_jobs=8)]: Using backend LokyBackend with 8 concurrent workers.
+[Parallel(n_jobs=8)]: Done   2 tasks      | elapsed:  5.3min
+[Parallel(n_jobs=8)]: Done  56 tasks      | elapsed: 37.0min
+[Parallel(n_jobs=8)]: Done 146 tasks      | elapsed: 79.7min
+[Parallel(n_jobs=8)]: Done 240 out of 240 | elapsed: 131.5min finished
+partial run only, 16380 rows in 131.5 min -> results_leakfix\part_teacher\pc_cells.csv (merge with --reselect)

@@ -40,7 +40,8 @@ from datasets_cv import BASE_SEED, load_full, resamples
 from extended_study import S_WIDE, corrected
 from pareto_control import LABEL_KIND, S_LABEL, engineered_labels, global_features
 from pareto_device import device_block, fid_template, score
-from pareto_search import tune
+from pareto_search import SUPERVISED, tune
+from foldtune import tune_infold_subset
 from pareto_shots import clip_psd, exact_gram, nystrom_from, sample_rect, sample_sym
 from pls_reupload_study import reduce
 from qkcommon import fidelity_gram
@@ -63,7 +64,7 @@ def subset(y, k, seed):
 
 
 def parse_design(d):
-    method, n, B = d.split("_")
+    method, n, B = d.split("_")[:3]
     return method, int(n[1:]), int(B[1:])
 
 
@@ -91,7 +92,17 @@ def evaluate(name, ri, Xtr_raw, Xte_raw, Ztr, Zte, ytr_full, yte_full, knee_desi
     X = np.vstack([a[itr], b[ite]])
     D = ((X[:, None, :] - X[None, :, :]) ** 2).sum(-1)
     G = {s: np.exp(-s * s * D) for s in S_WIDE}
-    _, s, C = tune(G, ytr, ntr, seed)
+    rm = rbf_design.split("_")[1]
+    if rm in SUPERVISED:                                       # leak fix: refit without the fold's validation points
+        def rbf_fn(F):
+            Df = ((F[:, None, :] - F[None, :, :]) ** 2).sum(-1)
+            return {s_: np.exp(-s_ * s_ * Df) for s_ in S_WIDE}
+
+        rk = int(rbf_design.split("_")[2][1:])
+        _, s, C = tune_infold_subset(lambda Xa, Xb, ya: reduce(rm, Xa, Xb, ya, rk, seed), rbf_fn, Xtr_raw, ytr_full,
+                                     itr, seed)
+    else:
+        _, s, C = tune(G, ytr, ntr, seed)
     bacc_r, acc_r = score(G[s][:ntr, :ntr], G[s][ntr:, :ntr], C, ytr, yte)
     rows.append(dict(dataset=name, resample=ri, model="rbf_best", design=rbf_design, backend="none",
                      bacc_ideal=bacc_r, bacc_shotonly=bacc_r, bacc_device=bacc_r, acc_ideal=acc_r, acc_device=acc_r))
@@ -100,17 +111,26 @@ def evaluate(name, ri, Xtr_raw, Xte_raw, Ztr, Zte, ytr_full, yte_full, knee_desi
     a, b = reduce(method, Xtr_raw, Xte_raw, ytr_full, 2 * n * B, seed)
     Xk = np.vstack([a[itr], b[ite]])
     Xo = np.vstack([Ztr[itr], Zte[ite]])
-    specs = [("oracle", Xo, 4, 1, False, [S_LABEL[LABEL]]), ("knee_nys", Xk, n, B, True, S_WIDE),
-             ("knee_exact", Xk, n, B, False, S_WIDE)]
+    kcz = not str(knee_design).endswith("_nocz")
+    specs = [("oracle", Xo, 4, 1, False, [S_LABEL[LABEL]], True), ("knee_nys", Xk, n, B, True, S_WIDE, kcz),
+             ("knee_exact", Xk, n, B, False, S_WIDE, kcz)]
     rng = np.random.default_rng([seed, 17])
-    for model, Xm, n_, B_, nys, grid in specs:
+    for model, Xm, n_, B_, nys, grid, cz_ in specs:
         if model != "oracle" and n_ > MAX_DEVICE_QUBITS:
             # a 12-qubit density matrix is too large to simulate in reasonable time (as in pareto_device.py)
             print(f"skip {model} {knee_design} on {name} resample {ri}: {n_} qubits > {MAX_DEVICE_QUBITS}", flush=True)
             continue
-        K = {s: fidelity_gram(reupload_states(Xm, s, n_, B_), reupload_states(Xm, s, n_, B_)) for s in grid}
+        K = {s: fidelity_gram(reupload_states(Xm, s, n_, B_, cz=cz_), reupload_states(Xm, s, n_, B_, cz=cz_)) for s in grid}
         G = {s: exact_gram(k, L if nys else None) for s, k in K.items()}
-        _, s, C = tune(G, ytr, ntr, seed)
+        if model != "oracle" and method in SUPERVISED:         # leak fix, as in pareto_device.py
+            def gram_fn(F):
+                Pf = {s_: reupload_states(F, s_, n_, B_, cz=cz_) for s_ in grid}
+                return {s_: exact_gram(fidelity_gram(p, p), L if nys else None) for s_, p in Pf.items()}
+
+            _, s, C = tune_infold_subset(lambda Xa, Xb, ya: reduce(method, Xa, Xb, ya, 2 * n * B, seed),
+                                         gram_fn, Xtr_raw, ytr_full, itr, seed)
+        else:
+            _, s, C = tune(G, ytr, ntr, seed)
         Ki = K[s]
         bacc_i, acc_i = score(G[s][:ntr, :ntr], G[s][ntr:, :ntr], C, ytr, yte)
         if nys:
@@ -128,7 +148,7 @@ def evaluate(name, ri, Xtr_raw, Xte_raw, Ztr, Zte, ytr_full, yte_full, knee_desi
         for bname in backends:
             be, sim = sims[bname]
             sim.set_options(max_parallel_threads=1)
-            T = fid_template(be, "reupload", n_, B_)
+            T = fid_template(be, "reupload", n_, B_, cz_)
             if nys:
                 pairs = [(L[i], L[j]) for i in range(M_LAND) for j in range(i + 1, M_LAND)]
                 oth = [i for i in range(ntr + nte) if i not in set(L)]

@@ -1,0 +1,80 @@
+
+$  python pls_reupload_study.py --out results_leakfix\pls --datasets pima ilpd wine breast_cancer ionosphere sonar spambase digits17 digits38 digits49 pneumonia breast_us ecg200 forda --n-jobs 8
+280 resamples; tie rule middle; grid [0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0]
+[Parallel(n_jobs=8)]: Using backend LokyBackend with 8 concurrent workers.
+[Parallel(n_jobs=8)]: Done   2 tasks      | elapsed:    8.4s
+[Parallel(n_jobs=8)]: Done  56 tasks      | elapsed:   36.3s
+[Parallel(n_jobs=8)]: Done 146 tasks      | elapsed: 36.1min
+[Parallel(n_jobs=8)]: Done 280 out of 280 | elapsed: 89.0min finished
+done in 89.0 min -> results_leakfix\pls\pr_report.txt
+
+$  python pls_reupload_metrics.py --results results_leakfix\pls --n-jobs 8
+280 resamples to refit
+[Parallel(n_jobs=8)]: Using backend LokyBackend with 8 concurrent workers.
+[Parallel(n_jobs=8)]: Done   2 tasks      | elapsed:   12.3s
+[Parallel(n_jobs=8)]: Done  56 tasks      | elapsed:  1.4min
+[Parallel(n_jobs=8)]: Done 146 tasks      | elapsed:  2.5min
+joblib.externals.loky.process_executor._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "python-root\Lib\site-packages\joblib\externals\loky\process_executor.py", line 490, in _process_worker
+    r = call_item()
+  File "python-root\Lib\site-packages\joblib\externals\loky\process_executor.py", line 291, in __call__
+    return self.fn(*self.args, **self.kwargs)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "python-root\Lib\site-packages\joblib\parallel.py", line 607, in __call__
+    return [func(*args, **kwargs) for func, args, kwargs in self.items]
+            ~~~~^^^^^^^^^^^^^^^^^
+  File "pls_reupload_metrics.py", line 84, in refit
+    K = gram(c.model, cache[key], c.s_star, int(c.n_qubits))
+  File "pls_reupload_metrics.py", line 70, in gram
+    D = ((X[:, None, :] - X[None, :, :]) ** 2).sum(-1)
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^~~
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 1.46 GiB for an array with shape (500, 500, 784) and data type float64
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "pls_reupload_metrics.py", line 227, in <module>
+    main()
+    ~~~~^^
+  File "pls_reupload_metrics.py", line 196, in main
+    res_ = Parallel(n_jobs=a.n_jobs, verbose=5)(delayed(refit)(*j) for j in jobs)
+  File "python-root\Lib\site-packages\joblib\parallel.py", line 2098, in __call__
+    return output if self.return_generator else list(output)
+                                                ~~~~^^^^^^^^
+  File "python-root\Lib\site-packages\joblib\parallel.py", line 1704, in _get_outputs
+    yield from self._retrieve()
+  File "python-root\Lib\site-packages\joblib\parallel.py", line 1806, in _retrieve
+    self._raise_error_fast()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "python-root\Lib\site-packages\joblib\parallel.py", line 1885, in _raise_error_fast
+    error_job.get_result(self.timeout)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "python-root\Lib\site-packages\joblib\parallel.py", line 780, in get_result
+    return self._return_or_raise()
+           ~~~~~~~~~~~~~~~~~~~~~^^
+  File "python-root\Lib\site-packages\joblib\parallel.py", line 795, in _return_or_raise
+    raise self._result
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 1.46 GiB for an array with shape (500, 500, 784) and data type float64
+
+!! exit code 1
+
+$  python pls_reupload_study.py --out results_leakfix\pls --datasets pima ilpd wine breast_cancer ionosphere sonar spambase digits17 digits38 digits49 pneumonia breast_us ecg200 forda --n-jobs 4
+280 resamples; tie rule middle; grid [0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0]
+[Parallel(n_jobs=4)]: Using backend LokyBackend with 4 concurrent workers.
+[Parallel(n_jobs=4)]: Done  10 tasks      | elapsed:   11.8s
+[Parallel(n_jobs=4)]: Done  64 tasks      | elapsed:  2.8min
+[Parallel(n_jobs=4)]: Done 154 tasks      | elapsed: 39.2min
+[Parallel(n_jobs=4)]: Done 280 out of 280 | elapsed: 92.0min finished
+done in 92.0 min -> results_leakfix\pls\pr_report.txt
+
+$  python pls_reupload_metrics.py --results results_leakfix\pls --n-jobs 4
+280 resamples to refit
+[Parallel(n_jobs=4)]: Using backend LokyBackend with 4 concurrent workers.
+[Parallel(n_jobs=4)]: Done  10 tasks      | elapsed:   16.9s
+[Parallel(n_jobs=4)]: Done  64 tasks      | elapsed:  1.4min
+[Parallel(n_jobs=4)]: Done 154 tasks      | elapsed:  2.6min
+[Parallel(n_jobs=4)]: Done 280 out of 280 | elapsed:  4.1min finished
+reproduction mismatch 0.00%; done in 4.1 min -> results_leakfix\pls\pm_report.txt
