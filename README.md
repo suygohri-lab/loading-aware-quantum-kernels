@@ -21,6 +21,12 @@ Version 2.1.0 refits both reductions inside every inner fold (`foldtune.py`, and
 
 The results of version 2.0.0 are kept for comparison, and every command of version 2.0.0 still works.
 
+One exception remains: the study of entangling layouts (`graph_guided_study.py`, `graph_device.py`) selects its eight features by mutual information once on each training part, before the inner folds. Every layout receives the same features and only the bandwidth and C are tuned on them, so the comparison between layouts and the outer test scores are not affected. The paper states this exception.
+
+## Version 2.2.0: loading cost of PLS designs
+
+Refitting PLS inside every inner fold gives each fold its own features, so a PLS design must evaluate its kernel entries anew in each fold (about three times as many circuits). Version 2.2.0 counts these circuits (`QK_REFIT_COST=1` with `--reselect`, function `refit_cost` in `pareto_search.py`) and selects the designs again from the saved results, with no new search. `run_lfo_refit.bat` replays finite shots, device noise and the noisy positive controls for the re-selected designs. The paper reports these results, in `results/results_leakfix/lfo_refit/`. The comparison that also allows circuits without CZ gates is in `lfo_refit/search_nocz/`, with its command in the README there.
+
 ## Contents
 
 ```
@@ -65,16 +71,21 @@ On Linux or macOS, export these three variables and run the `python` lines of th
 | Expressibility of the searched designs | `run_expressibility.bat` | `results_expressibility` |
 | **v2.1.0** Corrected search, positive controls, reduction and PLS studies | `run_leakfix.bat` | `results_leakfix/*` |
 | **v2.1.0** Leak-fix-only selection (`QK_DROP_NOCZ=1`, `--reselect`) and its shots, device and noisy controls | `run_lfo.bat` | `results_leakfix/lfo/*` |
+| **v2.2.0** Same selection with the PLS refitting cost counted (`QK_REFIT_COST=1`), used in the paper | `run_lfo_refit.bat` | `results_leakfix/lfo_refit/*` |
 
 `run_onestudy.bat 8` first runs every step in a quick mode on two datasets, stops if any step fails, and then runs the full study (about 7 hours on an 8-core laptop). Finished steps are skipped when it is started again. `results_onestudy/SUMMARY.txt` lists the status of every step.
 
-Figures: `make_figures_final.py` (loading-cost figure, Fig. 4) and `make_part2_figures_lfo.py` (Pareto front and noise figure, Figs 5 and 6). The version 2.0.0 figure scripts `make_figures_onestudy.py` and `make_part2_figures_onestudy.py` are kept.
+Figures: `make_figures_final.py` (loading-cost figure, Fig. 4) and `make_part2_figures_refit.py` (Pareto front and noise figure, Figs 5 and 6; `make_part2_figures_lfo.py` draws the v2.1.0 version). The version 2.0.0 figure scripts `make_figures_onestudy.py` and `make_part2_figures_onestudy.py` are kept.
 
-New options of `pareto_search.py`: `QK_METHODS` (reductions searched), `QK_RECOMPUTE` (recompute only these reductions), `QK_ADD_NOCZ` (add circuits without CZ gates), `QK_DROP_NOCZ` (leave them out when re-selecting), `QK_COST` (`all` or `2q`, the cost used for ranking) and `--reselect` (select again from saved result files without new computing).
+New options of `pareto_search.py`: `QK_METHODS` (reductions searched), `QK_RECOMPUTE` (recompute only these reductions), `QK_ADD_NOCZ` (add circuits without CZ gates), `QK_DROP_NOCZ` (leave them out when re-selecting), `QK_REFIT_COST` (count the PLS refitting circuits when re-selecting), `QK_COST` (`all` or `2q`, the cost used for ranking) and `--reselect` (select again from saved result files without new computing).
 
 ## Use of AI assistance
 
 Parts of the code were written with the assistance of Claude (Anthropic). The author reviewed all code and results.
+
+## How to cite
+
+If you use this code, its methods or its result files, please cite the paper above and the archived code (Zenodo, DOI 10.5281/zenodo.25590921; `CITATION.cff` gives the details). The paper reference will be updated here when it is published.
 
 ## Licence
 

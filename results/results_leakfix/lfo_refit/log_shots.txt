@@ -1,0 +1,9 @@
+
+$  python pareto_shots.py --pareto results_leakfix\lfo_refit\search --out results_leakfix\lfo_refit\shots --n-jobs 8
+280 resamples
+[Parallel(n_jobs=8)]: Using backend LokyBackend with 8 concurrent workers.
+[Parallel(n_jobs=8)]: Done   2 tasks      | elapsed:   32.3s
+[Parallel(n_jobs=8)]: Done  56 tasks      | elapsed:  1.9min
+[Parallel(n_jobs=8)]: Done 146 tasks      | elapsed:  3.8min
+[Parallel(n_jobs=8)]: Done 280 out of 280 | elapsed:  5.8min finished
+reproduction mismatch 0.00%; done in 5.8 min -> results_leakfix\lfo_refit\shots\fs_report.txt

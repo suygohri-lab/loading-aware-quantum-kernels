@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "If you use this code, please cite it as below."
 title: "Loading-Aware Design of Quantum Kernels: code and results"
-version: 2.1.0
+version: 2.2.0
 date-released: 2026-12-24
-doi: 10.5281/zenodo.25514598
+doi: 10.5281/zenodo.25590921
 repository-code: "https://github.com/suygohri-lab/loading-aware-quantum-kernels"
 license: MIT
 authors:

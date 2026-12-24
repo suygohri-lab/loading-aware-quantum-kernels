@@ -1,0 +1,9 @@
+
+$  python pareto_device.py --pareto results_leakfix\lfo_refit\search --out results_leakfix\lfo_refit\device --previous results_pareto_device_bc --n-jobs 8
+40 resamples x 3 backends
+[Parallel(n_jobs=8)]: Using backend LokyBackend with 8 concurrent workers.
+[Parallel(n_jobs=8)]: Done   2 tasks      | elapsed:  9.3min
+[Parallel(n_jobs=8)]: Done  34 out of  40 | elapsed: 63.4min remaining: 11.2min
+[Parallel(n_jobs=8)]: Done  40 out of  40 | elapsed: 65.3min finished
+reproduction mismatch 58.20% of 1323 cells
+done in 65.3 min -> results_leakfix\lfo_refit\device\pd_report.txt

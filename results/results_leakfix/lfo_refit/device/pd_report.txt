@@ -1,0 +1,237 @@
+Device-model replay of the Part-2 designs (stored calibration snapshots, NOT hardware). 4 datasets x 10 resamples x 3 backends; 40 train / 20 test points, 1000 shots, 10 landmarks. run time 65.3 min
+Skipped (12 qubits): 10 design-resample pairs
+
+CHANGE FROM THE IDEAL KERNEL (device - ideal = shot part + noise part); pooled, corrected t (ratio 0.5)
+       backend variant                design          quantity    mean      lo      hi      p  ideal  device
+       FakeFez     raw              knee_nys       bacc_change -0.1026 -0.1992 -0.0061 0.0396 0.9335  0.8287
+       FakeFez     raw              knee_nys  bacc_change_shot -0.0596 -0.1128 -0.0064 0.0320 0.9335  0.8287
+       FakeFez     raw              knee_nys bacc_change_noise -0.0430 -0.1140  0.0280 0.2038 0.9335  0.8287
+       FakeFez     raw              knee_nys        acc_change -0.0913 -0.1772 -0.0053 0.0398 0.9400  0.8470
+       FakeFez     raw            knee_exact       bacc_change -0.0363 -0.1012  0.0285 0.2368 0.9371  0.8994
+       FakeFez     raw            knee_exact  bacc_change_shot -0.0265 -0.0648  0.0117 0.1514 0.9371  0.8994
+       FakeFez     raw            knee_exact bacc_change_noise -0.0098 -0.0697  0.0500 0.7189 0.9371  0.8994
+       FakeFez     raw            knee_exact        acc_change -0.0365 -0.1005  0.0275 0.2291 0.9449  0.9071
+       FakeFez     raw            best_exact       bacc_change -0.0425 -0.0984  0.0134 0.1195 0.9328  0.8875
+       FakeFez     raw            best_exact  bacc_change_shot -0.0096 -0.0448  0.0256 0.5537 0.9328  0.8875
+       FakeFez     raw            best_exact bacc_change_noise -0.0329 -0.0886  0.0227 0.2134 0.9328  0.8875
+       FakeFez     raw            best_exact        acc_change -0.0460 -0.1056  0.0137 0.1151 0.9436  0.8949
+       FakeFez     raw            angle_pca4       bacc_change -0.0454 -0.1223  0.0315 0.2147 0.9100  0.8646
+       FakeFez     raw            angle_pca4  bacc_change_shot -0.0190 -0.0730  0.0349 0.4452 0.9100  0.8646
+       FakeFez     raw            angle_pca4 bacc_change_noise -0.0264 -0.1073  0.0546 0.4798 0.9100  0.8646
+       FakeFez     raw            angle_pca4        acc_change -0.0428 -0.1136  0.0281 0.2050 0.9186  0.8758
+       FakeFez     raw knee_nys - knee_exact       bacc_device -0.0698 -0.1506  0.0111 0.0827    NaN     NaN
+       FakeFez     raw knee_nys - best_exact       bacc_device -0.0506 -0.1845  0.0832 0.4145    NaN     NaN
+       FakeFez     raw knee_nys - angle_pca4       bacc_device -0.0372 -0.1767  0.1023 0.5614    NaN     NaN
+       FakeFez     dep              knee_nys       bacc_change -0.1048 -0.2006 -0.0090 0.0353 0.9335  0.8292
+       FakeFez     dep              knee_nys  bacc_change_shot -0.0596 -0.1128 -0.0064 0.0320 0.9335  0.8292
+       FakeFez     dep              knee_nys bacc_change_noise -0.0452 -0.1188  0.0285 0.1985 0.9335  0.8292
+       FakeFez     dep              knee_nys        acc_change -0.0992 -0.1908 -0.0075 0.0369 0.9400  0.8418
+       FakeFez     dep            knee_exact       bacc_change -0.0626 -0.1465  0.0213 0.1255 0.9371  0.8720
+       FakeFez     dep            knee_exact  bacc_change_shot -0.0265 -0.0648  0.0117 0.1514 0.9371  0.8720
+       FakeFez     dep            knee_exact bacc_change_noise -0.0361 -0.0964  0.0242 0.2083 0.9371  0.8720
+       FakeFez     dep            knee_exact        acc_change -0.0648 -0.1507  0.0212 0.1226 0.9449  0.8777
+       FakeFez     dep            best_exact       bacc_change -0.0656 -0.1412  0.0100 0.0811 0.9328  0.8608
+       FakeFez     dep            best_exact  bacc_change_shot -0.0096 -0.0448  0.0256 0.5537 0.9328  0.8608
+       FakeFez     dep            best_exact bacc_change_noise -0.0561 -0.1160  0.0038 0.0633 0.9328  0.8608
+       FakeFez     dep            best_exact        acc_change -0.0713 -0.1517  0.0091 0.0758 0.9436  0.8655
+       FakeFez     dep            angle_pca4       bacc_change -0.0638 -0.1510  0.0234 0.1321 0.9100  0.8462
+       FakeFez     dep            angle_pca4  bacc_change_shot -0.0190 -0.0730  0.0349 0.4452 0.9100  0.8462
+       FakeFez     dep            angle_pca4 bacc_change_noise -0.0448 -0.1297  0.0401 0.2632 0.9100  0.8462
+       FakeFez     dep            angle_pca4        acc_change -0.0650 -0.1480  0.0180 0.1102 0.9186  0.8536
+       FakeFez     dep knee_nys - knee_exact       bacc_device -0.0456 -0.1379  0.0467 0.2924    NaN     NaN
+       FakeFez     dep knee_nys - best_exact       bacc_device -0.0327 -0.1860  0.1206 0.6405    NaN     NaN
+       FakeFez     dep knee_nys - angle_pca4       bacc_device -0.0237 -0.1648  0.1174 0.7130    NaN     NaN
+       FakeFez    norm              knee_nys       bacc_change -0.1048 -0.2006 -0.0090 0.0353 0.9335  0.8292
+       FakeFez    norm              knee_nys  bacc_change_shot -0.0596 -0.1128 -0.0064 0.0320 0.9335  0.8292
+       FakeFez    norm              knee_nys bacc_change_noise -0.0452 -0.1188  0.0285 0.1985 0.9335  0.8292
+       FakeFez    norm              knee_nys        acc_change -0.0992 -0.1908 -0.0075 0.0369 0.9400  0.8418
+       FakeFez    norm            knee_exact       bacc_change -0.0608 -0.1492  0.0275 0.1539 0.9371  0.8739
+       FakeFez    norm            knee_exact  bacc_change_shot -0.0265 -0.0648  0.0117 0.1514 0.9371  0.8739
+       FakeFez    norm            knee_exact bacc_change_noise -0.0343 -0.0984  0.0297 0.2561 0.9371  0.8739
+       FakeFez    norm            knee_exact        acc_change -0.0635 -0.1523  0.0253 0.1402 0.9449  0.8790
+       FakeFez    norm            best_exact       bacc_change -0.0656 -0.1412  0.0100 0.0811 0.9328  0.8608
+       FakeFez    norm            best_exact  bacc_change_shot -0.0096 -0.0448  0.0256 0.5537 0.9328  0.8608
+       FakeFez    norm            best_exact bacc_change_noise -0.0561 -0.1160  0.0038 0.0633 0.9328  0.8608
+       FakeFez    norm            best_exact        acc_change -0.0713 -0.1517  0.0091 0.0758 0.9436  0.8655
+       FakeFez    norm            angle_pca4       bacc_change -0.0626 -0.1532  0.0281 0.1528 0.9100  0.8474
+       FakeFez    norm            angle_pca4  bacc_change_shot -0.0190 -0.0730  0.0349 0.4452 0.9100  0.8474
+       FakeFez    norm            angle_pca4 bacc_change_noise -0.0435 -0.1334  0.0463 0.3016 0.9100  0.8474
+       FakeFez    norm            angle_pca4        acc_change -0.0638 -0.1497  0.0222 0.1276 0.9186  0.8548
+       FakeFez    norm knee_nys - knee_exact       bacc_device -0.0474 -0.1373  0.0425 0.2632    NaN     NaN
+       FakeFez    norm knee_nys - best_exact       bacc_device -0.0327 -0.1860  0.1206 0.6405    NaN     NaN
+       FakeFez    norm knee_nys - angle_pca4       bacc_device -0.0249 -0.1669  0.1171 0.7005    NaN     NaN
+FakeSherbrooke     raw              knee_nys       bacc_change -0.1785 -0.3375 -0.0195 0.0318 0.9335  0.7525
+FakeSherbrooke     raw              knee_nys  bacc_change_shot -0.0596 -0.1128 -0.0064 0.0320 0.9335  0.7525
+FakeSherbrooke     raw              knee_nys bacc_change_noise -0.1189 -0.2479  0.0101 0.0668 0.9335  0.7525
+FakeSherbrooke     raw              knee_nys        acc_change -0.1510 -0.3034  0.0014 0.0517 0.9400  0.7867
+FakeSherbrooke     raw            knee_exact       bacc_change -0.1183 -0.2789  0.0422 0.1299 0.9371  0.8171
+FakeSherbrooke     raw            knee_exact  bacc_change_shot -0.0265 -0.0648  0.0117 0.1514 0.9371  0.8171
+FakeSherbrooke     raw            knee_exact bacc_change_noise -0.0918 -0.2266  0.0430 0.1578 0.9371  0.8171
+FakeSherbrooke     raw            knee_exact        acc_change -0.0923 -0.2248  0.0402 0.1494 0.9449  0.8505
+FakeSherbrooke     raw            best_exact       bacc_change -0.1272 -0.2811  0.0268 0.0945 0.9328  0.7929
+FakeSherbrooke     raw            best_exact  bacc_change_shot -0.0096 -0.0448  0.0256 0.5537 0.9328  0.7929
+FakeSherbrooke     raw            best_exact bacc_change_noise -0.1176 -0.2515  0.0163 0.0783 0.9328  0.7929
+FakeSherbrooke     raw            best_exact        acc_change -0.1008 -0.2243  0.0227 0.0979 0.9436  0.8322
+FakeSherbrooke     raw            angle_pca4       bacc_change -0.0635 -0.1453  0.0182 0.1126 0.9100  0.8465
+FakeSherbrooke     raw            angle_pca4  bacc_change_shot -0.0190 -0.0730  0.0349 0.4452 0.9100  0.8465
+FakeSherbrooke     raw            angle_pca4 bacc_change_noise -0.0445 -0.1281  0.0391 0.2591 0.9100  0.8465
+FakeSherbrooke     raw            angle_pca4        acc_change -0.0594 -0.1349  0.0160 0.1083 0.9186  0.8591
+FakeSherbrooke     raw knee_nys - knee_exact       bacc_device -0.0636 -0.1348  0.0076 0.0740    NaN     NaN
+FakeSherbrooke     raw knee_nys - best_exact       bacc_device -0.0352 -0.1541  0.0837 0.5200    NaN     NaN
+FakeSherbrooke     raw knee_nys - angle_pca4       bacc_device -0.0951 -0.3131  0.1228 0.3492    NaN     NaN
+FakeSherbrooke     dep              knee_nys       bacc_change -0.1490 -0.2900 -0.0080 0.0405 0.9335  0.7850
+FakeSherbrooke     dep              knee_nys  bacc_change_shot -0.0596 -0.1128 -0.0064 0.0320 0.9335  0.7850
+FakeSherbrooke     dep              knee_nys bacc_change_noise -0.0894 -0.2123  0.0335 0.1343 0.9335  0.7850
+FakeSherbrooke     dep              knee_nys        acc_change -0.1421 -0.2753 -0.0089 0.0390 0.9400  0.7989
+FakeSherbrooke     dep            knee_exact       bacc_change -0.1068 -0.2402  0.0265 0.1034 0.9371  0.8271
+FakeSherbrooke     dep            knee_exact  bacc_change_shot -0.0265 -0.0648  0.0117 0.1514 0.9371  0.8271
+FakeSherbrooke     dep            knee_exact bacc_change_noise -0.0803 -0.1864  0.0258 0.1209 0.9371  0.8271
+FakeSherbrooke     dep            knee_exact        acc_change -0.1067 -0.2510  0.0377 0.1289 0.9449  0.8349
+FakeSherbrooke     dep            best_exact       bacc_change -0.1303 -0.2531 -0.0075 0.0399 0.9328  0.7913
+FakeSherbrooke     dep            best_exact  bacc_change_shot -0.0096 -0.0448  0.0256 0.5537 0.9328  0.7913
+FakeSherbrooke     dep            best_exact bacc_change_noise -0.1207 -0.2211 -0.0204 0.0235 0.9328  0.7913
+FakeSherbrooke     dep            best_exact        acc_change -0.1398 -0.2688 -0.0108 0.0367 0.9436  0.7923
+FakeSherbrooke     dep            angle_pca4       bacc_change -0.0871 -0.2241  0.0499 0.1841 0.9100  0.8229
+FakeSherbrooke     dep            angle_pca4  bacc_change_shot -0.0190 -0.0730  0.0349 0.4452 0.9100  0.8229
+FakeSherbrooke     dep            angle_pca4 bacc_change_noise -0.0681 -0.2012  0.0651 0.2772 0.9100  0.8229
+FakeSherbrooke     dep            angle_pca4        acc_change -0.0878 -0.2196  0.0441 0.1663 0.9186  0.8308
+FakeSherbrooke     dep knee_nys - knee_exact       bacc_device -0.0456 -0.1598  0.0685 0.3894    NaN     NaN
+FakeSherbrooke     dep knee_nys - best_exact       bacc_device -0.0100 -0.2005  0.1805 0.9082    NaN     NaN
+FakeSherbrooke     dep knee_nys - angle_pca4       bacc_device -0.0415 -0.2708  0.1878 0.6917    NaN     NaN
+FakeSherbrooke    norm              knee_nys       bacc_change -0.1472 -0.2900 -0.0045 0.0446 0.9335  0.7868
+FakeSherbrooke    norm              knee_nys  bacc_change_shot -0.0596 -0.1128 -0.0064 0.0320 0.9335  0.7868
+FakeSherbrooke    norm              knee_nys bacc_change_noise -0.0876 -0.2137  0.0385 0.1504 0.9335  0.7868
+FakeSherbrooke    norm              knee_nys        acc_change -0.1408 -0.2775 -0.0041 0.0447 0.9400  0.8002
+FakeSherbrooke    norm            knee_exact       bacc_change -0.1085 -0.2422  0.0253 0.0998 0.9371  0.8254
+FakeSherbrooke    norm            knee_exact  bacc_change_shot -0.0265 -0.0648  0.0117 0.1514 0.9371  0.8254
+FakeSherbrooke    norm            knee_exact bacc_change_noise -0.0820 -0.1880  0.0241 0.1142 0.9371  0.8254
+FakeSherbrooke    norm            knee_exact        acc_change -0.1067 -0.2514  0.0381 0.1298 0.9449  0.8349
+FakeSherbrooke    norm            best_exact       bacc_change -0.1294 -0.2493 -0.0094 0.0374 0.9328  0.7928
+FakeSherbrooke    norm            best_exact  bacc_change_shot -0.0096 -0.0448  0.0256 0.5537 0.9328  0.7928
+FakeSherbrooke    norm            best_exact bacc_change_noise -0.1198 -0.2189 -0.0207 0.0231 0.9328  0.7928
+FakeSherbrooke    norm            best_exact        acc_change -0.1360 -0.2623 -0.0097 0.0376 0.9436  0.7967
+FakeSherbrooke    norm            angle_pca4       bacc_change -0.0884 -0.2250  0.0482 0.1774 0.9100  0.8216
+FakeSherbrooke    norm            angle_pca4  bacc_change_shot -0.0190 -0.0730  0.0349 0.4452 0.9100  0.8216
+FakeSherbrooke    norm            angle_pca4 bacc_change_noise -0.0693 -0.2034  0.0648 0.2723 0.9100  0.8216
+FakeSherbrooke    norm            angle_pca4        acc_change -0.0890 -0.2206  0.0426 0.1603 0.9186  0.8296
+FakeSherbrooke    norm knee_nys - knee_exact       bacc_device -0.0422 -0.1584  0.0740 0.4323    NaN     NaN
+FakeSherbrooke    norm knee_nys - best_exact       bacc_device -0.0092 -0.2061  0.1878 0.9185    NaN     NaN
+FakeSherbrooke    norm knee_nys - angle_pca4       bacc_device -0.0381 -0.2671  0.1910 0.7157    NaN     NaN
+     FakeCusco     raw              knee_nys       bacc_change -0.3961 -0.5153 -0.2770 0.0000 0.9335  0.5377
+     FakeCusco     raw              knee_nys  bacc_change_shot -0.0596 -0.1128 -0.0064 0.0320 0.9335  0.5377
+     FakeCusco     raw              knee_nys bacc_change_noise -0.3365 -0.4743 -0.1987 0.0004 0.9335  0.5377
+     FakeCusco     raw              knee_nys        acc_change -0.3459 -0.4365 -0.2553 0.0000 0.9400  0.5938
+     FakeCusco     raw            knee_exact       bacc_change -0.2928 -0.4430 -0.1426 0.0017 0.9371  0.6406
+     FakeCusco     raw            knee_exact  bacc_change_shot -0.0265 -0.0648  0.0117 0.1514 0.9371  0.6406
+     FakeCusco     raw            knee_exact bacc_change_noise -0.2663 -0.3909 -0.1417 0.0009 0.9371  0.6406
+     FakeCusco     raw            knee_exact        acc_change -0.2504 -0.3870 -0.1138 0.0025 0.9449  0.6911
+     FakeCusco     raw            best_exact       bacc_change -0.3087 -0.4277 -0.1897 0.0002 0.9328  0.6164
+     FakeCusco     raw            best_exact  bacc_change_shot -0.0096 -0.0448  0.0256 0.5537 0.9328  0.6164
+     FakeCusco     raw            best_exact bacc_change_noise -0.2991 -0.4177 -0.1806 0.0003 0.9328  0.6164
+     FakeCusco     raw            best_exact        acc_change -0.2678 -0.3609 -0.1746 0.0001 0.9436  0.6713
+     FakeCusco     raw            angle_pca4       bacc_change -0.3320 -0.4057 -0.2583 0.0000 0.9100  0.5780
+     FakeCusco     raw            angle_pca4  bacc_change_shot -0.0190 -0.0730  0.0349 0.4452 0.9100  0.5780
+     FakeCusco     raw            angle_pca4 bacc_change_noise -0.3130 -0.4075 -0.2184 0.0000 0.9100  0.5780
+     FakeCusco     raw            angle_pca4        acc_change -0.2854 -0.3583 -0.2126 0.0000 0.9186  0.6332
+     FakeCusco     raw knee_nys - knee_exact       bacc_device -0.1068 -0.2655  0.0519 0.1623    NaN     NaN
+     FakeCusco     raw knee_nys - best_exact       bacc_device -0.0912 -0.2699  0.0875 0.2781    NaN     NaN
+     FakeCusco     raw knee_nys - angle_pca4       bacc_device -0.0400 -0.1564  0.0764 0.4565    NaN     NaN
+     FakeCusco     dep              knee_nys       bacc_change -0.3093 -0.4228 -0.1959 0.0002 0.9335  0.6225
+     FakeCusco     dep              knee_nys  bacc_change_shot -0.0596 -0.1128 -0.0064 0.0320 0.9335  0.6225
+     FakeCusco     dep              knee_nys bacc_change_noise -0.2497 -0.3589 -0.1406 0.0006 0.9335  0.6225
+     FakeCusco     dep              knee_nys        acc_change -0.2856 -0.3911 -0.1802 0.0002 0.9400  0.6525
+     FakeCusco     dep            knee_exact       bacc_change -0.3318 -0.5124 -0.1513 0.0025 0.9371  0.6040
+     FakeCusco     dep            knee_exact  bacc_change_shot -0.0265 -0.0648  0.0117 0.1514 0.9371  0.6040
+     FakeCusco     dep            knee_exact bacc_change_noise -0.3053 -0.4610 -0.1497 0.0016 0.9371  0.6040
+     FakeCusco     dep            knee_exact        acc_change -0.3275 -0.4906 -0.1644 0.0014 0.9449  0.6161
+     FakeCusco     dep            best_exact       bacc_change -0.3117 -0.4612 -0.1622 0.0011 0.9328  0.6159
+     FakeCusco     dep            best_exact  bacc_change_shot -0.0096 -0.0448  0.0256 0.5537 0.9328  0.6159
+     FakeCusco     dep            best_exact bacc_change_noise -0.3021 -0.4422 -0.1620 0.0009 0.9328  0.6159
+     FakeCusco     dep            best_exact        acc_change -0.3163 -0.4720 -0.1607 0.0013 0.9436  0.6214
+     FakeCusco     dep            angle_pca4       bacc_change -0.3791 -0.5036 -0.2545 0.0001 0.9100  0.5309
+     FakeCusco     dep            angle_pca4  bacc_change_shot -0.0190 -0.0730  0.0349 0.4452 0.9100  0.5309
+     FakeCusco     dep            angle_pca4 bacc_change_noise -0.3600 -0.4819 -0.2381 0.0001 0.9100  0.5309
+     FakeCusco     dep            angle_pca4        acc_change -0.3758 -0.5016 -0.2501 0.0001 0.9186  0.5427
+     FakeCusco     dep knee_nys - knee_exact       bacc_device  0.0190 -0.1119  0.1500 0.7499    NaN     NaN
+     FakeCusco     dep knee_nys - best_exact       bacc_device  0.0111 -0.1921  0.2143 0.9042    NaN     NaN
+     FakeCusco     dep knee_nys - angle_pca4       bacc_device  0.0972 -0.0671  0.2616 0.2136    NaN     NaN
+     FakeCusco    norm              knee_nys       bacc_change -0.3135 -0.4288 -0.1982 0.0002 0.9335  0.6181
+     FakeCusco    norm              knee_nys  bacc_change_shot -0.0596 -0.1128 -0.0064 0.0320 0.9335  0.6181
+     FakeCusco    norm              knee_nys bacc_change_noise -0.2539 -0.3650 -0.1428 0.0006 0.9335  0.6181
+     FakeCusco    norm              knee_nys        acc_change -0.2883 -0.3936 -0.1831 0.0002 0.9400  0.6496
+     FakeCusco    norm            knee_exact       bacc_change -0.3305 -0.5124 -0.1485 0.0026 0.9371  0.6054
+     FakeCusco    norm            knee_exact  bacc_change_shot -0.0265 -0.0648  0.0117 0.1514 0.9371  0.6054
+     FakeCusco    norm            knee_exact bacc_change_noise -0.3039 -0.4637 -0.1442 0.0020 0.9371  0.6054
+     FakeCusco    norm            knee_exact        acc_change -0.3258 -0.4898 -0.1617 0.0015 0.9449  0.6179
+     FakeCusco    norm            best_exact       bacc_change -0.3080 -0.4553 -0.1607 0.0011 0.9328  0.6202
+     FakeCusco    norm            best_exact  bacc_change_shot -0.0096 -0.0448  0.0256 0.5537 0.9328  0.6202
+     FakeCusco    norm            best_exact bacc_change_noise -0.2984 -0.4359 -0.1609 0.0008 0.9328  0.6202
+     FakeCusco    norm            best_exact        acc_change -0.3124 -0.4641 -0.1608 0.0012 0.9436  0.6260
+     FakeCusco    norm            angle_pca4       bacc_change -0.3810 -0.5020 -0.2601 0.0001 0.9100  0.5290
+     FakeCusco    norm            angle_pca4  bacc_change_shot -0.0190 -0.0730  0.0349 0.4452 0.9100  0.5290
+     FakeCusco    norm            angle_pca4 bacc_change_noise -0.3620 -0.4765 -0.2474 0.0001 0.9100  0.5290
+     FakeCusco    norm            angle_pca4        acc_change -0.3771 -0.5000 -0.2542 0.0001 0.9186  0.5415
+     FakeCusco    norm knee_nys - knee_exact       bacc_device  0.0135 -0.1368  0.1638 0.8435    NaN     NaN
+     FakeCusco    norm knee_nys - best_exact       bacc_device  0.0023 -0.1988  0.2034 0.9801    NaN     NaN
+     FakeCusco    norm knee_nys - angle_pca4       bacc_device  0.0944 -0.0510  0.2398 0.1759    NaN     NaN
+
+TRANSPILED FIDELITY CIRCUITS (median two-qubit gates and depth)
+                           twoq_median  depth_median
+backend        rule                                 
+FakeCusco      angle_pca4          0.0           7.0
+               best_exact          6.0          46.0
+               knee_exact          6.0          46.0
+               knee_nys            6.0          46.0
+FakeFez        angle_pca4          0.0           7.0
+               best_exact          6.0          27.0
+               knee_exact          6.0          27.0
+               knee_nys            6.0          27.0
+FakeSherbrooke angle_pca4          0.0           7.0
+               best_exact          6.0          42.0
+               knee_exact          6.0          42.0
+               knee_nys            6.0          42.0
+
+CIRCUITS PER GRAM MATRIX (median; corrected variants include the identity circuits)
+rule        variant
+angle_pca4  dep        1640.0
+            norm       1640.0
+            raw        1580.0
+best_exact  dep        1640.0
+            norm       1640.0
+            raw        1580.0
+knee_exact  dep        1640.0
+            norm       1640.0
+            raw        1580.0
+knee_nys    dep         605.0
+            norm        605.0
+            raw         545.0
+
+MEAN IDENTITY-CIRCUIT FIDELITY d (ideal 1)
+backend         rule      
+FakeCusco       angle_pca4   0.472
+                best_exact   0.336
+                knee_exact   0.360
+                knee_nys     0.361
+FakeFez         angle_pca4   0.954
+                best_exact   0.860
+                knee_exact   0.886
+                knee_nys     0.888
+FakeSherbrooke  angle_pca4   0.930
+                best_exact   0.648
+                knee_exact   0.697
+                knee_nys     0.699
+
+MEAN BALANCED ACCURACY PER BACKEND, DATASET AND DESIGN (ideal -> device)
+rule                    angle_pca4  best_exact  knee_exact  knee_nys
+backend        variant                                              
+FakeCusco      dep           0.531       0.616       0.604     0.623
+               norm          0.529       0.620       0.605     0.618
+               raw           0.578       0.616       0.641     0.538
+FakeFez        dep           0.846       0.861       0.872     0.829
+               norm          0.847       0.861       0.874     0.829
+               raw           0.865       0.888       0.899     0.829
+FakeSherbrooke dep           0.823       0.791       0.827     0.785
+               norm          0.822       0.793       0.825     0.787
+               raw           0.846       0.793       0.817     0.753
+
+REPRODUCTION CHECK: raw device balanced accuracy differs from results_pareto_device_bc\pd_cells.csv in 58.20% of 1323 matched cells

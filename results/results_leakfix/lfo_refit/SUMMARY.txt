@@ -1,0 +1,5 @@
+LEAK FIX ONLY replays (no circuits without CZ), lfo_refit; ALL STEPS FINISHED; total 103 min
+shots          OK    6.3 min
+device         OK   65.5 min
+noisy_teacher  OK   11.1 min
+noisy_huang    OK   10.5 min

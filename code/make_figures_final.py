@@ -410,7 +410,7 @@ def fig_loading(res, out):
     fig, axs = plt.subplots(1, 2 if two else 1, figsize=(W2, 3.4) if two else (W1, 3.4),
                             gridspec_kw={"width_ratios": [1.35, 1]} if two else None)
     ax = axs[0] if two else axs
-    ax.axhspan(-0.02, 0.02, color="#e4ece6", zorder=0)
+    ax.axhspan(-2, 2, color="#e4ece6", zorder=0)
     ax.axhline(0, color=INK2, lw=0.8)
     AMP = "#7a5195"
     for k in ["angle/fidelity", "angle/projected", "iqp/fidelity", "iqp/projected", "zz/fidelity", "zz/projected",
@@ -428,17 +428,17 @@ def fig_loading(res, out):
             c, mk = COL[e], ("o" if cons == "fidelity" else "s")
             lab = f"{NAME[e]}-{'F' if cons == 'fidelity' else 'P'}"
         off = {"fidelity": 0.0, "projected": 0.0}
-        y = s["mean"].values
+        y = 100 * s["mean"].values
         ax.plot(x, y, "-", color=c, lw=0.7, alpha=0.5)
-        ax.errorbar(x, y, yerr=[y - s.lo.values, s.hi.values - y], fmt=mk, color=c, ms=3.6, lw=0.7, capsize=0,
+        ax.errorbar(x, y, yerr=[y - 100 * s.lo.values, 100 * s.hi.values - y], fmt=mk, color=c, ms=3.6, lw=0.7, capsize=0,
                     mfc=c if cons == "fidelity" else "white", label=lab)
         if e == "amplitude":
             for xi, yi, n in zip(x, y, s.n_qubits):
-                ax.annotate(f"d={n}", (xi, yi), textcoords="offset points", xytext=(-30, 0) if n >= 12 else (5, -9), fontsize=6.5, color=c)
+                ax.annotate(f"d={n}", (xi, yi), textcoords="offset points", xytext=(-30, 0) if n in (8, 12) else ((-30, -4) if n == 6 else (6, -9)), fontsize=6.5, color=c)
     ax.set_xscale("symlog", linthresh=1)
     ax.set_xlim(-0.3, max(1.0, np.nanmax(g.values)) * 1.6)
     ax.set_xlabel("two-qubit gates to load one point\n(routed, opt. level 3)")
-    ax.set_ylabel("balanced accuracy minus tuned RBF")
+    ax.set_ylabel("balanced accuracy minus\ntuned RBF (points)")
     ax.text(-0.13, 1.02, "a", transform=ax.transAxes, fontweight="bold", fontsize=10, va="bottom")
     h_, l_ = ax.get_legend_handles_labels()
     if two:
@@ -446,19 +446,19 @@ def fig_loading(res, out):
         scope = "real datasets" if (r.scope == "real datasets").any() else "all datasets"
         r = r[r.scope == scope]
         ax2 = axs[1]
-        ax2.axhspan(-0.02, 0.02, color="#e4ece6", zorder=0)
+        ax2.axhspan(-2, 2, color="#e4ece6", zorder=0)
         ax2.axhline(0, color=INK2, lw=0.8)
         meth = {"pca": ("#2a78d6", "PCA"), "randproj": ("#eb6834", "random projection"), "no dim": ("#1baf7a", "fewer points only")}
         for key, (c, lab) in meth.items():
             sub = r[r.setting.str.startswith(key)].dropna(subset=["median_gate_saving"])
             if sub.empty:
                 continue
-            ax2.errorbar(sub.median_gate_saving, sub["mean"], yerr=[sub["mean"] - sub.lo, sub.hi - sub["mean"]], fmt="o",
+            ax2.errorbar(sub.median_gate_saving, 100 * sub["mean"], yerr=[100 * (sub["mean"] - sub.lo), 100 * (sub.hi - sub["mean"])], fmt="o",
                          color=c, ms=3.6, lw=0.7, label=lab)
         ax2.set_xscale("log")
         ax2.set_xticks([1, 2, 5, 10, 20]); ax2.set_xticklabels(["1", "2", "5", "10", "20"]); ax2.minorticks_off()
         ax2.set_xlabel("two-qubit-gate saving\n(unreduced / reduced)")
-        ax2.set_ylabel("balanced accuracy change\nvs. unreduced")
+        ax2.set_ylabel("balanced accuracy change\nvs. unreduced (points)")
         ax2.text(-0.2, 1.02, "b", transform=ax2.transAxes, fontweight="bold", fontsize=10, va="bottom")
         ax2.legend(fontsize=6.5, loc="lower left")
     fig.legend(h_, l_, loc="lower center", ncol=7, fontsize=6.5, bbox_to_anchor=(0.5, -0.01), handletextpad=0.3,

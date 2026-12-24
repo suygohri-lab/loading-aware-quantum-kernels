@@ -13,6 +13,11 @@ import run_leakfix as R
 O = R.ROOT / "lfo"
 
 
+def set_root(sub):
+    global O
+    O = R.ROOT / sub
+
+
 def steps(nj, pre):
     base = O / "_preflight" if pre else O
     q = ["--quick"] if pre else []
@@ -30,7 +35,9 @@ def steps(nj, pre):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--n-jobs", type=int, default=8)
+    ap.add_argument("--sub", default="lfo", help="folder under results_leakfix with the selections (lfo or lfo_refit)")
     a = ap.parse_args()
+    set_root(a.sub)
     for d in ("search", "control_teacher", "control_huang"):
         if not (O / d).exists():
             sys.exit(f"missing {O / d}: the selections must be made first")
@@ -63,10 +70,10 @@ def main():
                 done.write_text(time.strftime("%Y-%m-%d %H:%M") + "\n", encoding="utf-8")
             rows.append(f"{name:14s} {'OK' if ok else 'FAILED'} {m:6.1f} min")
             print(f"[{time.strftime('%H:%M')}] {name}: {'OK' if ok else 'FAILED'} ({m:.1f} min)", flush=True)
-            (O / "SUMMARY.txt").write_text("LEAK FIX ONLY replays (no circuits without CZ)\n" + "\n".join(rows) + "\n", encoding="utf-8")
+            (O / "SUMMARY.txt").write_text(f"LEAK FIX ONLY replays (no circuits without CZ), {O.name}\n" + "\n".join(rows) + "\n", encoding="utf-8")
         bad = sum("FAILED" in r for r in rows)
         note = "ALL STEPS FINISHED" if not bad else f"{bad} STEP(S) FAILED"
-        (O / "SUMMARY.txt").write_text(f"LEAK FIX ONLY replays (no circuits without CZ); {note}; total "
+        (O / "SUMMARY.txt").write_text(f"LEAK FIX ONLY replays (no circuits without CZ), {O.name}; {note}; total "
                                        f"{(time.time() - t0) / 60:.0f} min\n" + "\n".join(rows) + "\n", encoding="utf-8")
         print(note)
     finally:

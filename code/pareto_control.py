@@ -54,7 +54,7 @@ from sklearn.svm import SVC
 
 from datasets_cv import BASE_SEED, DatasetSkip, load_full, resamples
 from extended_study import S_WIDE, corrected, psd_sqrt, trace_norm
-from pareto_search import DROP_NOCZ, is_nocz, NOCZ_ONLY, PARTIAL, RBF_K, METHODS, SUPERVISED, evaluate_split, select, tune
+from pareto_search import DROP_NOCZ, REFIT_COST, refit_cost, is_nocz, NOCZ_ONLY, PARTIAL, RBF_K, METHODS, SUPERVISED, evaluate_split, select, tune
 from foldtune import tune_infold
 from pls_reupload_study import reduce
 from qkcommon import fidelity_gram
@@ -296,12 +296,14 @@ def main():
         cells = cells[keep].drop_duplicates(["label", "dataset", "resample", "family", "design", "landmarks"], keep="last")
         if DROP_NOCZ:
             cells = cells[~cells.design.map(is_nocz)]
+        if REFIT_COST:
+            cells = refit_cost(cells, keys=("label", "dataset", "resample"))
         cells.to_csv(out / "pc_cells.csv", index=False)
         info = pd.read_csv(Path(a.reselect[0]) / "pc_labels.csv").to_dict("records")
         pd.DataFrame(info).to_csv(out / "pc_labels.csv", index=False)
         sel, tab = report(cells, out, info, 0.0)
         make_figure(tab, out)
-        (out / "pc_design.txt").write_text(f"RESELECT from {a.reselect}; reductions kept = {METHODS}; circuits without CZ dropped = {DROP_NOCZ}; no new computing\n")
+        (out / "pc_design.txt").write_text(f"RESELECT from {a.reselect}; reductions kept = {METHODS}; circuits without CZ dropped = {DROP_NOCZ}; PLS refit cost counted = {REFIT_COST}; no new computing\n")
         print(f"reselected -> {out / 'pc_report.txt'}")
         return
     names = a.datasets or (["breast_cancer"] if a.quick else DATASETS)

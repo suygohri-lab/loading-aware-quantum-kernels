@@ -1,0 +1,1 @@
+RESELECT from ['results_pareto', 'results_modalities_pareto', 'results_leakfix/search_part']; reductions kept = ['pca', 'pls']; cost ranking = all; circuits without CZ dropped = False; PLS refit cost counted = True; no new computing

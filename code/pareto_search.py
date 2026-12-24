@@ -89,6 +89,67 @@ def is_nocz(design):
 
 # QK_DROP_NOCZ=1: --reselect leaves out the circuits without CZ gates (the v9 design space, leak fix only)
 DROP_NOCZ = _os.environ.get("QK_DROP_NOCZ", "0").strip() == "1"
+# QK_REFIT_COST=1: --reselect charges supervised (PLS) quantum designs for the circuits that refitting the reduction
+# inside every inner fold requires (second referee report, 24 Dec 2026).  See refit_cost().
+REFIT_COST = _os.environ.get("QK_REFIT_COST", "0").strip() == "1"
+
+
+def _fold_sizes(N, k=3):
+    return [N // k + (1 if i < N % k else 0) for i in range(k)]
+
+
+def n_circuits_refit(N, nte, m, n_grid=None):
+    """Circuits of a design whose reduction is refitted inside each of the 3 inner folds: every fold has its own
+    features, so for every bandwidth each fold needs its own kernel entries (exact: training-training and
+    validation-training block of that fold; Nystroem: all N points against the m landmarks).  The final model is then
+    refitted on the whole training part at the selected bandwidth (one more training block), and the test points are
+    evaluated once, as in n_circuits()."""
+    g = len(S_WIDE) if n_grid is None else n_grid
+    if m == "full" or m >= N:
+        per = sum((N - b) * (N - b - 1) // 2 + b * (N - b) for b in _fold_sizes(N))
+        return g * per + N * (N - 1) // 2 + nte * N
+    one = N * m - m * (m + 1) // 2
+    return g * 3 * one + one + nte * m
+
+
+def _solve_split(circ_full):
+    """(N, nte) of a split from the circuits of its exact-kernel cell (checked against every Nystroem cell)."""
+    sols = []
+    for N in range(20, 4000):
+        base = len(S_WIDE) * N * (N - 1) // 2
+        if base > circ_full:
+            break
+        rest = circ_full - base
+        if rest % N == 0 and 0 < rest // N <= N // 5:      # outer test part of a 10-fold split (about N / 9)
+            sols.append((N, rest // N))
+    return min(sols, key=lambda t: abs(t[1] - t[0] / 9)) if sols else None
+
+
+def refit_cost(cells, keys=("dataset", "resample")):
+    """Recount circuits, cost and cost_2q of the quantum designs that use a supervised reduction."""
+    cells = cells.copy()
+    q = cells.family == "q"
+    sup = q & cells.method.isin(SUPERVISED)
+    full = cells[q & (cells.landmarks.astype(str) == "full")]
+    split_n = {}
+    for kk, g in full.groupby(list(keys)):
+        row = g.iloc[0]
+        sol = _solve_split(int(row.circuits))
+        if sol is None:
+            raise ValueError(f"cannot recover N for split {kk}")
+        split_n[kk if isinstance(kk, tuple) else (kk,)] = sol
+    new = []
+    for i, r in cells[sup].iterrows():
+        kk = tuple(r[k] for k in keys)
+        N, nte = split_n[kk]
+        m = "full" if str(r.landmarks) == "full" else int(float(r.landmarks))
+        assert int(r.circuits) == n_circuits(N, nte, m), (kk, r.design, r.landmarks)
+        c = n_circuits_refit(N, nte, m)
+        f = c / r.circuits
+        new.append((i, c, r.cost * f, r.cost_2q * f))
+    for i, c, a, b in new:
+        cells.at[i, "circuits"], cells.at[i, "cost"], cells.at[i, "cost_2q"] = c, a, b
+    return cells
 LANDMARKS = [50, 100, 200]          # plus "full" (exact kernel)
 RBF_K = [8, 16, 24, 32]
 EPS = 0.01
@@ -565,6 +626,8 @@ def main():
         cells = cells[keep].drop_duplicates(["dataset", "resample", "family", "design", "landmarks"], keep="last")
         if DROP_NOCZ:
             cells = cells[~cells.design.map(is_nocz)]
+        if REFIT_COST:
+            cells = refit_cost(cells)
         cells.to_csv(out / "ps_cells.csv", index=False)
         sel = select(cells)
         sel.to_csv(out / "ps_selected.csv", index=False)
@@ -572,7 +635,7 @@ def main():
         write_report(cells, sel, out, info, 0.0)
         make_figure(cells, sel, out)
         (out / "ps_design.txt").write_text(f"RESELECT from {a.reselect}; reductions kept = {METHODS}; cost ranking = "
-                                           f"{COST_KEY}; circuits without CZ dropped = {DROP_NOCZ}; no new computing\n")
+                                           f"{COST_KEY}; circuits without CZ dropped = {DROP_NOCZ}; PLS refit cost counted = {REFIT_COST}; no new computing\n")
         print(f"reselected {len(sel)} rows -> {out / 'ps_report.txt'}")
         return
     if a.replot:
