@@ -25,7 +25,36 @@ One exception remains: the study of entangling layouts (`graph_guided_study.py`,
 
 ## Version 2.2.0: loading cost of PLS designs
 
-Refitting PLS inside every inner fold gives each fold its own features, so a PLS design must evaluate its kernel entries anew in each fold (about three times as many circuits). Version 2.2.0 counts these circuits (`QK_REFIT_COST=1` with `--reselect`, function `refit_cost` in `pareto_search.py`) and selects the designs again from the saved results, with no new search. `run_lfo_refit.bat` replays finite shots, device noise and the noisy positive controls for the re-selected designs. The paper reports these results, in `results/results_leakfix/lfo_refit/`. The comparison that also allows circuits without CZ gates is in `lfo_refit/search_nocz/`, with its command in the README there.
+Refitting PLS inside every inner fold gives each fold its own features, so a PLS design must evaluate its kernel entries anew in each fold (about three times as many circuits). Version 2.2.0 counts these circuits (`QK_REFIT_COST=1` with `--reselect`, function `refit_cost` in `pareto_search.py`) and selects the designs again from the saved results, with no new search. `run_lfo_refit.bat` replays finite shots, device noise and the noisy positive controls for the re-selected designs. The paper reports these results as the search restricted to fidelity kernels, in `results/results_leakfix/lfo_refit/`. The comparison that also allows circuits without CZ gates is in `lfo_refit/search_nocz/`, with its command in the README there.
+
+## Version 2.3.0: projected kernels in the joint search
+
+Up to version 2.2.0 the joint search chose only between exact fidelity kernels and their Nyström approximation. Version 2.3.0 adds the projected kernel as a third construction. This search is the main result of the paper; the search restricted to fidelity kernels (`lfo_refit`) is reported beside it.
+
+- `code/projected_search.py` holds every step, and `run_projected.bat 8` runs them (about two hours on a laptop). It reads `results_leakfix/lfo_refit` and writes only to `results_projected`.
+- Cost of a projected kernel: three circuits per point and bandwidth (one per measurement basis), each with one embedding. PLS designs also pay for refitting in every inner fold.
+- For circuits with one block, the projected kernel has a closed classical formula. The script uses it, and `python projected_search.py selftest` checks it against state simulation.
+- Successive halving is counted again with the PLS refitting cost included in its first stage. This lowers the saving of the fidelity-only search from the 52% given with version 2.2.0 to 47%; for the full search it is 39%.
+
+Results in `results/results_projected/`:
+
+| Folder | Content |
+|---|---|
+| `search`, `joint` | projected-kernel candidates, and the selection over all constructions (main result) |
+| `joint_nocz` | the same with circuits without CZ gates included |
+| `shots` | selected designs under finite shots |
+| `device` | selected designs and an RBF reference under device noise |
+| `control_teacher`, `control_huang` (and `_joint`) | positive controls, with an RBF kernel on the teacher's features |
+| `noisy_teacher`, `noisy_huang` | positive controls under device noise |
+| `SUMMARY.txt` | all reports in one file |
+
+To print the numbers of the paper for these results and to draw Figs 5 and 6 from the saved files, without new computing:
+
+```
+cd results
+python ../code/paper_numbers.py results_projected
+python ../code/make_figures_projected.py ../figures_projected results_projected
+```
 
 ## Contents
 
@@ -71,11 +100,12 @@ On Linux or macOS, export these three variables and run the `python` lines of th
 | Expressibility of the searched designs | `run_expressibility.bat` | `results_expressibility` |
 | **v2.1.0** Corrected search, positive controls, reduction and PLS studies | `run_leakfix.bat` | `results_leakfix/*` |
 | **v2.1.0** Leak-fix-only selection (`QK_DROP_NOCZ=1`, `--reselect`) and its shots, device and noisy controls | `run_lfo.bat` | `results_leakfix/lfo/*` |
-| **v2.2.0** Same selection with the PLS refitting cost counted (`QK_REFIT_COST=1`), used in the paper | `run_lfo_refit.bat` | `results_leakfix/lfo_refit/*` |
+| **v2.2.0** Same selection with the PLS refitting cost counted (`QK_REFIT_COST=1`); the fidelity-only search of the paper | `run_lfo_refit.bat` | `results_leakfix/lfo_refit/*` |
+| **v2.3.0** Joint search with projected kernels, its shots, device noise and positive controls; main result of the paper | `run_projected.bat` | `results_projected/*` |
 
 `run_onestudy.bat 8` first runs every step in a quick mode on two datasets, stops if any step fails, and then runs the full study (about 7 hours on an 8-core laptop). Finished steps are skipped when it is started again. `results_onestudy/SUMMARY.txt` lists the status of every step.
 
-Figures: `make_figures_final.py` (loading-cost figure, Fig. 4) and `make_part2_figures_refit.py` (Pareto front and noise figure, Figs 5 and 6; `make_part2_figures_lfo.py` draws the v2.1.0 version). The version 2.0.0 figure scripts `make_figures_onestudy.py` and `make_part2_figures_onestudy.py` are kept.
+Figures: `make_figures_final.py` (loading-cost figure, Fig. 4) and `make_figures_projected.py` (Pareto front and noise figure, Figs 5 and 6; `make_part2_figures_refit.py` draws the v2.2.0 version and `make_part2_figures_lfo.py` the v2.1.0 version). The version 2.0.0 figure scripts `make_figures_onestudy.py` and `make_part2_figures_onestudy.py` are kept.
 
 New options of `pareto_search.py`: `QK_METHODS` (reductions searched), `QK_RECOMPUTE` (recompute only these reductions), `QK_ADD_NOCZ` (add circuits without CZ gates), `QK_DROP_NOCZ` (leave them out when re-selecting), `QK_REFIT_COST` (count the PLS refitting circuits when re-selecting), `QK_COST` (`all` or `2q`, the cost used for ranking) and `--reselect` (select again from saved result files without new computing).
 
@@ -85,7 +115,7 @@ Parts of the code were written with the assistance of Claude (Anthropic). The au
 
 ## How to cite
 
-If you use this code, its methods or its result files, please cite the paper above and the archived code (Zenodo, DOI 10.5281/zenodo.25590921; `CITATION.cff` gives the details). The paper reference will be updated here when it is published.
+If you use this code, its methods or its result files, please cite the paper above and the archived code (Zenodo; every version has its own DOI, shown on the Zenodo page of that version; version 2.2.0 is 10.5281/zenodo.25597840; `CITATION.cff` gives the details). The paper reference will be updated here when it is published.
 
 ## Licence
 

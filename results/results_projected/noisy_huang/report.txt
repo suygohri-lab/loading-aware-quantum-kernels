@@ -1,0 +1,23 @@
+DEVICE NOISE, projected designs (stored snapshots, NOT hardware); 1000 shots; points, 95% CI
+
+  q_knee: skipped: fidelity kernel, 25 cells
+
+FakeFez
+  mean accuracy (ideal -> device), cells: knee_exact 77.5 -> 76.8 (40); knee_nys 77.2 -> 76.6 (40); oracle 83.8 -> 85.1 (40); p_knee 74.2 -> 73.1 (40); q_knee 79.5 -> 77.5 (15); rbf_best 68.9
+  knee_exact - rbf_best     7.88 [ -0.15,  15.90]  not equivalent
+  knee_nys   - rbf_best     7.67 [ -6.02,  21.36]  not equivalent
+  oracle     - rbf_best    16.24 [  8.52,  23.95]  higher
+  p_knee     - rbf_best     4.17 [ -8.33,  16.67]  not equivalent
+  p_knee     - knee_nys    -3.50 [-15.17,   8.17]  not equivalent
+  q_knee     - rbf_best     1.48 [-17.36,  20.31]  not equivalent
+  q_knee     - knee_nys     3.00 [ -8.63,  14.63]  not equivalent
+
+FakeSherbrooke
+  mean accuracy (ideal -> device), cells: knee_exact 77.5 -> 76.5 (40); knee_nys 77.2 -> 76.7 (40); oracle 83.8 -> 85.3 (40); p_knee 74.2 -> 72.4 (40); q_knee 79.5 -> 75.5 (15); rbf_best 68.9
+  knee_exact - rbf_best     7.62 [ -0.18,  15.43]  not equivalent
+  knee_nys   - rbf_best     7.78 [ -5.50,  21.07]  not equivalent
+  oracle     - rbf_best    16.38 [  7.92,  24.83]  higher
+  p_knee     - rbf_best     3.55 [ -9.56,  16.65]  not equivalent
+  p_knee     - knee_nys    -4.24 [-16.55,   8.07]  not equivalent
+  q_knee     - rbf_best    -1.02 [-17.45,  15.40]  not equivalent
+  q_knee     - knee_nys    -0.45 [-13.54,  12.63]  not equivalent

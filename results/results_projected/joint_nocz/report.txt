@@ -1,0 +1,45 @@
+PROJECTED KERNELS IN THE JOINT SEARCH; circuits without CZ included
+14 datasets, 20 resamples; balanced accuracy, points, 95% CI
+
+CHECK: fidelity-only selection differs from the published one in 0 cases (must be 0)
+
+ACCURACY
+  q_knee  - rbf_best   -1.15 [ -2.53,   0.24]  not equivalent
+  q_knee  - f_knee      0.16 [ -1.04,   1.36]  equivalent
+  q_knee  - q_best     -0.18 [ -1.17,   0.80]  equivalent
+  q_knee  - q_exact    -0.15 [ -1.19,   0.90]  equivalent
+  q_best  - rbf_best   -0.96 [ -2.15,   0.23]  not equivalent
+  q_best  - f_best     -0.00 [ -0.84,   0.84]  equivalent
+  p_best  - rbf_best   -0.84 [ -2.17,   0.48]  not equivalent
+  p_best  - f_best      0.12 [ -1.18,   1.41]  equivalent
+  p_knee  - rbf_best   -1.16 [ -2.24,  -0.08]  lower
+  p_knee  - f_knee      0.14 [ -1.00,   1.29]  equivalent
+  f_knee  - rbf_best   -1.31 [ -2.37,  -0.24]  lower
+  f_best  - rbf_best   -0.96 [ -1.95,   0.02]  equivalent
+  q_best  - q_default   3.89 [  2.67,   5.11]  higher
+  q_knee  - q_default   3.71 [  2.29,   5.12]  higher
+
+COST AT EQUAL SHOTS (geometric mean [95% CI], median)
+  two-qubit gates  q_exact / q_knee: undefined, zero cost in 74% of splits
+  two-qubit gates  f_knee / q_knee: undefined, zero cost in 75% of splits
+  two-qubit gates  q_best / q_knee: undefined, zero cost in 71% of splits
+  two-qubit gates  q_exact / f_knee: undefined, zero cost in 66% of splits
+  two-qubit gates  f_knee / p_knee: undefined, zero cost in 86% of splits
+  all gates        q_exact / q_knee: 82.51 [54.69, 124.47], median 146.07
+  all gates        f_knee / q_knee: 18.65 [12.63, 27.56], median 30.74
+  all gates        q_best / q_knee: 5.88 [3.72, 9.31], median 2.00
+  all gates        q_exact / f_knee: 4.42 [3.85, 5.08], median 4.26
+  all gates        f_knee / p_knee: 42.43 [37.53, 47.97], median 31.46
+
+WHAT WAS SELECTED
+  q_best: projected in 50% of splits; most frequent: pca_n4_B1_nocz proj x33, pls_n4_B1_nocz proj x23, pls_n4_B1 proj x17, pca_n12_B1_nocz proj x14, pca_n12_B1 proj x12
+  q_knee: projected in 82% of splits; most frequent: pca_n4_B1_nocz proj x93, pls_n4_B1_nocz proj x28, pca_n8_B1_nocz proj x23, pca_n12_B1_nocz proj x20, pca_n4_B1 proj x16
+  p_best: projected in 100% of splits; most frequent: pls_n4_B1_nocz proj x43, pca_n4_B1_nocz proj x38, pca_n12_B1_nocz proj x36, pls_n4_B1 proj x27, pca_n12_B1 proj x22
+  p_knee: projected in 100% of splits; most frequent: pca_n4_B1_nocz proj x105, pca_n8_B1_nocz proj x40, pca_n12_B1_nocz proj x36, pls_n4_B1_nocz proj x29, pca_n4_B1 proj x23
+
+SENSITIVITY TO EPS (q_knee)
+  EPS 0.000: against RBF  -0.97 [ -2.18,   0.23]  not equivalent; saving (all gates) 14.28
+  EPS 0.005: against RBF  -1.06 [ -2.37,   0.24]  not equivalent; saving (all gates) 42.14
+  EPS 0.010: against RBF  -1.15 [ -2.53,   0.24]  not equivalent; saving (all gates) 82.51
+  EPS 0.020: against RBF  -1.31 [ -2.36,  -0.27]  lower; saving (all gates) 160.63
+  EPS 0.030: against RBF  -1.67 [ -2.58,  -0.77]  lower; saving (all gates) 233.47

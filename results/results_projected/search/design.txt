@@ -1,0 +1,41 @@
+Projected kernels in the joint design search (added after the referee report of 25 Dec 2026).
+
+The published search (results_leakfix/lfo_refit) offers only fidelity kernels, exact or with Nystroem landmarks.  This
+script adds the projected kernel of every circuit to the same search and selects again.  It imports the published code
+and changes none of it; the saved fidelity cells are read, never recomputed or overwritten.
+
+PRE-SPECIFIED DESIGN (written to design.txt before any result is computed)
+------------------------------------------------------------------------------------------------------
+Kernel: Gaussian kernel of the 3n one-qubit Pauli expectation values of the embedded state, with
+  beta = 1 / (3 n Var F) and F the training rows, as in Part 1 of the paper (qkcommon.projected_gram).
+Design space added: reduction {pca, pls} x circuits G(n, B) of pareto_search.STRUCTS.  No landmarks: the circuits
+  already grow linearly with the number of points.  Circuits without CZ gates are computed too and analysed separately.
+Everything else is the published search: datasets, 20 outer resamples, inner 3-fold CV over 12 bandwidths x 4 values
+  of C by balanced accuracy, middle tie rule, PLS refitted in every inner fold, EPS = 0.01, margin 0.02.
+Cost: 3 circuits (X, Y, Z settings) per point and bandwidth, one embedding per circuit (4nB rotations + (2B-1)(n-1) CZ).
+    pca  3 g N + 3 n_te            pls  3 g (3 N) + 3 N + 3 n_te       (g = 12 bandwidths)
+  Equal shots per circuit in the search, as published; the shots step then prices each rule at its own shot count.
+Rules (selection by inner-CV balanced accuracy only):
+  q_best, q_knee, q_sh   joint search: fidelity exact + Nystroem + projected
+  q_exact                best exact fidelity design (the published baseline of the 4.5 times saving)
+  f_best, f_knee         fidelity designs only  (must reproduce the published selection)
+  p_best, p_knee         projected designs only
+Endpoints (pooled over datasets per resample; corrected resampled t, ratio 1/9):
+  primary   q_knee - rbf_best;  q_knee - f_knee;  cost q_exact / q_knee and f_knee / q_knee (geometric means)
+  secondary p_best - f_best; q_best - rbf_best; cost q_best / q_knee; the same at EPS 0, 0.005, 0.02, 0.03
+Shots:   selected designs with sampled expectation values (binomial, as in Part 1) or sampled fidelities (plain
+         inversion).  Shots needed = smallest tested count from which the loss to the design's own exact kernel stays
+         non-inferior (lower 95% bound > -0.02) at every larger tested count.
+Device:  p_knee, and q_knee where it is projected, on the subsets, seeds and noise models of the published device
+         replay (stored calibration snapshots, NOT hardware); raw expectation values.  RBF (rbf_best of the search,
+         re-tuned on the same 40 points, no noise) is added as reference.  Designs above 8 qubits are skipped, counted.
+Control: the same extension for both label constructions, plus an RBF kernel on the labelling kernel's own features Z
+         (rbf_teacher; bandwidth grid of the search and extended grid), which separates kernel from features.
+Noisy control: q_knee where projected, and p_knee, on the G41 labels, as noisy_control.py.
+
+Usage (run_projected.py calls these):
+  python projected_search.py selftest
+  python projected_search.py search  --out DIR [--datasets ...] [--quick] [--n-jobs 8]
+  python projected_search.py control --kind teacher|huang --out DIR ...      (QK_LABELS must match)
+  python projected_search.py select  --cells DIR --base results_leakfix/lfo_refit/search --out DIR
+  python projected_search.py shots | device | noisy ...

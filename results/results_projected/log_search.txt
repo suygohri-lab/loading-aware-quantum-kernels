@@ -1,0 +1,12 @@
+
+$  python projected_search.py selftest
+SELFTEST PASSED
+
+$  python projected_search.py search --out results_projected\search --n-jobs 8
+280 resamples
+[Parallel(n_jobs=8)]: Using backend LokyBackend with 8 concurrent workers.
+[Parallel(n_jobs=8)]: Done   2 tasks      | elapsed:   12.1s
+[Parallel(n_jobs=8)]: Done  56 tasks      | elapsed:   49.2s
+[Parallel(n_jobs=8)]: Done 146 tasks      | elapsed:  8.5min
+[Parallel(n_jobs=8)]: Done 280 out of 280 | elapsed: 26.6min finished
+26.6 min

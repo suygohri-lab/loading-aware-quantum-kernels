@@ -1,0 +1,171 @@
+dataset,resample,rule,design,backend,bacc_ideal,bacc_shotonly,bacc_device,s_star,C_star,twoq_per_circuit,circuits
+breast_cancer,0,rbf_best,rbf_all,none,0.8,0.8,0.8,,,,
+breast_cancer,0,q_knee,pca_n4_B1,skipped: fidelity kernel,,,,,,,
+breast_cancer,0,p_knee,pca_n4_B1,FakeFez,0.75,0.75,0.75,4.0,1.0,3.0,180.0
+breast_cancer,0,p_knee,pca_n4_B1,FakeSherbrooke,0.75,0.75,0.75,4.0,1.0,3.0,180.0
+breast_cancer,1,rbf_best,rbf_pca_k8,none,0.7,0.7,0.7,,,,
+breast_cancer,1,q_knee,pca_n4_B1,skipped: fidelity kernel,,,,,,,
+breast_cancer,1,p_knee,pca_n4_B1,FakeFez,0.7,0.7,0.7,4.0,1.0,3.0,180.0
+breast_cancer,1,p_knee,pca_n4_B1,FakeSherbrooke,0.7,0.7,0.7,4.0,1.0,3.0,180.0
+breast_cancer,2,rbf_best,rbf_pca_k8,none,0.65,0.65,0.65,,,,
+breast_cancer,2,q_knee,pca_n4_B1,FakeFez,0.8,0.8,0.75,4.0,10.0,3.0,180.0
+breast_cancer,2,q_knee,pca_n4_B1,FakeSherbrooke,0.8,0.8,0.75,4.0,10.0,3.0,180.0
+breast_cancer,2,p_knee,pca_n4_B1,FakeFez,0.8,0.8,0.75,4.0,10.0,3.0,180.0
+breast_cancer,2,p_knee,pca_n4_B1,FakeSherbrooke,0.8,0.8,0.75,4.0,10.0,3.0,180.0
+breast_cancer,3,rbf_best,rbf_pca_k8,none,0.7,0.7,0.7,,,,
+breast_cancer,3,q_knee,pca_n4_B1,skipped: fidelity kernel,,,,,,,
+breast_cancer,3,p_knee,pca_n4_B1,FakeFez,0.65,0.65,0.65,0.5,10.0,3.0,180.0
+breast_cancer,3,p_knee,pca_n4_B1,FakeSherbrooke,0.65,0.65,0.65,0.5,10.0,3.0,180.0
+breast_cancer,4,rbf_best,rbf_pca_k8,none,0.7,0.7,0.7,,,,
+breast_cancer,4,q_knee,pca_n4_B1,skipped: fidelity kernel,,,,,,,
+breast_cancer,4,p_knee,pca_n4_B1,FakeFez,0.8,0.8,0.8,4.0,10.0,3.0,180.0
+breast_cancer,4,p_knee,pca_n4_B1,FakeSherbrooke,0.8,0.8,0.8,4.0,10.0,3.0,180.0
+breast_cancer,5,rbf_best,rbf_all,none,0.8500000000000001,0.8500000000000001,0.8500000000000001,,,,
+breast_cancer,5,q_knee,pca_n4_B1,skipped: fidelity kernel,,,,,,,
+breast_cancer,5,p_knee,pca_n4_B1,FakeFez,0.75,0.75,0.75,4.0,10.0,3.0,180.0
+breast_cancer,5,p_knee,pca_n4_B1,FakeSherbrooke,0.75,0.75,0.75,4.0,10.0,3.0,180.0
+breast_cancer,6,rbf_best,rbf_all,none,0.65,0.65,0.65,,,,
+breast_cancer,6,q_knee,pca_n4_B1,skipped: fidelity kernel,,,,,,,
+breast_cancer,6,p_knee,pca_n4_B1,FakeFez,0.8,0.8,0.8,4.0,1.0,3.0,180.0
+breast_cancer,6,p_knee,pca_n4_B1,FakeSherbrooke,0.8,0.8,0.8,4.0,1.0,3.0,180.0
+breast_cancer,7,rbf_best,rbf_all,none,0.55,0.55,0.55,,,,
+breast_cancer,7,q_knee,pca_n4_B1,skipped: fidelity kernel,,,,,,,
+breast_cancer,7,p_knee,pca_n4_B1,FakeFez,0.75,0.7,0.65,4.0,10.0,3.0,180.0
+breast_cancer,7,p_knee,pca_n4_B1,FakeSherbrooke,0.75,0.7,0.65,4.0,10.0,3.0,180.0
+breast_cancer,8,rbf_best,rbf_pca_k8,none,0.8,0.8,0.8,,,,
+breast_cancer,8,q_knee,pca_n4_B1,skipped: fidelity kernel,,,,,,,
+breast_cancer,8,p_knee,pca_n4_B1,FakeFez,0.8,0.7,0.9,4.0,10.0,3.0,180.0
+breast_cancer,8,p_knee,pca_n4_B1,FakeSherbrooke,0.8,0.7,0.9,4.0,10.0,3.0,180.0
+breast_cancer,9,rbf_best,rbf_pca_k24,none,0.55,0.55,0.55,,,,
+breast_cancer,9,q_knee,pca_n4_B1,skipped: fidelity kernel,,,,,,,
+breast_cancer,9,p_knee,pca_n4_B1,FakeFez,0.6000000000000001,0.6000000000000001,0.6000000000000001,4.0,1.0,3.0,180.0
+breast_cancer,9,p_knee,pca_n4_B1,FakeSherbrooke,0.6000000000000001,0.6000000000000001,0.6000000000000001,4.0,1.0,3.0,180.0
+ionosphere,0,rbf_best,rbf_pca_k8,none,0.44999999999999996,0.44999999999999996,0.44999999999999996,,,,
+ionosphere,0,q_knee,pca_n12_B1,skipped: qubits,,,,,,,
+ionosphere,0,p_knee,pca_n12_B1,skipped: qubits,,,,,,,
+ionosphere,1,rbf_best,rbf_pca_k8,none,0.65,0.65,0.65,,,,
+ionosphere,1,q_knee,pca_n4_B1,skipped: fidelity kernel,,,,,,,
+ionosphere,1,p_knee,pca_n4_B1,FakeFez,0.7,0.7,0.7,4.0,10.0,3.0,180.0
+ionosphere,1,p_knee,pca_n4_B1,FakeSherbrooke,0.7,0.7,0.7,4.0,10.0,3.0,180.0
+ionosphere,2,rbf_best,rbf_pca_k8,none,0.6499999999999999,0.6499999999999999,0.6499999999999999,,,,
+ionosphere,2,q_knee,pca_n4_B1,skipped: fidelity kernel,,,,,,,
+ionosphere,2,p_knee,pca_n8_B1,FakeFez,0.75,0.75,0.75,4.0,10.0,7.0,180.0
+ionosphere,2,p_knee,pca_n8_B1,FakeSherbrooke,0.75,0.75,0.75,4.0,10.0,7.0,180.0
+ionosphere,3,rbf_best,rbf_pca_k8,none,0.6,0.6,0.6,,,,
+ionosphere,3,q_knee,pca_n4_B1,skipped: fidelity kernel,,,,,,,
+ionosphere,3,p_knee,pca_n4_B1,FakeFez,0.9,0.9,0.9,4.0,1.0,3.0,180.0
+ionosphere,3,p_knee,pca_n4_B1,FakeSherbrooke,0.9,0.9,0.9,4.0,1.0,3.0,180.0
+ionosphere,4,rbf_best,rbf_pca_k8,none,0.65,0.65,0.65,,,,
+ionosphere,4,q_knee,pca_n4_B1,skipped: fidelity kernel,,,,,,,
+ionosphere,4,p_knee,pca_n4_B1,FakeFez,0.8500000000000001,0.8500000000000001,0.8500000000000001,4.0,10.0,3.0,180.0
+ionosphere,4,p_knee,pca_n4_B1,FakeSherbrooke,0.8500000000000001,0.8500000000000001,0.8500000000000001,4.0,10.0,3.0,180.0
+ionosphere,5,rbf_best,rbf_pca_k8,none,0.55,0.55,0.55,,,,
+ionosphere,5,q_knee,pca_n4_B1,FakeFez,0.75,0.75,0.6499999999999999,4.0,1.0,3.0,180.0
+ionosphere,5,q_knee,pca_n4_B1,FakeSherbrooke,0.75,0.75,0.6499999999999999,4.0,1.0,3.0,180.0
+ionosphere,5,p_knee,pca_n4_B1,FakeFez,0.75,0.75,0.6499999999999999,4.0,1.0,3.0,180.0
+ionosphere,5,p_knee,pca_n4_B1,FakeSherbrooke,0.75,0.75,0.6499999999999999,4.0,1.0,3.0,180.0
+ionosphere,6,rbf_best,rbf_pca_k8,none,0.55,0.55,0.55,,,,
+ionosphere,6,q_knee,pca_n4_B1,FakeFez,0.75,0.75,0.75,4.0,1.0,3.0,180.0
+ionosphere,6,q_knee,pca_n4_B1,FakeSherbrooke,0.75,0.75,0.75,4.0,1.0,3.0,180.0
+ionosphere,6,p_knee,pca_n4_B1,FakeFez,0.75,0.75,0.75,4.0,1.0,3.0,180.0
+ionosphere,6,p_knee,pca_n4_B1,FakeSherbrooke,0.75,0.75,0.75,4.0,1.0,3.0,180.0
+ionosphere,7,rbf_best,rbf_pca_k8,none,0.8,0.8,0.8,,,,
+ionosphere,7,q_knee,pca_n4_B1,skipped: fidelity kernel,,,,,,,
+ionosphere,7,p_knee,pca_n4_B1,FakeFez,1.0,1.0,1.0,4.0,10.0,3.0,180.0
+ionosphere,7,p_knee,pca_n4_B1,FakeSherbrooke,1.0,1.0,1.0,4.0,10.0,3.0,180.0
+ionosphere,8,rbf_best,rbf_pca_k8,none,0.75,0.75,0.75,,,,
+ionosphere,8,q_knee,pca_n4_B1,FakeFez,0.8500000000000001,0.8500000000000001,0.8500000000000001,4.0,1.0,3.0,180.0
+ionosphere,8,q_knee,pca_n4_B1,FakeSherbrooke,0.8500000000000001,0.8500000000000001,0.8500000000000001,4.0,1.0,3.0,180.0
+ionosphere,8,p_knee,pca_n4_B1,FakeFez,0.8500000000000001,0.8500000000000001,0.8500000000000001,4.0,1.0,3.0,180.0
+ionosphere,8,p_knee,pca_n4_B1,FakeSherbrooke,0.8500000000000001,0.8500000000000001,0.8500000000000001,4.0,1.0,3.0,180.0
+ionosphere,9,rbf_best,rbf_pca_k8,none,0.8,0.8,0.8,,,,
+ionosphere,9,q_knee,pca_n12_B1,skipped: qubits,,,,,,,
+ionosphere,9,p_knee,pca_n12_B1,skipped: qubits,,,,,,,
+sonar,0,rbf_best,rbf_pca_k8,none,0.4818181818181818,0.4818181818181818,0.4818181818181818,,,,
+sonar,0,q_knee,pca_n8_B2,skipped: fidelity kernel,,,,,,,
+sonar,0,p_knee,pca_n12_B1,skipped: qubits,,,,,,,
+sonar,1,rbf_best,rbf_pls_k32,none,0.6681818181818182,0.6681818181818182,0.6681818181818182,,,,
+sonar,1,q_knee,pca_n4_B1,skipped: fidelity kernel,,,,,,,
+sonar,1,p_knee,pca_n4_B2,FakeFez,0.5272727272727272,0.4318181818181818,0.5272727272727272,2.0,10.0,9.0,183.0
+sonar,1,p_knee,pca_n4_B2,FakeSherbrooke,0.5272727272727272,0.4318181818181818,0.5727272727272728,2.0,10.0,9.0,183.0
+sonar,2,rbf_best,rbf_pca_k8,none,0.6181818181818182,0.6181818181818182,0.6181818181818182,,,,
+sonar,2,q_knee,pca_n4_B1,FakeFez,0.5681818181818181,0.5227272727272727,0.5318181818181817,0.1,100.0,3.0,183.0
+sonar,2,q_knee,pca_n4_B1,FakeSherbrooke,0.5681818181818181,0.5227272727272727,0.5318181818181817,0.1,100.0,3.0,183.0
+sonar,2,p_knee,pca_n4_B1,FakeFez,0.5681818181818181,0.5227272727272727,0.5318181818181817,0.1,100.0,3.0,183.0
+sonar,2,p_knee,pca_n4_B1,FakeSherbrooke,0.5681818181818181,0.5227272727272727,0.5318181818181817,0.1,100.0,3.0,183.0
+sonar,3,rbf_best,rbf_pca_k16,none,0.46818181818181814,0.46818181818181814,0.46818181818181814,,,,
+sonar,3,q_knee,pca_n4_B1,skipped: fidelity kernel,,,,,,,
+sonar,3,p_knee,pca_n4_B1,FakeFez,0.5681818181818181,0.5227272727272727,0.4727272727272727,4.0,10.0,3.0,183.0
+sonar,3,p_knee,pca_n4_B1,FakeSherbrooke,0.5681818181818181,0.5227272727272727,0.5681818181818181,4.0,10.0,3.0,183.0
+sonar,4,rbf_best,rbf_pca_k8,none,0.759090909090909,0.759090909090909,0.759090909090909,,,,
+sonar,4,q_knee,pca_n4_B1,skipped: fidelity kernel,,,,,,,
+sonar,4,p_knee,pca_n8_B1,FakeFez,0.759090909090909,0.7636363636363637,0.9045454545454545,0.5,10.0,7.0,183.0
+sonar,4,p_knee,pca_n8_B1,FakeSherbrooke,0.759090909090909,0.7636363636363637,0.6181818181818182,0.5,10.0,7.0,183.0
+sonar,5,rbf_best,rbf_pca_k8,none,0.4727272727272727,0.4727272727272727,0.4727272727272727,,,,
+sonar,5,q_knee,pca_n12_B1,skipped: qubits,,,,,,,
+sonar,5,p_knee,pca_n12_B1,skipped: qubits,,,,,,,
+sonar,6,rbf_best,rbf_pca_k16,none,0.4818181818181818,0.4818181818181818,0.4818181818181818,,,,
+sonar,6,q_knee,pca_n8_B1,skipped: fidelity kernel,,,,,,,
+sonar,6,p_knee,pca_n12_B1,skipped: qubits,,,,,,,
+sonar,7,rbf_best,rbf_pca_k8,none,0.4636363636363636,0.4636363636363636,0.4636363636363636,,,,
+sonar,7,q_knee,pca_n4_B1,FakeFez,0.3727272727272727,0.3727272727272727,0.4636363636363636,0.1,10.0,3.0,183.0
+sonar,7,q_knee,pca_n4_B1,FakeSherbrooke,0.3727272727272727,0.3727272727272727,0.4636363636363636,0.1,10.0,3.0,183.0
+sonar,7,p_knee,pca_n4_B1,FakeFez,0.3727272727272727,0.3727272727272727,0.4636363636363636,0.1,10.0,3.0,183.0
+sonar,7,p_knee,pca_n4_B1,FakeSherbrooke,0.3727272727272727,0.3727272727272727,0.4636363636363636,0.1,10.0,3.0,183.0
+sonar,8,rbf_best,rbf_pca_k8,none,0.6000000000000001,0.6000000000000001,0.6000000000000001,,,,
+sonar,8,q_knee,pca_n8_B2,FakeFez,0.55,0.55,0.55,4.0,1.0,21.0,180.0
+sonar,8,q_knee,pca_n8_B2,FakeSherbrooke,0.55,0.55,0.55,4.0,1.0,21.0,180.0
+sonar,8,p_knee,pca_n8_B2,FakeFez,0.55,0.55,0.55,4.0,1.0,21.0,180.0
+sonar,8,p_knee,pca_n8_B2,FakeSherbrooke,0.55,0.55,0.55,4.0,1.0,21.0,180.0
+sonar,9,rbf_best,rbf_pca_k8,none,0.7,0.7,0.7,,,,
+sonar,9,q_knee,pca_n4_B1,skipped: fidelity kernel,,,,,,,
+sonar,9,p_knee,pca_n4_B1,FakeFez,0.65,0.6000000000000001,0.6,2.0,1.0,3.0,180.0
+sonar,9,p_knee,pca_n4_B1,FakeSherbrooke,0.65,0.6000000000000001,0.6,2.0,1.0,3.0,180.0
+spambase,0,rbf_best,rbf_pca_k8,none,0.8,0.8,0.8,,,,
+spambase,0,q_knee,pca_n4_B1,FakeFez,0.8500000000000001,0.8500000000000001,0.95,0.5,10.0,3.0,180.0
+spambase,0,q_knee,pca_n4_B1,FakeSherbrooke,0.8500000000000001,0.8500000000000001,0.95,0.5,10.0,3.0,180.0
+spambase,0,p_knee,pca_n4_B1,FakeFez,0.8500000000000001,0.8500000000000001,0.95,0.5,10.0,3.0,180.0
+spambase,0,p_knee,pca_n4_B1,FakeSherbrooke,0.8500000000000001,0.8500000000000001,0.95,0.5,10.0,3.0,180.0
+spambase,1,rbf_best,rbf_pca_k24,none,0.9,0.9,0.9,,,,
+spambase,1,q_knee,pca_n12_B1,skipped: qubits,,,,,,,
+spambase,1,p_knee,pca_n12_B1,skipped: qubits,,,,,,,
+spambase,2,rbf_best,rbf_pca_k24,none,0.8500000000000001,0.8500000000000001,0.8500000000000001,,,,
+spambase,2,q_knee,pca_n4_B1,FakeFez,0.8500000000000001,0.8500000000000001,0.9,0.5,1.0,3.0,180.0
+spambase,2,q_knee,pca_n4_B1,FakeSherbrooke,0.8500000000000001,0.8500000000000001,0.8500000000000001,0.5,1.0,3.0,180.0
+spambase,2,p_knee,pca_n4_B1,FakeFez,0.8500000000000001,0.8500000000000001,0.9,0.5,1.0,3.0,180.0
+spambase,2,p_knee,pca_n4_B1,FakeSherbrooke,0.8500000000000001,0.8500000000000001,0.8500000000000001,0.5,1.0,3.0,180.0
+spambase,3,rbf_best,rbf_pca_k8,none,0.75,0.75,0.75,,,,
+spambase,3,q_knee,pca_n4_B1,FakeFez,0.85,0.75,0.8,2.0,100.0,3.0,180.0
+spambase,3,q_knee,pca_n4_B1,FakeSherbrooke,0.85,0.75,0.75,2.0,100.0,3.0,180.0
+spambase,3,p_knee,pca_n4_B1,FakeFez,0.85,0.75,0.8,2.0,100.0,3.0,180.0
+spambase,3,p_knee,pca_n4_B1,FakeSherbrooke,0.85,0.75,0.75,2.0,100.0,3.0,180.0
+spambase,4,rbf_best,rbf_pca_k8,none,0.7,0.7,0.7,,,,
+spambase,4,q_knee,pca_n4_B1,FakeFez,0.75,0.7,0.7,0.5,10.0,3.0,180.0
+spambase,4,q_knee,pca_n4_B1,FakeSherbrooke,0.75,0.7,0.75,0.5,10.0,3.0,180.0
+spambase,4,p_knee,pca_n4_B1,FakeFez,0.75,0.7,0.7,0.5,10.0,3.0,180.0
+spambase,4,p_knee,pca_n4_B1,FakeSherbrooke,0.75,0.7,0.75,0.5,10.0,3.0,180.0
+spambase,5,rbf_best,rbf_pca_k8,none,0.8,0.8,0.8,,,,
+spambase,5,q_knee,pca_n4_B1,FakeFez,0.30000000000000004,0.30000000000000004,0.30000000000000004,8.0,1.0,3.0,180.0
+spambase,5,q_knee,pca_n4_B1,FakeSherbrooke,0.30000000000000004,0.30000000000000004,0.30000000000000004,8.0,1.0,3.0,180.0
+spambase,5,p_knee,pca_n4_B1,FakeFez,0.30000000000000004,0.30000000000000004,0.30000000000000004,8.0,1.0,3.0,180.0
+spambase,5,p_knee,pca_n4_B1,FakeSherbrooke,0.30000000000000004,0.30000000000000004,0.30000000000000004,8.0,1.0,3.0,180.0
+spambase,6,rbf_best,rbf_pca_k16,none,0.7,0.7,0.7,,,,
+spambase,6,q_knee,pca_n8_B1,FakeFez,0.95,0.7,0.6,0.25,100.0,7.0,180.0
+spambase,6,q_knee,pca_n8_B1,FakeSherbrooke,0.95,0.7,0.8500000000000001,0.25,100.0,7.0,180.0
+spambase,6,p_knee,pca_n8_B1,FakeFez,0.95,0.7,0.6,0.25,100.0,7.0,180.0
+spambase,6,p_knee,pca_n8_B1,FakeSherbrooke,0.95,0.7,0.8500000000000001,0.25,100.0,7.0,180.0
+spambase,7,rbf_best,rbf_pca_k8,none,0.8,0.8,0.8,,,,
+spambase,7,q_knee,pca_n4_B1,FakeFez,0.8500000000000001,0.9,0.75,0.5,10.0,3.0,180.0
+spambase,7,q_knee,pca_n4_B1,FakeSherbrooke,0.8500000000000001,0.9,0.8,0.5,10.0,3.0,180.0
+spambase,7,p_knee,pca_n4_B1,FakeFez,0.8500000000000001,0.9,0.75,0.5,10.0,3.0,180.0
+spambase,7,p_knee,pca_n4_B1,FakeSherbrooke,0.8500000000000001,0.9,0.8,0.5,10.0,3.0,180.0
+spambase,8,rbf_best,rbf_pca_k8,none,1.0,1.0,1.0,,,,
+spambase,8,q_knee,pca_n8_B1,FakeFez,0.9,0.75,0.9,2.0,100.0,7.0,180.0
+spambase,8,q_knee,pca_n8_B1,FakeSherbrooke,0.9,0.75,0.8500000000000001,2.0,100.0,7.0,180.0
+spambase,8,p_knee,pca_n8_B1,FakeFez,0.9,0.75,0.9,2.0,100.0,7.0,180.0
+spambase,8,p_knee,pca_n8_B1,FakeSherbrooke,0.9,0.75,0.8500000000000001,2.0,100.0,7.0,180.0
+spambase,9,rbf_best,rbf_pca_k8,none,0.85,0.85,0.85,,,,
+spambase,9,q_knee,pca_n4_B1,FakeFez,0.75,0.6499999999999999,0.65,0.5,10.0,3.0,180.0
+spambase,9,q_knee,pca_n4_B1,FakeSherbrooke,0.75,0.6499999999999999,0.6,0.5,10.0,3.0,180.0
+spambase,9,p_knee,pca_n4_B1,FakeFez,0.75,0.6499999999999999,0.65,0.5,10.0,3.0,180.0
+spambase,9,p_knee,pca_n4_B1,FakeSherbrooke,0.75,0.6499999999999999,0.6,0.5,10.0,3.0,180.0

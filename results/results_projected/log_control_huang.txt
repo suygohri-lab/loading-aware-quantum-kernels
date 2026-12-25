@@ -1,0 +1,46 @@
+
+$ QK_LABELS=huang python projected_search.py control --kind huang --out results_projected\control_huang --n-jobs 8
+240 resamples
+[Parallel(n_jobs=8)]: Using backend LokyBackend with 8 concurrent workers.
+[Parallel(n_jobs=8)]: Done   2 tasks      | elapsed:  1.1min
+[Parallel(n_jobs=8)]: Done  56 tasks      | elapsed:  9.0min
+[Parallel(n_jobs=8)]: Done 146 tasks      | elapsed: 24.6min
+[Parallel(n_jobs=8)]: Done 240 out of 240 | elapsed: 33.1min finished
+33.1 min
+
+$ QK_LABELS=huang python projected_search.py select_control --cells results_projected\control_huang --base results_leakfix\lfo_refit\control_huang --out results_projected\control_huang_joint
+POSITIVE CONTROL WITH PROJECTED KERNELS (balanced accuracy, points, 95% CI)
+
+LABELS G41
+  oracle      - rbf_best         17.78 [ 14.14,  21.42]  higher
+  oracle      - rbf_teacher      17.17 [ 13.68,  20.65]  higher
+  oracle      - rbf_teacher_ext  17.17 [ 13.68,  20.65]  higher
+  rbf_teacher - rbf_best          0.61 [ -1.72,   2.94]  not equivalent
+  q_best      - rbf_best          8.85 [  4.03,  13.66]  higher
+  q_knee      - rbf_best          9.03 [  4.27,  13.80]  higher
+  p_best      - rbf_best          7.67 [  3.29,  12.05]  higher
+  p_best      - f_best           -1.56 [ -4.02,   0.91]  not equivalent
+  q_knee: projected in 38% of splits; most frequent: pca_n4_B1 50 x42, pca_n4_B1 proj x15, pca_n8_B1 proj x15, pca_n4_B1 100 x6, pca_n4_B1 full x2
+
+LABELS G81
+  oracle      - rbf_best         11.93 [  7.18,  16.69]  higher
+  oracle      - rbf_teacher      11.94 [  8.28,  15.60]  higher
+  oracle      - rbf_teacher_ext  11.94 [  8.28,  15.60]  higher
+  rbf_teacher - rbf_best         -0.00 [ -3.62,   3.61]  not equivalent
+  q_best      - rbf_best          4.12 [  0.04,   8.20]  higher
+  q_knee      - rbf_best          4.39 [  0.16,   8.62]  higher
+  p_best      - rbf_best          3.12 [ -1.34,   7.59]  not equivalent
+  p_best      - f_best           -0.93 [ -4.85,   2.98]  not equivalent
+  q_knee: projected in 56% of splits; most frequent: pca_n8_B1 proj x29, pca_n8_B1 50 x19, pca_n12_B1 proj x7, pca_n8_B1 100 x6, pca_n4_B1 proj x5
+
+LABELS IQP4
+  oracle      - rbf_best          8.22 [  6.01,  10.44]  higher
+  oracle      - rbf_teacher       4.75 [  2.63,   6.87]  higher
+  oracle      - rbf_teacher_ext   4.75 [  2.63,   6.87]  higher
+  rbf_teacher - rbf_best          3.48 [  0.97,   5.99]  higher
+  q_best      - rbf_best          0.44 [ -1.82,   2.70]  not equivalent
+  q_knee      - rbf_best          0.44 [ -1.79,   2.67]  not equivalent
+  p_best      - rbf_best          0.01 [ -2.37,   2.39]  not equivalent
+  p_best      - f_best            1.88 [ -0.79,   4.54]  not equivalent
+  q_knee: projected in 92% of splits; most frequent: pca_n4_B1 proj x63, pls_n4_B1 proj x4, pca_n8_B1 proj x4, pls_n8_B1 proj x2, pca_n12_B1 full x1
+

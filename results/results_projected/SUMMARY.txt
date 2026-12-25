@@ -1,0 +1,367 @@
+PROJECTED-KERNEL RUN: ALL STEPS FINISHED; 125 min
+search           OK   26.9 min
+joint            OK    1.4 min
+joint_nocz       OK    1.4 min
+shots            OK    4.7 min
+device           OK    7.0 min
+control_teacher  OK   42.6 min
+noisy_teacher    OK    5.5 min
+control_huang    OK   33.5 min
+noisy_huang      OK    2.3 min
+
+====================================================================================================
+joint
+====================================================================================================
+PROJECTED KERNELS IN THE JOINT SEARCH; circuits without CZ left out
+14 datasets, 20 resamples; balanced accuracy, points, 95% CI
+
+CHECK: fidelity-only selection differs from the published one in 0 cases (must be 0)
+
+ACCURACY
+  q_knee  - rbf_best   -1.00 [ -2.29,   0.28]  not equivalent
+  q_knee  - f_knee      0.17 [ -0.83,   1.18]  equivalent
+  q_knee  - q_best     -0.12 [ -1.03,   0.78]  equivalent
+  q_knee  - q_exact    -0.09 [ -0.90,   0.72]  equivalent
+  q_best  - rbf_best   -0.88 [ -2.11,   0.35]  not equivalent
+  q_best  - f_best     -0.10 [ -0.69,   0.50]  equivalent
+  p_best  - rbf_best   -0.72 [ -2.02,   0.58]  not equivalent
+  p_best  - f_best      0.07 [ -0.98,   1.12]  equivalent
+  p_knee  - rbf_best   -1.18 [ -2.33,  -0.03]  lower
+  p_knee  - f_knee     -0.00 [ -1.10,   1.10]  equivalent
+  f_knee  - rbf_best   -1.18 [ -2.12,  -0.24]  lower
+  f_best  - rbf_best   -0.79 [ -1.91,   0.33]  equivalent
+  q_best  - q_default   3.97 [  2.53,   5.41]  higher
+  q_knee  - q_default   3.85 [  2.54,   5.16]  higher
+
+COST AT EQUAL SHOTS (geometric mean [95% CI], median)
+  two-qubit gates  q_exact / q_knee: 73.23 [54.15, 99.03], median 134.06
+  two-qubit gates  f_knee / q_knee: 16.23 [11.95, 22.03], median 30.74
+  two-qubit gates  q_best / q_knee: 5.36 [3.55, 8.09], median 2.68
+  two-qubit gates  q_exact / f_knee: 4.51 [4.00, 5.09], median 4.26
+  two-qubit gates  f_knee / p_knee: 42.18 [36.90, 48.22], median 31.46
+  all gates        q_exact / q_knee: 68.96 [51.19, 92.91], median 134.06
+  all gates        f_knee / q_knee: 16.15 [11.92, 21.89], median 30.74
+  all gates        q_best / q_knee: 5.08 [3.39, 7.63], median 2.16
+  all gates        q_exact / f_knee: 4.27 [3.79, 4.81], median 4.26
+  all gates        f_knee / p_knee: 41.06 [36.11, 46.69], median 31.46
+
+WHAT WAS SELECTED
+  q_best: projected in 49% of splits; most frequent: pls_n4_B1 proj x41, pca_n4_B1 proj x41, pca_n12_B1 proj x18, pls_n4_B1 50 x12, pca_n12_B1 full x12
+  q_knee: projected in 79% of splits; most frequent: pca_n4_B1 proj x103, pls_n4_B1 proj x52, pca_n8_B1 proj x32, pca_n12_B1 proj x17, pls_n12_B1 proj x8
+  p_best: projected in 100% of splits; most frequent: pls_n4_B1 proj x75, pca_n12_B1 proj x56, pca_n4_B1 proj x54, pca_n8_B1 proj x30, pls_n12_B1 proj x26
+  p_knee: projected in 100% of splits; most frequent: pca_n4_B1 proj x121, pca_n8_B1 proj x54, pls_n4_B1 proj x52, pca_n12_B1 proj x38, pls_n12_B1 proj x6
+
+SENSITIVITY TO EPS (q_knee)
+  EPS 0.000: against RBF  -0.88 [ -2.11,   0.35]  not equivalent; saving (all gates) 13.83
+  EPS 0.005: against RBF  -0.75 [ -2.01,   0.50]  not equivalent; saving (all gates) 36.86
+  EPS 0.010: against RBF  -1.00 [ -2.29,   0.28]  not equivalent; saving (all gates) 68.96
+  EPS 0.020: against RBF  -1.16 [ -2.36,   0.05]  not equivalent; saving (all gates) 139.04
+  EPS 0.030: against RBF  -1.46 [ -2.69,  -0.22]  lower; saving (all gates) 195.00
+
+
+====================================================================================================
+joint_nocz
+====================================================================================================
+PROJECTED KERNELS IN THE JOINT SEARCH; circuits without CZ included
+14 datasets, 20 resamples; balanced accuracy, points, 95% CI
+
+CHECK: fidelity-only selection differs from the published one in 0 cases (must be 0)
+
+ACCURACY
+  q_knee  - rbf_best   -1.15 [ -2.53,   0.24]  not equivalent
+  q_knee  - f_knee      0.16 [ -1.04,   1.36]  equivalent
+  q_knee  - q_best     -0.18 [ -1.17,   0.80]  equivalent
+  q_knee  - q_exact    -0.15 [ -1.19,   0.90]  equivalent
+  q_best  - rbf_best   -0.96 [ -2.15,   0.23]  not equivalent
+  q_best  - f_best     -0.00 [ -0.84,   0.84]  equivalent
+  p_best  - rbf_best   -0.84 [ -2.17,   0.48]  not equivalent
+  p_best  - f_best      0.12 [ -1.18,   1.41]  equivalent
+  p_knee  - rbf_best   -1.16 [ -2.24,  -0.08]  lower
+  p_knee  - f_knee      0.14 [ -1.00,   1.29]  equivalent
+  f_knee  - rbf_best   -1.31 [ -2.37,  -0.24]  lower
+  f_best  - rbf_best   -0.96 [ -1.95,   0.02]  equivalent
+  q_best  - q_default   3.89 [  2.67,   5.11]  higher
+  q_knee  - q_default   3.71 [  2.29,   5.12]  higher
+
+COST AT EQUAL SHOTS (geometric mean [95% CI], median)
+  two-qubit gates  q_exact / q_knee: undefined, zero cost in 74% of splits
+  two-qubit gates  f_knee / q_knee: undefined, zero cost in 75% of splits
+  two-qubit gates  q_best / q_knee: undefined, zero cost in 71% of splits
+  two-qubit gates  q_exact / f_knee: undefined, zero cost in 66% of splits
+  two-qubit gates  f_knee / p_knee: undefined, zero cost in 86% of splits
+  all gates        q_exact / q_knee: 82.51 [54.69, 124.47], median 146.07
+  all gates        f_knee / q_knee: 18.65 [12.63, 27.56], median 30.74
+  all gates        q_best / q_knee: 5.88 [3.72, 9.31], median 2.00
+  all gates        q_exact / f_knee: 4.42 [3.85, 5.08], median 4.26
+  all gates        f_knee / p_knee: 42.43 [37.53, 47.97], median 31.46
+
+WHAT WAS SELECTED
+  q_best: projected in 50% of splits; most frequent: pca_n4_B1_nocz proj x33, pls_n4_B1_nocz proj x23, pls_n4_B1 proj x17, pca_n12_B1_nocz proj x14, pca_n12_B1 proj x12
+  q_knee: projected in 82% of splits; most frequent: pca_n4_B1_nocz proj x93, pls_n4_B1_nocz proj x28, pca_n8_B1_nocz proj x23, pca_n12_B1_nocz proj x20, pca_n4_B1 proj x16
+  p_best: projected in 100% of splits; most frequent: pls_n4_B1_nocz proj x43, pca_n4_B1_nocz proj x38, pca_n12_B1_nocz proj x36, pls_n4_B1 proj x27, pca_n12_B1 proj x22
+  p_knee: projected in 100% of splits; most frequent: pca_n4_B1_nocz proj x105, pca_n8_B1_nocz proj x40, pca_n12_B1_nocz proj x36, pls_n4_B1_nocz proj x29, pca_n4_B1 proj x23
+
+SENSITIVITY TO EPS (q_knee)
+  EPS 0.000: against RBF  -0.97 [ -2.18,   0.23]  not equivalent; saving (all gates) 14.28
+  EPS 0.005: against RBF  -1.06 [ -2.37,   0.24]  not equivalent; saving (all gates) 42.14
+  EPS 0.010: against RBF  -1.15 [ -2.53,   0.24]  not equivalent; saving (all gates) 82.51
+  EPS 0.020: against RBF  -1.31 [ -2.36,  -0.27]  lower; saving (all gates) 160.63
+  EPS 0.030: against RBF  -1.67 [ -2.58,  -0.77]  lower; saving (all gates) 233.47
+
+
+====================================================================================================
+shots
+====================================================================================================
+SHOTS; exact cells that do not reproduce the search: 0.0% (should be about 0)
+
+loss = sampled minus own exact kernel; points, 95% CI
+  q_knee      100 shots:  -7.55 [-10.01,  -5.09]  lower;  against RBF  -8.55 [-10.51,  -6.60]  lower
+  q_knee      300 shots:  -4.11 [ -5.67,  -2.55]  lower;  against RBF  -5.11 [ -6.62,  -3.61]  lower
+  q_knee     1000 shots:  -1.65 [ -2.58,  -0.72]  lower;  against RBF  -2.66 [ -3.98,  -1.34]  lower
+  q_knee     2000 shots:  -1.40 [ -2.30,  -0.49]  lower;  against RBF  -2.40 [ -3.64,  -1.16]  lower
+  q_knee     5000 shots:  -0.74 [ -1.71,   0.24]  equivalent;  against RBF  -1.74 [ -3.07,  -0.41]  lower
+  q_knee    10000 shots:  -0.58 [ -1.40,   0.23]  equivalent;  against RBF  -1.59 [ -2.69,  -0.48]  lower
+  q_knee    20000 shots:  -0.09 [ -0.73,   0.55]  equivalent;  against RBF  -1.09 [ -2.33,   0.14]  not equivalent
+  q_knee    50000 shots:  -0.10 [ -0.48,   0.29]  equivalent;  against RBF  -1.10 [ -2.18,  -0.02]  lower
+  q_knee   100000 shots:  -0.17 [ -0.58,   0.23]  equivalent;  against RBF  -1.18 [ -2.35,  -0.01]  lower
+  q_best      100 shots:  -7.49 [ -9.60,  -5.39]  lower;  against RBF  -8.38 [-10.70,  -6.06]  lower
+  q_best      300 shots:  -4.56 [ -6.46,  -2.66]  lower;  against RBF  -5.44 [ -7.42,  -3.46]  lower
+  q_best     1000 shots:  -2.56 [ -4.20,  -0.91]  lower;  against RBF  -3.44 [ -5.07,  -1.81]  lower
+  q_best     2000 shots:  -1.44 [ -2.51,  -0.38]  lower;  against RBF  -2.33 [ -3.66,  -0.99]  lower
+  q_best     5000 shots:  -1.00 [ -1.85,  -0.16]  equivalent;  against RBF  -1.89 [ -3.32,  -0.46]  lower
+  q_best    10000 shots:  -0.47 [ -1.38,   0.44]  equivalent;  against RBF  -1.35 [ -2.78,   0.08]  not equivalent
+  q_best    20000 shots:  -0.24 [ -1.05,   0.56]  equivalent;  against RBF  -1.13 [ -2.50,   0.25]  not equivalent
+  q_best    50000 shots:  -0.28 [ -0.97,   0.41]  equivalent;  against RBF  -1.16 [ -2.49,   0.16]  not equivalent
+  q_best   100000 shots:   0.05 [ -0.54,   0.63]  equivalent;  against RBF  -0.84 [ -2.24,   0.56]  not equivalent
+  p_knee      100 shots:  -7.39 [ -9.30,  -5.48]  lower;  against RBF  -8.57 [-10.81,  -6.33]  lower
+  p_knee      300 shots:  -3.46 [ -5.08,  -1.84]  lower;  against RBF  -4.64 [ -6.23,  -3.06]  lower
+  p_knee     1000 shots:  -1.90 [ -2.80,  -0.99]  lower;  against RBF  -3.08 [ -4.27,  -1.88]  lower
+  p_knee     2000 shots:  -0.61 [ -1.65,   0.42]  equivalent;  against RBF  -1.79 [ -3.24,  -0.34]  lower
+  p_knee     5000 shots:  -0.40 [ -0.99,   0.20]  equivalent;  against RBF  -1.58 [ -2.78,  -0.37]  lower
+  p_knee    10000 shots:  -0.34 [ -1.11,   0.42]  equivalent;  against RBF  -1.52 [ -2.71,  -0.33]  lower
+  p_knee    20000 shots:  -0.30 [ -0.71,   0.12]  equivalent;  against RBF  -1.48 [ -2.59,  -0.36]  lower
+  p_knee    50000 shots:  -0.00 [ -0.39,   0.39]  equivalent;  against RBF  -1.18 [ -2.40,   0.04]  not equivalent
+  p_knee   100000 shots:  -0.00 [ -0.27,   0.27]  equivalent;  against RBF  -1.18 [ -2.29,  -0.07]  lower
+  p_best      100 shots:  -8.81 [-10.93,  -6.69]  lower;  against RBF  -9.53 [-11.87,  -7.19]  lower
+  p_best      300 shots:  -4.48 [ -5.82,  -3.14]  lower;  against RBF  -5.20 [ -6.97,  -3.44]  lower
+  p_best     1000 shots:  -1.81 [ -2.67,  -0.95]  lower;  against RBF  -2.53 [ -4.03,  -1.03]  lower
+  p_best     2000 shots:  -1.28 [ -2.26,  -0.29]  lower;  against RBF  -2.00 [ -3.42,  -0.57]  lower
+  p_best     5000 shots:  -0.66 [ -1.34,   0.02]  equivalent;  against RBF  -1.38 [ -2.70,  -0.07]  lower
+  p_best    10000 shots:  -0.18 [ -0.75,   0.39]  equivalent;  against RBF  -0.90 [ -2.28,   0.48]  not equivalent
+  p_best    20000 shots:  -0.40 [ -0.85,   0.04]  equivalent;  against RBF  -1.13 [ -2.45,   0.20]  not equivalent
+  p_best    50000 shots:  -0.15 [ -0.48,   0.19]  equivalent;  against RBF  -0.87 [ -2.30,   0.56]  not equivalent
+  p_best   100000 shots:  -0.05 [ -0.29,   0.20]  equivalent;  against RBF  -0.77 [ -2.02,   0.49]  not equivalent
+  f_knee      100 shots:  -4.37 [ -6.27,  -2.47]  lower;  against RBF  -5.55 [ -7.42,  -3.68]  lower
+  f_knee      300 shots:  -3.44 [ -5.43,  -1.45]  lower;  against RBF  -4.62 [ -6.51,  -2.74]  lower
+  f_knee     1000 shots:  -1.92 [ -3.11,  -0.72]  lower;  against RBF  -3.10 [ -4.43,  -1.76]  lower
+  f_knee     2000 shots:  -1.59 [ -2.78,  -0.41]  lower;  against RBF  -2.77 [ -4.18,  -1.36]  lower
+  f_knee     5000 shots:  -1.15 [ -2.47,   0.18]  not equivalent;  against RBF  -2.32 [ -3.60,  -1.05]  lower
+  f_knee    10000 shots:  -0.89 [ -2.03,   0.26]  not equivalent;  against RBF  -2.06 [ -3.30,  -0.83]  lower
+  f_knee    20000 shots:  -0.68 [ -1.56,   0.20]  equivalent;  against RBF  -1.86 [ -2.92,  -0.80]  lower
+  f_knee    50000 shots:  -0.40 [ -1.26,   0.46]  equivalent;  against RBF  -1.58 [ -2.63,  -0.53]  lower
+  f_knee   100000 shots:  -0.20 [ -0.93,   0.54]  equivalent;  against RBF  -1.37 [ -2.51,  -0.24]  lower
+  q_exact     100 shots: -10.39 [-12.91,  -7.86]  lower;  against RBF -11.30 [-13.62,  -8.98]  lower
+  q_exact     300 shots:  -7.46 [ -8.97,  -5.96]  lower;  against RBF  -8.38 [ -9.99,  -6.76]  lower
+  q_exact    1000 shots:  -4.66 [ -6.19,  -3.14]  lower;  against RBF  -5.58 [ -7.19,  -3.96]  lower
+  q_exact    2000 shots:  -4.03 [ -5.46,  -2.60]  lower;  against RBF  -4.94 [ -6.48,  -3.41]  lower
+  q_exact    5000 shots:  -2.72 [ -4.06,  -1.39]  lower;  against RBF  -3.64 [ -5.15,  -2.13]  lower
+  q_exact   10000 shots:  -1.24 [ -2.16,  -0.33]  lower;  against RBF  -2.16 [ -3.44,  -0.87]  lower
+  q_exact   20000 shots:  -1.47 [ -2.50,  -0.43]  lower;  against RBF  -2.38 [ -3.83,  -0.94]  lower
+  q_exact   50000 shots:  -0.90 [ -1.85,   0.04]  equivalent;  against RBF  -1.82 [ -3.09,  -0.54]  lower
+  q_exact  100000 shots:  -0.50 [ -1.45,   0.44]  equivalent;  against RBF  -1.42 [ -2.95,   0.12]  not equivalent
+
+TWO-QUBIT GATES INCLUDING SHOTS (each rule at the shots it needs)
+  q_knee  shots needed: 5000; gates per shot 1.82e+05; gate executions 9.08e+08
+  q_best  shots needed: 5000; gates per shot 9.73e+05; gate executions 4.86e+09
+  p_knee  shots needed: 2000; gates per shot 6.98e+04; gate executions 1.4e+08
+  p_best  shots needed: 5000; gates per shot 1.17e+05; gate executions 5.83e+08
+  f_knee  shots needed: 20000; gates per shot 2.95e+06; gate executions 5.89e+10
+  q_exact shots needed: 50000; gates per shot 1.33e+07; gate executions 6.65e+11
+
+
+====================================================================================================
+device
+====================================================================================================
+DEVICE NOISE, projected designs (stored snapshots, NOT hardware); 1000 shots; points, 95% CI
+
+  p_knee: skipped: qubits, 5 cells
+  q_knee: skipped: fidelity kernel, 6 cells
+  q_knee: skipped: qubits, 4 cells
+
+FakeFez
+  mean accuracy (ideal -> device), cells: angle_pca4 93.2 -> 88.7 (35); best_exact 94.5 -> 89.1 (31); knee_exact 94.2 -> 90.0 (34); knee_nys 94.2 -> 82.9 (34); p_knee 94.2 -> 91.6 (35); q_knee 95.0 -> 92.4 (30); rbf_best 95.2
+  angle_pca4 - rbf_best    -6.02 [-15.33,   3.30]  not equivalent
+  best_exact - rbf_best    -6.10 [-15.90,   3.69]  not equivalent
+  knee_exact - rbf_best    -5.23 [-12.69,   2.24]  not equivalent
+  knee_nys   - rbf_best   -12.46 [-25.56,   0.65]  not equivalent
+  p_knee     - rbf_best    -3.37 [-12.76,   6.03]  not equivalent
+  p_knee     - knee_nys     8.88 [ -8.68,  26.44]  not equivalent
+  p_knee     - angle_pca4   2.65 [ -8.33,  13.62]  not equivalent
+  q_knee     - rbf_best    -3.05 [-12.56,   6.46]  not equivalent
+  q_knee     - knee_nys     8.13 [-11.31,  27.57]  not equivalent
+  q_knee     - angle_pca4   1.36 [ -8.14,  10.86]  not equivalent
+
+FakeSherbrooke
+  mean accuracy (ideal -> device), cells: angle_pca4 93.2 -> 86.4 (35); best_exact 94.5 -> 82.1 (31); knee_exact 94.2 -> 84.1 (34); knee_nys 94.2 -> 76.4 (34); p_knee 94.2 -> 90.6 (35); q_knee 95.0 -> 92.4 (30); rbf_best 95.2
+  angle_pca4 - rbf_best    -8.32 [-18.61,   1.96]  not equivalent
+  best_exact - rbf_best   -12.07 [-28.37,   4.24]  not equivalent
+  knee_exact - rbf_best   -10.78 [-24.58,   3.02]  not equivalent
+  knee_nys   - rbf_best   -18.90 [-37.28,  -0.51]  lower
+  p_knee     - rbf_best    -4.31 [-14.86,   6.25]  not equivalent
+  p_knee     - knee_nys    14.38 [ -8.32,  37.08]  not equivalent
+  p_knee     - angle_pca4   4.02 [ -5.66,  13.69]  not equivalent
+  q_knee     - rbf_best    -3.08 [-12.02,   5.87]  not equivalent
+  q_knee     - knee_nys    12.23 [-11.98,  36.43]  not equivalent
+  q_knee     - angle_pca4   2.91 [ -5.32,  11.14]  not equivalent
+
+FakeCusco
+  mean accuracy (ideal -> device), cells: angle_pca4 93.2 -> 55.9 (35); best_exact 94.5 -> 61.8 (31); knee_exact 94.2 -> 62.9 (34); knee_nys 94.2 -> 51.4 (34); p_knee 94.2 -> 65.6 (35); q_knee 95.0 -> 64.3 (30); rbf_best 95.2
+  angle_pca4 - rbf_best   -39.90 [-51.38, -28.42]  lower
+  best_exact - rbf_best   -33.26 [-50.51, -16.02]  lower
+  knee_exact - rbf_best   -32.39 [-50.75, -14.02]  lower
+  knee_nys   - rbf_best   -44.05 [-55.76, -32.33]  lower
+  p_knee     - rbf_best   -29.85 [-40.17, -19.54]  lower
+  p_knee     - knee_nys    14.28 [ -0.08,  28.64]  not equivalent
+  p_knee     - angle_pca4  10.04 [ -0.63,  20.72]  not equivalent
+  q_knee     - rbf_best   -31.21 [-42.93, -19.50]  lower
+  q_knee     - knee_nys    14.64 [ -0.92,  30.20]  not equivalent
+  q_knee     - angle_pca4  10.45 [  1.00,  19.91]  higher
+
+
+====================================================================================================
+control_teacher_joint
+====================================================================================================
+POSITIVE CONTROL WITH PROJECTED KERNELS (balanced accuracy, points, 95% CI)
+
+LABELS G41
+  oracle      - rbf_best         12.14 [  9.08,  15.20]  higher
+  oracle      - rbf_teacher      12.09 [  8.40,  15.77]  higher
+  oracle      - rbf_teacher_ext  12.09 [  8.40,  15.77]  higher
+  rbf_teacher - rbf_best          0.05 [ -3.26,   3.36]  not equivalent
+  q_best      - rbf_best          3.06 [ -0.60,   6.73]  not equivalent
+  q_knee      - rbf_best          2.95 [ -0.47,   6.37]  not equivalent
+  p_best      - rbf_best          1.37 [ -1.99,   4.73]  not equivalent
+  p_best      - f_best           -1.05 [ -4.65,   2.56]  not equivalent
+  q_knee: projected in 42% of splits; most frequent: pca_n4_B1 50 x24, pca_n4_B1 proj x22, pca_n4_B1 100 x14, pca_n8_B1 proj x6, pca_n12_B1 proj x5
+
+LABELS G81
+  oracle      - rbf_best          6.93 [  4.25,   9.62]  higher
+  oracle      - rbf_teacher       6.35 [  3.48,   9.23]  higher
+  oracle      - rbf_teacher_ext   6.35 [  3.48,   9.23]  higher
+  rbf_teacher - rbf_best          0.58 [ -1.76,   2.92]  not equivalent
+  q_best      - rbf_best          1.55 [ -1.55,   4.65]  not equivalent
+  q_knee      - rbf_best          0.73 [ -1.70,   3.15]  not equivalent
+  p_best      - rbf_best         -1.22 [ -4.19,   1.75]  not equivalent
+  p_best      - f_best           -3.10 [ -6.11,  -0.09]  lower
+  q_knee: projected in 46% of splits; most frequent: pca_n8_B1 proj x24, pca_n8_B1 full x10, pca_n8_B1 50 x10, pca_n8_B1 200 x9, pca_n12_B1 proj x8
+
+LABELS IQP4
+  oracle      - rbf_best         33.08 [ 29.00,  37.16]  higher
+  oracle      - rbf_teacher      32.34 [ 28.47,  36.21]  higher
+  oracle      - rbf_teacher_ext  31.69 [ 28.16,  35.22]  higher
+  rbf_teacher - rbf_best          0.74 [ -1.93,   3.41]  not equivalent
+  q_best      - rbf_best          0.07 [ -4.45,   4.59]  not equivalent
+  q_knee      - rbf_best          1.01 [ -3.03,   5.04]  not equivalent
+  p_best      - rbf_best         -0.52 [ -4.94,   3.89]  not equivalent
+  p_best      - f_best           -1.69 [ -6.10,   2.72]  not equivalent
+  q_knee: projected in 61% of splits; most frequent: pca_n4_B1 proj x13, pca_n4_B2 proj x10, pca_n8_B1 proj x8, pca_n12_B1 proj x5, pca_n4_B1 100 x5
+
+
+
+====================================================================================================
+noisy_teacher
+====================================================================================================
+DEVICE NOISE, projected designs (stored snapshots, NOT hardware); 1000 shots; points, 95% CI
+
+  p_knee: skipped: qubits, 6 cells
+  q_knee: skipped: fidelity kernel, 20 cells
+  q_knee: skipped: qubits, 4 cells
+
+FakeFez
+  mean accuracy (ideal -> device), cells: knee_exact 75.0 -> 74.7 (32); knee_nys 71.2 -> 68.5 (32); oracle 82.6 -> 82.3 (34); p_knee 73.5 -> 71.8 (34); q_knee 73.1 -> 69.3 (16); rbf_best 69.6
+  knee_exact - rbf_best     5.36 [ -8.96,  19.68]  not equivalent
+  knee_nys   - rbf_best    -0.97 [-16.41,  14.46]  not equivalent
+  oracle     - rbf_best    12.53 [ -0.26,  25.32]  not equivalent
+  p_knee     - rbf_best     1.56 [-13.51,  16.63]  not equivalent
+  p_knee     - knee_nys     3.26 [-15.66,  22.18]  not equivalent
+  q_knee     - rbf_best    -1.89 [-22.61,  18.82]  not equivalent
+  q_knee     - knee_nys    -0.53 [-22.90,  21.84]  not equivalent
+
+FakeSherbrooke
+  mean accuracy (ideal -> device), cells: knee_exact 75.0 -> 74.1 (32); knee_nys 71.2 -> 69.2 (32); oracle 82.6 -> 81.7 (34); p_knee 73.5 -> 71.8 (34); q_knee 73.1 -> 70.3 (16); rbf_best 69.6
+  knee_exact - rbf_best     4.79 [ -8.92,  18.50]  not equivalent
+  knee_nys   - rbf_best    -0.19 [-17.12,  16.75]  not equivalent
+  oracle     - rbf_best    11.86 [ -1.55,  25.27]  not equivalent
+  p_knee     - rbf_best     1.78 [-14.94,  18.50]  not equivalent
+  p_knee     - knee_nys     1.81 [-16.08,  19.70]  not equivalent
+  q_knee     - rbf_best    -1.15 [-26.49,  24.19]  not equivalent
+  q_knee     - knee_nys    -1.98 [-25.20,  21.25]  not equivalent
+
+
+====================================================================================================
+control_huang_joint
+====================================================================================================
+POSITIVE CONTROL WITH PROJECTED KERNELS (balanced accuracy, points, 95% CI)
+
+LABELS G41
+  oracle      - rbf_best         17.78 [ 14.14,  21.42]  higher
+  oracle      - rbf_teacher      17.17 [ 13.68,  20.65]  higher
+  oracle      - rbf_teacher_ext  17.17 [ 13.68,  20.65]  higher
+  rbf_teacher - rbf_best          0.61 [ -1.72,   2.94]  not equivalent
+  q_best      - rbf_best          8.85 [  4.03,  13.66]  higher
+  q_knee      - rbf_best          9.03 [  4.27,  13.80]  higher
+  p_best      - rbf_best          7.67 [  3.29,  12.05]  higher
+  p_best      - f_best           -1.56 [ -4.02,   0.91]  not equivalent
+  q_knee: projected in 38% of splits; most frequent: pca_n4_B1 50 x42, pca_n4_B1 proj x15, pca_n8_B1 proj x15, pca_n4_B1 100 x6, pca_n4_B1 full x2
+
+LABELS G81
+  oracle      - rbf_best         11.93 [  7.18,  16.69]  higher
+  oracle      - rbf_teacher      11.94 [  8.28,  15.60]  higher
+  oracle      - rbf_teacher_ext  11.94 [  8.28,  15.60]  higher
+  rbf_teacher - rbf_best         -0.00 [ -3.62,   3.61]  not equivalent
+  q_best      - rbf_best          4.12 [  0.04,   8.20]  higher
+  q_knee      - rbf_best          4.39 [  0.16,   8.62]  higher
+  p_best      - rbf_best          3.12 [ -1.34,   7.59]  not equivalent
+  p_best      - f_best           -0.93 [ -4.85,   2.98]  not equivalent
+  q_knee: projected in 56% of splits; most frequent: pca_n8_B1 proj x29, pca_n8_B1 50 x19, pca_n12_B1 proj x7, pca_n8_B1 100 x6, pca_n4_B1 proj x5
+
+LABELS IQP4
+  oracle      - rbf_best          8.22 [  6.01,  10.44]  higher
+  oracle      - rbf_teacher       4.75 [  2.63,   6.87]  higher
+  oracle      - rbf_teacher_ext   4.75 [  2.63,   6.87]  higher
+  rbf_teacher - rbf_best          3.48 [  0.97,   5.99]  higher
+  q_best      - rbf_best          0.44 [ -1.82,   2.70]  not equivalent
+  q_knee      - rbf_best          0.44 [ -1.79,   2.67]  not equivalent
+  p_best      - rbf_best          0.01 [ -2.37,   2.39]  not equivalent
+  p_best      - f_best            1.88 [ -0.79,   4.54]  not equivalent
+  q_knee: projected in 92% of splits; most frequent: pca_n4_B1 proj x63, pls_n4_B1 proj x4, pca_n8_B1 proj x4, pls_n8_B1 proj x2, pca_n12_B1 full x1
+
+
+
+====================================================================================================
+noisy_huang
+====================================================================================================
+DEVICE NOISE, projected designs (stored snapshots, NOT hardware); 1000 shots; points, 95% CI
+
+  q_knee: skipped: fidelity kernel, 25 cells
+
+FakeFez
+  mean accuracy (ideal -> device), cells: knee_exact 77.5 -> 76.8 (40); knee_nys 77.2 -> 76.6 (40); oracle 83.8 -> 85.1 (40); p_knee 74.2 -> 73.1 (40); q_knee 79.5 -> 77.5 (15); rbf_best 68.9
+  knee_exact - rbf_best     7.88 [ -0.15,  15.90]  not equivalent
+  knee_nys   - rbf_best     7.67 [ -6.02,  21.36]  not equivalent
+  oracle     - rbf_best    16.24 [  8.52,  23.95]  higher
+  p_knee     - rbf_best     4.17 [ -8.33,  16.67]  not equivalent
+  p_knee     - knee_nys    -3.50 [-15.17,   8.17]  not equivalent
+  q_knee     - rbf_best     1.48 [-17.36,  20.31]  not equivalent
+  q_knee     - knee_nys     3.00 [ -8.63,  14.63]  not equivalent
+
+FakeSherbrooke
+  mean accuracy (ideal -> device), cells: knee_exact 77.5 -> 76.5 (40); knee_nys 77.2 -> 76.7 (40); oracle 83.8 -> 85.3 (40); p_knee 74.2 -> 72.4 (40); q_knee 79.5 -> 75.5 (15); rbf_best 68.9
+  knee_exact - rbf_best     7.62 [ -0.18,  15.43]  not equivalent
+  knee_nys   - rbf_best     7.78 [ -5.50,  21.07]  not equivalent
+  oracle     - rbf_best    16.38 [  7.92,  24.83]  higher
+  p_knee     - rbf_best     3.55 [ -9.56,  16.65]  not equivalent
+  p_knee     - knee_nys    -4.24 [-16.55,   8.07]  not equivalent
+  q_knee     - rbf_best    -1.02 [-17.45,  15.40]  not equivalent
+  q_knee     - knee_nys    -0.45 [-13.54,  12.63]  not equivalent
+

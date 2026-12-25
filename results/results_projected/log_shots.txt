@@ -1,0 +1,74 @@
+
+$  python projected_search.py shots --sel results_projected\joint --out results_projected\shots --n-jobs 8
+280 resamples
+[Parallel(n_jobs=8)]: Using backend LokyBackend with 8 concurrent workers.
+[Parallel(n_jobs=8)]: Done   2 tasks      | elapsed:   16.5s
+[Parallel(n_jobs=8)]: Done  56 tasks      | elapsed:   59.0s
+[Parallel(n_jobs=8)]: Done 146 tasks      | elapsed:  2.6min
+[Parallel(n_jobs=8)]: Done 280 out of 280 | elapsed:  4.2min finished
+4.2 min
+SHOTS; exact cells that do not reproduce the search: 0.0% (should be about 0)
+
+loss = sampled minus own exact kernel; points, 95% CI
+  q_knee      100 shots:  -7.55 [-10.01,  -5.09]  lower;  against RBF  -8.55 [-10.51,  -6.60]  lower
+  q_knee      300 shots:  -4.11 [ -5.67,  -2.55]  lower;  against RBF  -5.11 [ -6.62,  -3.61]  lower
+  q_knee     1000 shots:  -1.65 [ -2.58,  -0.72]  lower;  against RBF  -2.66 [ -3.98,  -1.34]  lower
+  q_knee     2000 shots:  -1.40 [ -2.30,  -0.49]  lower;  against RBF  -2.40 [ -3.64,  -1.16]  lower
+  q_knee     5000 shots:  -0.74 [ -1.71,   0.24]  equivalent;  against RBF  -1.74 [ -3.07,  -0.41]  lower
+  q_knee    10000 shots:  -0.58 [ -1.40,   0.23]  equivalent;  against RBF  -1.59 [ -2.69,  -0.48]  lower
+  q_knee    20000 shots:  -0.09 [ -0.73,   0.55]  equivalent;  against RBF  -1.09 [ -2.33,   0.14]  not equivalent
+  q_knee    50000 shots:  -0.10 [ -0.48,   0.29]  equivalent;  against RBF  -1.10 [ -2.18,  -0.02]  lower
+  q_knee   100000 shots:  -0.17 [ -0.58,   0.23]  equivalent;  against RBF  -1.18 [ -2.35,  -0.01]  lower
+  q_best      100 shots:  -7.49 [ -9.60,  -5.39]  lower;  against RBF  -8.38 [-10.70,  -6.06]  lower
+  q_best      300 shots:  -4.56 [ -6.46,  -2.66]  lower;  against RBF  -5.44 [ -7.42,  -3.46]  lower
+  q_best     1000 shots:  -2.56 [ -4.20,  -0.91]  lower;  against RBF  -3.44 [ -5.07,  -1.81]  lower
+  q_best     2000 shots:  -1.44 [ -2.51,  -0.38]  lower;  against RBF  -2.33 [ -3.66,  -0.99]  lower
+  q_best     5000 shots:  -1.00 [ -1.85,  -0.16]  equivalent;  against RBF  -1.89 [ -3.32,  -0.46]  lower
+  q_best    10000 shots:  -0.47 [ -1.38,   0.44]  equivalent;  against RBF  -1.35 [ -2.78,   0.08]  not equivalent
+  q_best    20000 shots:  -0.24 [ -1.05,   0.56]  equivalent;  against RBF  -1.13 [ -2.50,   0.25]  not equivalent
+  q_best    50000 shots:  -0.28 [ -0.97,   0.41]  equivalent;  against RBF  -1.16 [ -2.49,   0.16]  not equivalent
+  q_best   100000 shots:   0.05 [ -0.54,   0.63]  equivalent;  against RBF  -0.84 [ -2.24,   0.56]  not equivalent
+  p_knee      100 shots:  -7.39 [ -9.30,  -5.48]  lower;  against RBF  -8.57 [-10.81,  -6.33]  lower
+  p_knee      300 shots:  -3.46 [ -5.08,  -1.84]  lower;  against RBF  -4.64 [ -6.23,  -3.06]  lower
+  p_knee     1000 shots:  -1.90 [ -2.80,  -0.99]  lower;  against RBF  -3.08 [ -4.27,  -1.88]  lower
+  p_knee     2000 shots:  -0.61 [ -1.65,   0.42]  equivalent;  against RBF  -1.79 [ -3.24,  -0.34]  lower
+  p_knee     5000 shots:  -0.40 [ -0.99,   0.20]  equivalent;  against RBF  -1.58 [ -2.78,  -0.37]  lower
+  p_knee    10000 shots:  -0.34 [ -1.11,   0.42]  equivalent;  against RBF  -1.52 [ -2.71,  -0.33]  lower
+  p_knee    20000 shots:  -0.30 [ -0.71,   0.12]  equivalent;  against RBF  -1.48 [ -2.59,  -0.36]  lower
+  p_knee    50000 shots:  -0.00 [ -0.39,   0.39]  equivalent;  against RBF  -1.18 [ -2.40,   0.04]  not equivalent
+  p_knee   100000 shots:  -0.00 [ -0.27,   0.27]  equivalent;  against RBF  -1.18 [ -2.29,  -0.07]  lower
+  p_best      100 shots:  -8.81 [-10.93,  -6.69]  lower;  against RBF  -9.53 [-11.87,  -7.19]  lower
+  p_best      300 shots:  -4.48 [ -5.82,  -3.14]  lower;  against RBF  -5.20 [ -6.97,  -3.44]  lower
+  p_best     1000 shots:  -1.81 [ -2.67,  -0.95]  lower;  against RBF  -2.53 [ -4.03,  -1.03]  lower
+  p_best     2000 shots:  -1.28 [ -2.26,  -0.29]  lower;  against RBF  -2.00 [ -3.42,  -0.57]  lower
+  p_best     5000 shots:  -0.66 [ -1.34,   0.02]  equivalent;  against RBF  -1.38 [ -2.70,  -0.07]  lower
+  p_best    10000 shots:  -0.18 [ -0.75,   0.39]  equivalent;  against RBF  -0.90 [ -2.28,   0.48]  not equivalent
+  p_best    20000 shots:  -0.40 [ -0.85,   0.04]  equivalent;  against RBF  -1.13 [ -2.45,   0.20]  not equivalent
+  p_best    50000 shots:  -0.15 [ -0.48,   0.19]  equivalent;  against RBF  -0.87 [ -2.30,   0.56]  not equivalent
+  p_best   100000 shots:  -0.05 [ -0.29,   0.20]  equivalent;  against RBF  -0.77 [ -2.02,   0.49]  not equivalent
+  f_knee      100 shots:  -4.37 [ -6.27,  -2.47]  lower;  against RBF  -5.55 [ -7.42,  -3.68]  lower
+  f_knee      300 shots:  -3.44 [ -5.43,  -1.45]  lower;  against RBF  -4.62 [ -6.51,  -2.74]  lower
+  f_knee     1000 shots:  -1.92 [ -3.11,  -0.72]  lower;  against RBF  -3.10 [ -4.43,  -1.76]  lower
+  f_knee     2000 shots:  -1.59 [ -2.78,  -0.41]  lower;  against RBF  -2.77 [ -4.18,  -1.36]  lower
+  f_knee     5000 shots:  -1.15 [ -2.47,   0.18]  not equivalent;  against RBF  -2.32 [ -3.60,  -1.05]  lower
+  f_knee    10000 shots:  -0.89 [ -2.03,   0.26]  not equivalent;  against RBF  -2.06 [ -3.30,  -0.83]  lower
+  f_knee    20000 shots:  -0.68 [ -1.56,   0.20]  equivalent;  against RBF  -1.86 [ -2.92,  -0.80]  lower
+  f_knee    50000 shots:  -0.40 [ -1.26,   0.46]  equivalent;  against RBF  -1.58 [ -2.63,  -0.53]  lower
+  f_knee   100000 shots:  -0.20 [ -0.93,   0.54]  equivalent;  against RBF  -1.37 [ -2.51,  -0.24]  lower
+  q_exact     100 shots: -10.39 [-12.91,  -7.86]  lower;  against RBF -11.30 [-13.62,  -8.98]  lower
+  q_exact     300 shots:  -7.46 [ -8.97,  -5.96]  lower;  against RBF  -8.38 [ -9.99,  -6.76]  lower
+  q_exact    1000 shots:  -4.66 [ -6.19,  -3.14]  lower;  against RBF  -5.58 [ -7.19,  -3.96]  lower
+  q_exact    2000 shots:  -4.03 [ -5.46,  -2.60]  lower;  against RBF  -4.94 [ -6.48,  -3.41]  lower
+  q_exact    5000 shots:  -2.72 [ -4.06,  -1.39]  lower;  against RBF  -3.64 [ -5.15,  -2.13]  lower
+  q_exact   10000 shots:  -1.24 [ -2.16,  -0.33]  lower;  against RBF  -2.16 [ -3.44,  -0.87]  lower
+  q_exact   20000 shots:  -1.47 [ -2.50,  -0.43]  lower;  against RBF  -2.38 [ -3.83,  -0.94]  lower
+  q_exact   50000 shots:  -0.90 [ -1.85,   0.04]  equivalent;  against RBF  -1.82 [ -3.09,  -0.54]  lower
+  q_exact  100000 shots:  -0.50 [ -1.45,   0.44]  equivalent;  against RBF  -1.42 [ -2.95,   0.12]  not equivalent
+
+TWO-QUBIT GATES INCLUDING SHOTS (each rule at the shots it needs)
+  q_knee  shots needed: 5000; gates per shot 1.82e+05; gate executions 9.08e+08
+  q_best  shots needed: 5000; gates per shot 9.73e+05; gate executions 4.86e+09
+  p_knee  shots needed: 2000; gates per shot 6.98e+04; gate executions 1.4e+08
+  p_best  shots needed: 5000; gates per shot 1.17e+05; gate executions 5.83e+08
+  f_knee  shots needed: 20000; gates per shot 2.95e+06; gate executions 5.89e+10
+  q_exact shots needed: 50000; gates per shot 1.33e+07; gate executions 6.65e+11

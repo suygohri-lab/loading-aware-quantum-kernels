@@ -1,0 +1,35 @@
+POSITIVE CONTROL WITH PROJECTED KERNELS (balanced accuracy, points, 95% CI)
+
+LABELS G41
+  oracle      - rbf_best         12.14 [  9.08,  15.20]  higher
+  oracle      - rbf_teacher      12.09 [  8.40,  15.77]  higher
+  oracle      - rbf_teacher_ext  12.09 [  8.40,  15.77]  higher
+  rbf_teacher - rbf_best          0.05 [ -3.26,   3.36]  not equivalent
+  q_best      - rbf_best          3.06 [ -0.60,   6.73]  not equivalent
+  q_knee      - rbf_best          2.95 [ -0.47,   6.37]  not equivalent
+  p_best      - rbf_best          1.37 [ -1.99,   4.73]  not equivalent
+  p_best      - f_best           -1.05 [ -4.65,   2.56]  not equivalent
+  q_knee: projected in 42% of splits; most frequent: pca_n4_B1 50 x24, pca_n4_B1 proj x22, pca_n4_B1 100 x14, pca_n8_B1 proj x6, pca_n12_B1 proj x5
+
+LABELS G81
+  oracle      - rbf_best          6.93 [  4.25,   9.62]  higher
+  oracle      - rbf_teacher       6.35 [  3.48,   9.23]  higher
+  oracle      - rbf_teacher_ext   6.35 [  3.48,   9.23]  higher
+  rbf_teacher - rbf_best          0.58 [ -1.76,   2.92]  not equivalent
+  q_best      - rbf_best          1.55 [ -1.55,   4.65]  not equivalent
+  q_knee      - rbf_best          0.73 [ -1.70,   3.15]  not equivalent
+  p_best      - rbf_best         -1.22 [ -4.19,   1.75]  not equivalent
+  p_best      - f_best           -3.10 [ -6.11,  -0.09]  lower
+  q_knee: projected in 46% of splits; most frequent: pca_n8_B1 proj x24, pca_n8_B1 full x10, pca_n8_B1 50 x10, pca_n8_B1 200 x9, pca_n12_B1 proj x8
+
+LABELS IQP4
+  oracle      - rbf_best         33.08 [ 29.00,  37.16]  higher
+  oracle      - rbf_teacher      32.34 [ 28.47,  36.21]  higher
+  oracle      - rbf_teacher_ext  31.69 [ 28.16,  35.22]  higher
+  rbf_teacher - rbf_best          0.74 [ -1.93,   3.41]  not equivalent
+  q_best      - rbf_best          0.07 [ -4.45,   4.59]  not equivalent
+  q_knee      - rbf_best          1.01 [ -3.03,   5.04]  not equivalent
+  p_best      - rbf_best         -0.52 [ -4.94,   3.89]  not equivalent
+  p_best      - f_best           -1.69 [ -6.10,   2.72]  not equivalent
+  q_knee: projected in 61% of splits; most frequent: pca_n4_B1 proj x13, pca_n4_B2 proj x10, pca_n8_B1 proj x8, pca_n12_B1 proj x5, pca_n4_B1 100 x5
+
