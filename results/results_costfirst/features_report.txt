@@ -1,0 +1,27 @@
+POSITIVE CONTROL ON THE LABELLING FEATURES Z (teacher labels, points)
+
+G41: oracle reproduces the published cells to 1.1e-16; q_best without CZ gates 1%, q_knee 8%
+  oracle    - rbf_best     12.14 [  9.08,  15.20]  datasets as units [  2.71,  21.56]
+  oracle    - rbf_teacher  12.09 [  8.40,  15.77]  datasets as units [  2.19,  21.98]
+  q_best    - rbf_best     11.96 [  8.80,  15.12]  datasets as units [  2.67,  21.25]
+  q_best    - rbf_teacher  11.91 [  7.77,  16.06]  datasets as units [  2.11,  21.71]
+  q_best    - oracle       -0.17 [ -1.48,   1.13]  datasets as units [ -0.83,   0.48]
+  q_best_cz - oracle       -0.17 [ -1.48,   1.13]  datasets as units [ -0.83,   0.48]
+  q_knee    - rbf_best     11.37 [  8.08,  14.66]  datasets as units [  0.88,  21.87]
+  q_knee    - oracle       -0.76 [ -2.42,   0.89]  datasets as units [ -1.87,   0.34]
+  proj      - oracle       -6.28 [ -9.10,  -3.45]  datasets as units [-12.85,   0.30]
+  proj      - rbf_best      5.86 [  2.70,   9.02]  datasets as units [ -1.92,  13.64]
+  share of the oracle's advantage over rbf_best: q_best 99%, q_knee 94%
+
+G81: oracle reproduces the published cells to 1.1e-16; q_best without CZ gates 2%, q_knee 21%
+  oracle    - rbf_best      6.93 [  4.25,   9.62]  datasets as units [ -0.22,  14.08]
+  oracle    - rbf_teacher   6.35 [  3.48,   9.23]  datasets as units [ -0.07,  12.77]
+  q_best    - rbf_best      6.69 [  3.43,   9.96]  datasets as units [  0.28,  13.10]
+  q_best    - rbf_teacher   6.11 [  3.30,   8.93]  datasets as units [  0.41,  11.81]
+  q_best    - oracle       -0.24 [ -2.05,   1.57]  datasets as units [ -1.71,   1.23]
+  q_best_cz - oracle       -0.26 [ -2.04,   1.51]  datasets as units [ -1.72,   1.19]
+  q_knee    - rbf_best      6.58 [  3.41,   9.76]  datasets as units [ -0.46,  13.63]
+  q_knee    - oracle       -0.35 [ -2.55,   1.86]  datasets as units [ -1.42,   0.72]
+  proj      - oracle       -5.72 [ -8.79,  -2.66]  datasets as units [-15.32,   3.88]
+  proj      - rbf_best      1.21 [ -1.79,   4.21]  datasets as units [ -5.25,   7.67]
+  share of the oracle's advantage over rbf_best: q_best 97%, q_knee 95%

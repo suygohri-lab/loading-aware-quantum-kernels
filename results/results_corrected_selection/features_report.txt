@@ -1,0 +1,85 @@
+check, features fitted on all points: 1680 cells, largest difference to the earlier run 1.1e-16
+
+G41, features fitted on all: test values outside [0, pi] 0.01%; mean accuracy oracle 91.4, rbf_same 79.3, rbf_best 79.3, q_best 91.2, q_knee 90.6, proj 85.1, cz 91.4, nocz 77.3
+  without CZ gates: q_best 1%, q_knee 8%
+  oracle   - rbf_best  12.14 [  9.08,  15.20]  datasets as units [  2.71,  21.56]
+  q_best   - rbf_best  11.96 [  8.80,  15.12]  datasets as units [  2.67,  21.25]
+  q_best   - oracle    -0.17 [ -1.48,   1.13]  datasets as units [ -0.83,   0.48]
+  q_knee   - rbf_best  11.37 [  8.08,  14.66]  datasets as units [  0.88,  21.87]
+  q_knee   - oracle    -0.76 [ -2.42,   0.89]  datasets as units [ -1.87,   0.34]
+  proj     - rbf_best   5.86 [  2.70,   9.02]  datasets as units [ -1.92,  13.64]
+  proj     - oracle    -6.28 [ -9.10,  -3.45]  datasets as units [-12.85,   0.30]
+  rbf_same - rbf_best   0.05 [ -3.26,   3.36]  datasets as units [ -0.87,   0.96]
+  rbf_same - oracle   -12.09 [-15.77,  -8.40]  datasets as units [-21.98,  -2.19]
+  exact fidelity kernel, CZ minus no CZ  14.10 [  9.43,  18.76]  datasets as units [  0.01,  28.18]
+  share of the oracle's advantage: q_best 99%, q_knee 94%
+
+G41, features fitted on train: test values outside [0, pi] 0.10%; mean accuracy oracle 81.9, rbf_same 79.3, rbf_best 79.3, q_best 82.0, q_knee 81.8, proj 79.9, cz 81.9, nocz 75.3
+  without CZ gates: q_best 16%, q_knee 28%
+  oracle   - rbf_best   2.64 [ -2.06,   7.35]  datasets as units [ -4.60,   9.88]
+  q_best   - rbf_best   2.74 [ -0.99,   6.46]  datasets as units [ -4.99,  10.46]
+  q_best   - oracle     0.10 [ -2.96,   3.15]  datasets as units [ -3.00,   3.19]
+  q_knee   - rbf_best   2.53 [ -0.78,   5.85]  datasets as units [ -6.52,  11.59]
+  q_knee   - oracle    -0.11 [ -2.68,   2.47]  datasets as units [ -4.65,   4.43]
+  proj     - rbf_best   0.62 [ -2.74,   3.99]  datasets as units [ -7.39,   8.63]
+  proj     - oracle    -2.02 [ -5.99,   1.95]  datasets as units [ -8.83,   4.78]
+  rbf_same - rbf_best   0.08 [ -2.06,   2.21]  datasets as units [ -1.24,   1.39]
+  rbf_same - oracle    -2.57 [ -7.28,   2.14]  datasets as units [-10.12,   4.98]
+  exact fidelity kernel, CZ minus no CZ   6.54 [  2.93,  10.14]  datasets as units [ -4.15,  17.23]
+  share of the oracle's advantage: q_best 104%, q_knee 96%
+
+G81, features fitted on all: test values outside [0, pi] 0.00%; mean accuracy oracle 83.8, rbf_same 77.4, rbf_best 76.8, q_best 83.5, q_knee 83.5, proj 78.0, cz 83.8, nocz 76.0
+  without CZ gates: q_best 2%, q_knee 21%
+  oracle   - rbf_best   6.93 [  4.25,   9.62]  datasets as units [ -0.22,  14.08]
+  q_best   - rbf_best   6.69 [  3.43,   9.96]  datasets as units [  0.28,  13.10]
+  q_best   - oracle    -0.24 [ -2.05,   1.57]  datasets as units [ -1.71,   1.23]
+  q_knee   - rbf_best   6.66 [  3.54,   9.78]  datasets as units [ -0.18,  13.50]
+  q_knee   - oracle    -0.27 [ -2.42,   1.88]  datasets as units [ -1.36,   0.81]
+  proj     - rbf_best   1.21 [ -1.79,   4.21]  datasets as units [ -5.25,   7.67]
+  proj     - oracle    -5.72 [ -8.79,  -2.66]  datasets as units [-15.32,   3.88]
+  rbf_same - rbf_best   0.58 [ -1.76,   2.92]  datasets as units [ -1.94,   3.10]
+  rbf_same - oracle    -6.35 [ -9.23,  -3.48]  datasets as units [-12.77,   0.07]
+  exact fidelity kernel, CZ minus no CZ   7.72 [  4.09,  11.35]  datasets as units [ -2.02,  17.46]
+  share of the oracle's advantage: q_best 97%, q_knee 96%
+
+G81, features fitted on train: test values outside [0, pi] 0.05%; mean accuracy oracle 79.9, rbf_same 77.2, rbf_best 76.8, q_best 79.1, q_knee 78.0, proj 76.3, cz 79.8, nocz 76.1
+  without CZ gates: q_best 25%, q_knee 51%
+  oracle   - rbf_best   3.05 [  0.29,   5.81]  datasets as units [ -1.17,   7.28]
+  q_best   - rbf_best   2.27 [ -0.64,   5.18]  datasets as units [ -1.89,   6.43]
+  q_best   - oracle    -0.78 [ -2.91,   1.35]  datasets as units [ -1.45,  -0.11]
+  q_knee   - rbf_best   1.14 [ -1.75,   4.03]  datasets as units [ -1.59,   3.87]
+  q_knee   - oracle    -1.91 [ -4.44,   0.62]  datasets as units [ -3.44,  -0.38]
+  proj     - rbf_best  -0.51 [ -2.79,   1.77]  datasets as units [ -4.04,   3.01]
+  proj     - oracle    -3.56 [ -6.59,  -0.54]  datasets as units [ -7.95,   0.82]
+  rbf_same - rbf_best   0.41 [ -2.18,   3.01]  datasets as units [ -2.35,   3.18]
+  rbf_same - oracle    -2.64 [ -5.61,   0.34]  datasets as units [ -7.30,   2.03]
+  exact fidelity kernel, CZ minus no CZ   3.78 [  1.08,   6.49]  datasets as units [ -3.60,  11.17]
+  share of the oracle's advantage: q_best 74%, q_knee 37%
+
+IQP4, features fitted on all: test values outside [0, pi] 0.03%; mean accuracy oracle 83.5, rbf_same 51.2, rbf_best 50.4
+  oracle   - rbf_best  33.08 [ 29.00,  37.16]  datasets as units [ 30.02,  36.13]
+  rbf_same - rbf_best   0.74 [ -1.93,   3.41]  datasets as units [ -6.27,   7.74]
+  rbf_same - oracle   -32.34 [-36.21, -28.47]  datasets as units [-37.11, -27.58]
+
+IQP4, features fitted on train: test values outside [0, pi] 0.60%; mean accuracy oracle 52.8, rbf_same 51.8, rbf_best 50.4
+  oracle   - rbf_best   2.34 [ -1.52,   6.20]  datasets as units [ -0.13,   4.81]
+  rbf_same - rbf_best   1.32 [ -2.18,   4.81]  datasets as units [ -4.36,   6.99]
+  rbf_same - oracle    -1.02 [ -4.44,   2.40]  datasets as units [ -6.23,   4.18]
+
+TRAIN minus ALL
+  G41 oracle    -9.49 [-13.39,  -5.59]  datasets as units [-18.08,  -0.91]
+  G41 rbf_same   0.03 [ -2.77,   2.83]  datasets as units [ -1.23,   1.28]
+  G41 q_best    -9.22 [-12.93,  -5.52]  datasets as units [-20.34,   1.89]
+  G41 q_knee    -8.84 [-12.08,  -5.60]  datasets as units [-22.36,   4.68]
+  G41 proj      -5.24 [ -7.76,  -2.72]  datasets as units [-13.57,   3.09]
+  G41 cz        -9.54 [-14.22,  -4.87]  datasets as units [-20.98,   1.89]
+  G41 nocz      -1.99 [ -5.08,   1.11]  datasets as units [ -5.32,   1.34]
+  G81 oracle    -3.88 [ -6.62,  -1.14]  datasets as units [ -7.67,  -0.09]
+  G81 rbf_same  -0.17 [ -2.11,   1.77]  datasets as units [ -0.52,   0.19]
+  G81 q_best    -4.42 [ -7.31,  -1.53]  datasets as units [ -6.90,  -1.95]
+  G81 q_knee    -5.52 [ -8.01,  -3.02]  datasets as units [ -9.99,  -1.04]
+  G81 proj      -1.72 [ -4.34,   0.90]  datasets as units [ -5.65,   2.21]
+  G81 cz        -3.92 [ -6.62,  -1.23]  datasets as units [ -7.73,  -0.12]
+  G81 nocz       0.02 [ -2.54,   2.57]  datasets as units [ -1.82,   1.85]
+  IQP4 oracle   -30.74 [-34.30, -27.17]  datasets as units [-33.46, -28.01]
+  IQP4 rbf_same   0.58 [ -2.69,   3.85]  datasets as units [ -1.84,   3.00]

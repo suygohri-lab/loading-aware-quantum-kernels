@@ -1,0 +1,105 @@
+520 dataset-splits, 4320 rows; datasets as units, 95% t intervals
+Check: fixed design and RBF with saved C against saved scores: largest difference 1.4e-14, 1.4e-14; share different 0.00%, 0.00%
+A. REPAIR, 1000 shots
+  clip: CZ gain, own estimators                                    -0.58 [  -1.55,   0.39]  >0 on 9 of 26
+  clip: CZ gain, both pairs                                         1.18 [   0.66,   1.70]  >0 on 21 of 26
+  clip: no CZ, point by point minus pairs                           1.76 [   0.71,   2.81]  >0 on 18 of 26
+  none: CZ gain, own estimators                                     0.18 [  -0.44,   0.80]  >0 on 12 of 26
+  none: CZ gain, both pairs                                         0.91 [   0.49,   1.32]  >0 on 23 of 26
+  none: no CZ, point by point minus pairs                           0.73 [   0.02,   1.44]  >0 on 16 of 26
+  shift: CZ gain, own estimators                                    0.31 [  -0.21,   0.83]  >0 on 17 of 26
+  shift: CZ gain, both pairs                                        0.93 [   0.50,   1.36]  >0 on 24 of 26
+  shift: no CZ, point by point minus pairs                          0.63 [  -0.03,   1.28]  >0 on 14 of 26
+  clip_unit: CZ gain, own estimators                               -0.47 [  -1.39,   0.45]  >0 on 10 of 26
+  clip_unit: CZ gain, both pairs                                    1.14 [   0.58,   1.70]  >0 on 20 of 26
+  clip_unit: no CZ, point by point minus pairs                      1.61 [   0.64,   2.58]  >0 on 18 of 26
+  clip_both: CZ gain, own estimators                                0.43 [  -0.14,   1.00]  >0 on 16 of 26
+  clip_both: CZ gain, both pairs                                    0.91 [   0.44,   1.37]  >0 on 22 of 26
+  clip_both: no CZ, point by point minus pairs                      0.47 [  -0.29,   1.24]  >0 on 14 of 26
+  none minus clip, cz_pair (accuracy 79.75)                         0.97 [   0.39,   1.54]  >0 on 20 of 26
+  none minus clip, no_point (accuracy 79.57)                        0.21 [  -0.07,   0.49]  >0 on 15 of 26
+  none minus clip, no_pair (accuracy 78.85)                         1.24 [   0.76,   1.73]  >0 on 23 of 26
+  shift minus clip, cz_pair (accuracy 79.89)                        1.10 [   0.19,   2.02]  >0 on 24 of 26
+  shift minus clip, no_point (accuracy 79.58)                       0.22 [  -0.06,   0.49]  >0 on 17 of 26
+  shift minus clip, no_pair (accuracy 78.96)                        1.35 [   0.52,   2.18]  >0 on 24 of 26
+  clip_unit minus clip, cz_pair (accuracy 78.86)                    0.08 [  -0.09,   0.24]  >0 on 12 of 26
+  clip_unit minus clip, no_point (accuracy 79.33)                  -0.03 [  -0.11,   0.04]  >0 on 12 of 26
+  clip_unit minus clip, no_pair (accuracy 77.72)                    0.12 [  -0.03,   0.27]  >0 on 14 of 26
+  clip_both minus clip, cz_pair (accuracy 79.99)                    1.20 [   0.65,   1.75]  >0 on 24 of 26
+  clip_both minus clip, no_point (accuracy 79.55)                   0.19 [   0.00,   0.38]  >0 on 16 of 26
+  clip_both minus clip, no_pair (accuracy 79.08)                    1.48 [   1.02,   1.94]  >0 on 24 of 26
+A. REPAIR, 10000 shots
+  clip: CZ gain, own estimators                                    -0.10 [  -0.75,   0.56]  >0 on 9 of 26
+  clip: CZ gain, both pairs                                         1.11 [   0.61,   1.62]  >0 on 22 of 26
+  clip: no CZ, point by point minus pairs                           1.21 [   0.58,   1.85]  >0 on 20 of 26
+  none: CZ gain, own estimators                                     0.33 [  -0.11,   0.78]  >0 on 18 of 26
+  none: CZ gain, both pairs                                         0.77 [   0.24,   1.30]  >0 on 22 of 26
+  none: no CZ, point by point minus pairs                           0.44 [  -0.08,   0.95]  >0 on 17 of 26
+  shift: CZ gain, own estimators                                    0.20 [  -0.09,   0.50]  >0 on 18 of 26
+  shift: CZ gain, both pairs                                        0.71 [   0.31,   1.11]  >0 on 21 of 26
+  shift: no CZ, point by point minus pairs                          0.50 [   0.11,   0.90]  >0 on 18 of 26
+  clip_unit: CZ gain, own estimators                               -0.09 [  -0.74,   0.56]  >0 on 10 of 26
+  clip_unit: CZ gain, both pairs                                    1.19 [   0.66,   1.71]  >0 on 23 of 26
+  clip_unit: no CZ, point by point minus pairs                      1.28 [   0.62,   1.94]  >0 on 22 of 26
+  clip_both: CZ gain, own estimators                                0.32 [  -0.15,   0.80]  >0 on 18 of 26
+  clip_both: CZ gain, both pairs                                    0.90 [   0.44,   1.36]  >0 on 24 of 26
+  clip_both: no CZ, point by point minus pairs                      0.58 [   0.06,   1.09]  >0 on 17 of 26
+  none minus clip, cz_pair (accuracy 81.16)                         0.43 [   0.16,   0.71]  >0 on 21 of 26
+  none minus clip, no_point (accuracy 80.82)                        0.00 [  -0.09,   0.09]  >0 on 13 of 26
+  none minus clip, no_pair (accuracy 80.39)                         0.78 [   0.38,   1.17]  >0 on 22 of 26
+  shift minus clip, cz_pair (accuracy 81.06)                        0.33 [  -0.26,   0.93]  >0 on 20 of 26
+  shift minus clip, no_point (accuracy 80.86)                       0.03 [  -0.14,   0.20]  >0 on 16 of 26
+  shift minus clip, no_pair (accuracy 80.35)                        0.74 [   0.17,   1.31]  >0 on 20 of 26
+  clip_unit minus clip, cz_pair (accuracy 80.79)                    0.06 [   0.00,   0.12]  >0 on 13 of 26
+  clip_unit minus clip, no_point (accuracy 80.88)                   0.06 [   0.00,   0.11]  >0 on 16 of 26
+  clip_unit minus clip, no_pair (accuracy 79.60)                   -0.01 [  -0.07,   0.05]  >0 on 13 of 26
+  clip_both minus clip, cz_pair (accuracy 81.25)                    0.53 [   0.23,   0.82]  >0 on 22 of 26
+  clip_both minus clip, no_point (accuracy 80.93)                   0.11 [   0.02,   0.19]  >0 on 17 of 26
+  clip_both minus clip, no_pair (accuracy 80.35)                    0.74 [   0.38,   1.11]  >0 on 22 of 26
+B. CLASS WEIGHTS; imbalanced: climate_crashes 0.91, kc1 0.85, ozone_8hr 0.94, pc4 0.88
+  all 26, no weights: exact CZ gain, all designs                    0.81 [   0.41,   1.21]  >0 on 22 of 26
+  all 26, no weights: fixed minus best entangling                   0.14 [  -0.52,   0.79]  >0 on 13 of 26
+  all 26, no weights: fixed minus RBF                              -1.11 [  -1.88,  -0.34]  >0 on 7 of 26
+  all 26, weights: exact CZ gain, all designs                       0.78 [   0.37,   1.18]  >0 on 23 of 26
+  all 26, weights: fixed minus best entangling                     -0.36 [  -0.96,   0.24]  >0 on 11 of 26
+  all 26, weights: fixed minus RBF                                 -1.13 [  -1.92,  -0.34]  >0 on 6 of 26
+  all 26: weights minus none, best entangling                       3.20 [   0.65,   5.75]  >0 on 14 of 26
+  all 26: weights minus none, fixed                                 2.71 [   0.16,   5.26]  >0 on 14 of 26
+  all 26: weights minus none, rbf                                   2.72 [   0.23,   5.22]  >0 on 16 of 26
+  imbalanced, no weights: exact CZ gain, all designs                1.54 [  -1.47,   4.55]  >0 on 3 of 4
+  imbalanced, no weights: fixed minus best entangling               1.09 [  -3.84,   6.03]  >0 on 3 of 4
+  imbalanced, no weights: fixed minus RBF                          -2.29 [  -8.22,   3.64]  >0 on 1 of 4
+  imbalanced, weights: exact CZ gain, all designs                   1.67 [  -1.02,   4.35]  >0 on 3 of 4
+  imbalanced, weights: fixed minus best entangling                  1.05 [  -1.67,   3.77]  >0 on 3 of 4
+  imbalanced, weights: fixed minus RBF                             -1.18 [  -4.99,   2.63]  >0 on 1 of 4
+  imbalanced: weights minus none, best entangling                  16.50 [   8.68,  24.31]  >0 on 4 of 4
+  imbalanced: weights minus none, fixed                            16.46 [   8.06,  24.85]  >0 on 4 of 4
+  imbalanced: weights minus none, rbf                              15.35 [   3.21,  27.48]  >0 on 4 of 4
+  others, no weights: exact CZ gain, all designs                    0.67 [   0.35,   1.00]  >0 on 19 of 22
+  others, no weights: fixed minus best entangling                  -0.04 [  -0.60,   0.52]  >0 on 10 of 22
+  others, no weights: fixed minus RBF                              -0.90 [  -1.53,  -0.27]  >0 on 6 of 22
+  others, weights: exact CZ gain, all designs                       0.62 [   0.27,   0.96]  >0 on 20 of 22
+  others, weights: fixed minus best entangling                     -0.61 [  -1.20,  -0.03]  >0 on 8 of 22
+  others, weights: fixed minus RBF                                 -1.12 [  -1.98,  -0.26]  >0 on 5 of 22
+  others: weights minus none, best entangling                       0.78 [  -0.12,   1.68]  >0 on 10 of 22
+  others: weights minus none, fixed                                 0.21 [  -0.21,   0.63]  >0 on 10 of 22
+  others: weights minus none, rbf                                   0.43 [  -0.06,   0.92]  >0 on 12 of 22
+   per imbalanced dataset: fixed, best entangling, RBF without and with weights
+   climate_crashes   55.3   55.2   56.0   78.9   77.3   80.3
+   kc1               57.2   57.1   56.6   73.2   72.0   74.1
+   ozone_8hr         61.8   56.2   69.6   77.4   74.6   75.6
+   pc4               67.8   69.3   69.1   78.5   79.9   82.6
+C. EXACT KERNELS
+  gain, each at its own bandwidth (C tuned here)                    0.81 [   0.41,   1.21]  >0 on 22 of 26
+  gain, both at the bandwidth selected without CZ                   0.48 [   0.22,   0.73]  >0 on 22 of 26
+  gain, both at the bandwidth selected with CZ                      1.34 [   0.90,   1.78]  >0 on 25 of 26
+  without CZ: bandwidth selected with CZ minus own                 -0.53 [  -0.73,  -0.34]  >0 on 3 of 26
+  kta: 0.292 with, 0.287 without, own bandwidths                  0.0050 [ 0.0017, 0.0083]  >0 on 18 of 26
+  kta: same bandwidth (selected without CZ)                       0.0007 [-0.0037, 0.0051]  >0 on 14 of 26
+  rank correlation of the gain with this difference: 0.25 [-0.15, 0.57]
+  effdim: 15.448 with, 11.446 without, own bandwidths             4.0019 [-1.2358, 9.2395]  >0 on 23 of 26
+  effdim: same bandwidth (selected without CZ)                    1.6295 [-0.8386, 4.0976]  >0 on 6 of 26
+  rank correlation of the gain with this difference: 0.14 [-0.35, 0.60]
+  rbf: 0.919 with, 0.913 without, own bandwidths                  0.0061 [-0.0041, 0.0164]  >0 on 16 of 26
+  rbf: same bandwidth (selected without CZ)                       0.0118 [ 0.0052, 0.0185]  >0 on 21 of 26
+  rank correlation of the gain with this difference: 0.36 [-0.05, 0.66]

@@ -1,0 +1,38 @@
+(4320, 191) missing 0 duplicates 0 splits [20]
+all                               scaled - point: extra loss at 1000 shots  2.49 [ 1.36, 3.62] 19/26
+all                               pair - sized: extra loss at 1000 shots  2.32 [ 1.38, 3.26] 21/26
+all                               fresh - point: extra loss at 1000 shots  3.41 [ 2.38, 4.44] 24/26
+all                               indep - scaled: extra loss at 1000 shots  3.09 [ 2.25, 3.93] 25/26
+without the 4 pilot datasets      scaled - point: extra loss at 1000 shots  2.49 [ 1.16, 3.82] 15/22
+without the 4 pilot datasets      pair - sized: extra loss at 1000 shots  2.19 [ 1.11, 3.27] 17/22
+without the 4 pilot datasets      fresh - point: extra loss at 1000 shots  3.28 [ 2.08, 4.48] 20/22
+without the 4 pilot datasets      indep - scaled: extra loss at 1000 shots  2.82 [ 2.00, 3.65] 21/22
+without pilot and wine, digits17  scaled - point: extra loss at 1000 shots  2.82 [ 1.44, 4.20] 15/20
+without pilot and wine, digits17  pair - sized: extra loss at 1000 shots  2.47 [ 1.36, 3.58] 17/20
+without pilot and wine, digits17  fresh - point: extra loss at 1000 shots  3.21 [ 1.89, 4.54] 18/20
+without pilot and wine, digits17  indep - scaled: extra loss at 1000 shots  2.64 [ 1.78, 3.51] 19/20
+without ozone                     scaled - point: extra loss at 1000 shots  2.70 [ 1.61, 3.79] 19/25
+without ozone                     pair - sized: extra loss at 1000 shots  2.47 [ 1.54, 3.40] 21/25
+without ozone                     fresh - point: extra loss at 1000 shots  3.60 [ 2.60, 4.60] 24/25
+without ozone                     indep - scaled: extra loss at 1000 shots  3.23 [ 2.42, 4.05] 25/25
+pca                               scaled - point: extra loss at 1000 shots  3.26 [ 1.84, 4.68] 21/26
+pca                               pair - sized: extra loss at 1000 shots  2.93 [ 1.81, 4.05] 21/26
+pca                               fresh - point: extra loss at 1000 shots  4.05 [ 2.81, 5.29] 24/26
+pca                               indep - scaled: extra loss at 1000 shots  3.03 [ 2.17, 3.89] 26/26
+pls                               scaled - point: extra loss at 1000 shots  1.72 [ 0.81, 2.64] 17/26
+pls                               pair - sized: extra loss at 1000 shots  1.70 [ 0.85, 2.56] 19/26
+pls                               fresh - point: extra loss at 1000 shots  2.77 [ 1.81, 3.73] 22/26
+pls                               indep - scaled: extra loss at 1000 shots  3.15 [ 2.15, 4.16] 25/26
+draw 0 scaled - point  2.42 [ 1.29, 3.55] 20/26
+draw 0 pair - sized  2.33 [ 1.33, 3.33] 21/26
+draw 0 fresh - point  3.50 [ 2.49, 4.50] 24/26
+draw 0 indep - scaled  3.11 [ 2.26, 3.95] 25/26
+draw 1 scaled - point  2.45 [ 1.30, 3.60] 20/26
+draw 1 pair - sized  2.29 [ 1.44, 3.14] 21/26
+draw 1 fresh - point  3.32 [ 2.22, 4.42] 24/26
+draw 1 indep - scaled  3.03 [ 2.17, 3.89] 25/26
+draw 2 scaled - point  2.61 [ 1.44, 3.77] 20/26
+draw 2 pair - sized  2.33 [ 1.30, 3.36] 19/26
+draw 2 fresh - point  3.41 [ 2.36, 4.47] 23/26
+draw 2 indep - scaled  3.14 [ 2.31, 3.97] 25/26
+centred prediction error at 1000 shots: sized/pair 0.979 ; centred training error sized/pair {'min': 0.702, 'mean': 0.965, 'max': 1.002}

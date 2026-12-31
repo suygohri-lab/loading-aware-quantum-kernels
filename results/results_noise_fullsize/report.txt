@@ -1,0 +1,28 @@
+FIXED DESIGN UNDER DEVICE NOISE MODELS AT FULL TRAINING SIZE (144 to 450 points), 14 datasets x 20 splits
+largest difference between the noise-free cells and the search: 1.1e-16
+readout error of the first 12 qubits (mean of both directions, %): FakeFez 1.1 1.2 0.5 1.6 0.1 0.8 0.7 2.1 0.4 0.7 0.3 1.0; FakeSherbrooke 1.1 2.4 2.1 1.2 2.1 6.1 25.7 5.0 8.8 16.1 2.7 1.2; FakeCusco 50.0 3.1 0.7 1.5 1.0 1.1 7.0 21.2 2.7 2.7 0.9 1.5
+points of balanced accuracy: loss against the noise-free design | difference to the noise-free searched RBF kernel
+    1000 shots, none            85.1   -1.44 [ -2.33,  -0.54]  datasets as units [ -2.05,  -0.82] |  -2.12 [ -3.45,  -0.78]  datasets as units [ -2.75,  -1.49]
+    1000 shots, FakeFez         85.2   -1.32 [ -2.30,  -0.33]  datasets as units [ -2.16,  -0.47] |  -2.00 [ -3.35,  -0.65]  datasets as units [ -2.97,  -1.02]
+    1000 shots, FakeSherbrooke  85.0   -1.59 [ -2.45,  -0.73]  datasets as units [ -2.40,  -0.78] |  -2.27 [ -3.85,  -0.69]  datasets as units [ -3.14,  -1.40]
+    1000 shots, FakeCusco       75.8  -10.73 [-12.04,  -9.42]  datasets as units [-16.72,  -4.74] | -11.41 [-12.93,  -9.89]  datasets as units [-17.17,  -5.65]
+   10000 shots, none            86.3   -0.24 [ -0.79,   0.30]  datasets as units [ -0.56,   0.08] |  -0.92 [ -2.03,   0.19]  datasets as units [ -1.55,  -0.30]
+   10000 shots, FakeFez         86.2   -0.32 [ -0.84,   0.19]  datasets as units [ -0.60,  -0.05] |  -1.01 [ -2.34,   0.33]  datasets as units [ -1.64,  -0.37]
+   10000 shots, FakeSherbrooke  86.4   -0.14 [ -0.74,   0.45]  datasets as units [ -0.48,   0.20] |  -0.82 [ -2.04,   0.40]  datasets as units [ -1.41,  -0.24]
+   10000 shots, FakeCusco       78.2   -8.39 [ -9.80,  -6.98]  datasets as units [-13.73,  -3.05] |  -9.07 [-10.90,  -7.25]  datasets as units [-14.21,  -3.94]
+
+loss by dataset, 1000 shots: FakeFez, FakeSherbrooke, FakeCusco
+  pima             -1.5   -1.2   -7.6
+  ilpd              1.2   -0.7   -2.7
+  wine             -2.6   -2.6  -35.2
+  breast_cancer    -0.7   -0.3  -21.0
+  ionosphere       -0.3   -0.3   -1.4
+  sonar            -0.7   -1.6   -3.3
+  spambase         -3.0   -3.4   -7.8
+  digits17         -3.0   -4.4  -28.2
+  digits38         -0.6   -0.4  -12.7
+  digits49          0.1   -0.1  -10.3
+  pneumonia        -2.3   -2.0   -6.3
+  breast_us        -0.2   -1.6   -3.3
+  ecg200           -4.0   -3.4   -8.7
+  forda            -0.7   -0.3   -1.7

@@ -1,0 +1,71 @@
+
+=== Analysis A: 4320 rows, 26 datasets, 216 design-dataset pairs, splits 20; max |recomputed-saved| 3.6e+00
+-- all
+  CZ minus no CZ, exact:   0.86 [  0.46,  1.27] positive on 23 of 26
+  CZ minus no CZ, 1000:  -0.58 [ -1.55,  0.39] positive on 9 of 26
+  CZ minus no CZ, 10000:  -0.10 [ -0.75,  0.56] positive on 9 of 26
+  CZ minus no CZ, 100000:   0.31 [ -0.19,  0.81] positive on 15 of 26
+  cz loss to exact at 1000:  -3.12 [ -4.32, -1.92] positive on 2 of 26
+  no loss to exact at 1000:  -1.68 [ -2.19, -1.17] positive on 2 of 26
+  cz loss to exact at 10000:  -1.18 [ -1.80, -0.56] positive on 4 of 26
+  no loss to exact at 10000:  -0.22 [ -0.41, -0.03] positive on 5 of 26
+  cz loss to exact at 100000:  -0.51 [ -0.88, -0.13] positive on 5 of 26
+  no loss to exact at 100000:   0.05 [ -0.07,  0.17] positive on 14 of 26
+-- best design only
+  CZ minus no CZ, exact:   0.64 [ -0.00,  1.28] positive on 15 of 26
+  CZ minus no CZ, 1000:  -0.35 [ -2.06,  1.35] positive on 8 of 26
+  CZ minus no CZ, 10000:  -0.27 [ -1.59,  1.05] positive on 11 of 26
+  CZ minus no CZ, 100000:  -0.11 [ -1.04,  0.82] positive on 10 of 26
+-- without ozone
+  CZ minus no CZ, exact:   0.72 [  0.43,  1.01] positive on 22 of 25
+  CZ minus no CZ, 1000:  -0.73 [ -1.68,  0.23] positive on 8 of 25
+  CZ minus no CZ, 10000:  -0.24 [ -0.85,  0.38] positive on 8 of 25
+  CZ minus no CZ, 100000:   0.18 [ -0.27,  0.63] positive on 14 of 25
+-- 4 qubits
+  CZ minus no CZ, exact:   0.92 [  0.58,  1.27] positive on 22 of 26
+  CZ minus no CZ, 1000:  -0.77 [ -1.86,  0.32] positive on 9 of 26
+  CZ minus no CZ, 10000:  -0.27 [ -1.08,  0.53] positive on 11 of 26
+  CZ minus no CZ, 100000:   0.25 [ -0.36,  0.86] positive on 14 of 26
+-- 8 qubits
+  CZ minus no CZ, exact:   1.12 [  0.50,  1.75] positive on 21 of 23
+  CZ minus no CZ, 1000:  -0.76 [ -1.64,  0.12] positive on 8 of 23
+  CZ minus no CZ, 10000:   0.04 [ -0.63,  0.71] positive on 13 of 23
+  CZ minus no CZ, 100000:   0.49 [ -0.14,  1.12] positive on 13 of 23
+-- 12 qubits
+  CZ minus no CZ, exact:   0.45 [ -0.28,  1.17] positive on 12 of 19
+  CZ minus no CZ, 1000:  -0.12 [ -1.36,  1.11] positive on 8 of 19
+  CZ minus no CZ, 10000:  -0.07 [ -1.21,  1.06] positive on 7 of 19
+  CZ minus no CZ, 100000:   0.24 [ -0.41,  0.90] positive on 10 of 19
+
+=== Analysis B: 520 rows, 26 datasets, 133 design-dataset pairs, splits 20; max |recomputed-saved| 1.4e-14
+-- all
+  CZ minus no CZ, exact:   0.56 [  0.04,  1.09] positive on 15 of 26
+  CZ minus no CZ, 1000:  -0.84 [ -1.85,  0.16] positive on 5 of 26
+  CZ minus no CZ, 10000:  -0.14 [ -1.10,  0.83] positive on 10 of 26
+  CZ minus no CZ, 100000:  -0.13 [ -0.84,  0.57] positive on 11 of 26
+  cz loss to exact at 1000:  -2.37 [ -3.65, -1.09] positive on 3 of 26
+  no loss to exact at 1000:  -0.96 [ -1.62, -0.30] positive on 2 of 26
+  cz loss to exact at 10000:  -0.98 [ -1.79, -0.17] positive on 3 of 26
+  no loss to exact at 10000:  -0.28 [ -0.72,  0.17] positive on 9 of 26
+  cz loss to exact at 100000:  -0.41 [ -0.77, -0.06] positive on 10 of 26
+  no loss to exact at 100000:   0.28 [ -0.11,  0.68] positive on 14 of 26
+-- without ozone
+  CZ minus no CZ, exact:   0.43 [ -0.03,  0.89] positive on 14 of 25
+  CZ minus no CZ, 1000:  -1.08 [ -2.00, -0.16] positive on 4 of 25
+  CZ minus no CZ, 10000:  -0.46 [ -1.18,  0.26] positive on 9 of 25
+  CZ minus no CZ, 100000:  -0.31 [ -0.94,  0.31] positive on 10 of 25
+-- 4 qubits
+  CZ minus no CZ, exact:   0.07 [ -1.13,  1.27] positive on 12 of 24
+  CZ minus no CZ, 1000:  -0.99 [ -2.84,  0.87] positive on 7 of 24
+  CZ minus no CZ, 10000:  -0.61 [ -2.46,  1.23] positive on 12 of 24
+  CZ minus no CZ, 100000:  -0.50 [ -1.78,  0.77] positive on 13 of 24
+-- 8 qubits
+  CZ minus no CZ, exact:   0.89 [  0.08,  1.70] positive on 16 of 22
+  CZ minus no CZ, 1000:  -0.09 [ -1.98,  1.81] positive on 8 of 22
+  CZ minus no CZ, 10000:   0.71 [ -0.43,  1.84] positive on 12 of 22
+  CZ minus no CZ, 100000:   0.41 [ -1.03,  1.85] positive on 11 of 22
+-- 12 qubits
+  CZ minus no CZ, exact:   0.23 [ -1.23,  1.69] positive on 6 of 18
+  CZ minus no CZ, 1000:  -1.45 [ -3.20,  0.30] positive on 6 of 18
+  CZ minus no CZ, 10000:   0.46 [ -2.13,  3.04] positive on 6 of 18
+  CZ minus no CZ, 100000:  -0.47 [ -1.62,  0.67] positive on 5 of 18

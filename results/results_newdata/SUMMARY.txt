@@ -1,0 +1,38 @@
+FIXED DESIGN ON NEW DATASETS: 12 of 12 datasets, 20 to 20 splits each
+not available: none
+
+ACCURACY (points of balanced accuracy, 95% intervals over splits, then with datasets as units)
+  fixed   - exact     -0.22 [ -1.65,   1.21]  datasets as units [ -1.43,   0.99]
+  fixed   - rbf       -1.30 [ -2.82,   0.22]  datasets as units [ -2.51,  -0.09]
+  fixed   - default    6.65 [  4.37,   8.92]  datasets as units [  2.83,  10.47]
+  fixed   - fixed_cz  -0.56 [ -2.43,   1.31]  datasets as units [ -1.26,   0.14]
+  fixed   - knee      -0.79 [ -2.50,   0.92]  datasets as units [ -2.23,   0.65]
+  fixed   - rbf_all   -0.36 [ -1.71,   0.98]  datasets as units [ -1.74,   1.01]
+  exact   - rbf       -1.08 [ -2.68,   0.52]  datasets as units [ -2.99,   0.83]
+  knee    - rbf       -0.51 [ -2.36,   1.35]  datasets as units [ -1.37,   0.35]
+
+SAVING (all gates): exact / fixed 187.1 [166.7, 209.9]  datasets as units [119.7, 292.3]
+   exact / knee 111.5 [82.1, 151.5]  datasets as units [56.9, 218.7]
+   exact / fixed with CZ 152.6 [136.0, 171.3]  datasets as units [97.5, 238.9]
+knee: no CZ gates 73%, projected 88%, one block 86%
+
+PER DATASET: accuracy fixed, best exact, searched RBF, default; fixed - exact; fixed - RBF
+  climate_crashes   55.3  55.5  57.2  52.7;  -0.2 [ -8.1,   7.7];  -1.9 [-11.1,   7.3]
+  ecg_fivedays     100.0  99.8  99.7  92.8;   0.2 [ -0.3,   0.7];   0.3 [ -0.3,   0.9]
+  gunpoint          97.8  97.0  97.5  87.0;   0.8 [ -2.1,   3.6];   0.2 [ -2.6,   3.1]
+  italy_power       97.0  96.7  96.9  95.9;   0.3 [ -0.5,   1.1];   0.1 [ -0.8,   1.0]
+  kc1               57.2  58.6  58.6  55.7;  -1.4 [-10.2,   7.5];  -1.4 [ -7.6,   4.8]
+  madelon           64.0  66.1  67.7  66.8;  -2.1 [ -7.0,   2.8];  -3.7 [ -8.8,   1.4]
+  ozone_8hr         61.8  57.0  67.1  55.0;   4.9 [ -5.0,  14.7];  -5.3 [-16.3,   5.7]
+  pc4               67.8  69.7  70.2  58.9;  -1.9 [-10.1,   6.2];  -2.4 [-10.6,   5.8]
+  qsar_biodeg       83.8  83.5  83.0  77.2;   0.3 [ -3.2,   3.7];   0.8 [ -3.7,   5.3]
+  segment           86.4  88.3  88.9  79.8;  -1.9 [ -4.3,   0.5];  -2.5 [ -5.3,   0.2]
+  two_lead_ecg      99.2  99.4  99.4  89.8;  -0.2 [ -1.0,   0.6];  -0.2 [ -0.7,   0.3]
+  vehicle           79.9  81.3  79.6  58.9;  -1.4 [ -5.5,   2.7];   0.4 [ -3.8,   4.5]
+
+WIDTH OF THE PROJECTED KERNEL, fixed design (minus published width; minus searched RBF)
+  largest difference between factor 1 and the search cells: 0.0e+00
+  beta x 0.25:  -0.60 [ -2.27,   1.07]  datasets as units [ -1.12,  -0.08];  -1.90 [ -3.35,  -0.45]  datasets as units [ -3.29,  -0.51]
+  beta x 0.5 :   0.13 [ -1.55,   1.80]  datasets as units [ -0.80,   1.06];  -1.17 [ -2.69,   0.35]  datasets as units [ -2.59,   0.25]
+  beta x 2.0 :   0.44 [ -0.92,   1.79]  datasets as units [ -0.53,   1.41];  -0.86 [ -2.52,   0.79]  datasets as units [ -1.92,   0.19]
+  beta x 4.0 :   0.41 [ -1.01,   1.82]  datasets as units [ -0.94,   1.75];  -0.89 [ -2.68,   0.89]  datasets as units [ -2.13,   0.34]

@@ -1,0 +1,9 @@
+
+natural: skipped 0 of 40; kernels {'full': 22, 'proj': 14, '100': 2, '50': 1, '200': 1}
+  FakeFez         ideal 92.9 shots 89.8 device 91.3 (40); device-ideal   -1.6 [  -6.6,    3.4]; shots-ideal   -3.1 [ -10.6,    4.4]; ideal-RBF   -1.1 [  -6.8,    4.7]; device-RBF   -2.7 [ -10.0,    4.7]; same design as before in 13, largest difference there 0.000 device, 1.1e-16 ideal
+  FakeSherbrooke  ideal 92.9 shots 89.8 device 90.8 (40); device-ideal   -2.1 [  -9.3,    5.1]; shots-ideal   -3.1 [ -10.6,    4.4]; ideal-RBF   -1.1 [  -6.8,    4.7]; device-RBF   -3.2 [ -12.8,    6.5]; same design as before in 13, largest difference there 0.000 device, 1.1e-16 ideal
+  FakeCusco       ideal 92.9 shots 89.8 device 64.7 (40); device-ideal  -28.2 [ -39.0,  -17.3]; shots-ideal   -3.1 [ -10.6,    4.4]; ideal-RBF   -1.1 [  -6.8,    4.7]; device-RBF  -29.3 [ -42.3,  -16.2]; same design as before in 13, largest difference there 0.000 device, 1.1e-16 ideal
+
+control: skipped 22 of 40; kernels {'proj': 18, '50': 14, '100': 5, '200': 2, 'full': 1}
+  FakeFez         ideal 76.4 shots 71.8 device 74.4 (18); device-ideal   -2.0 [ -13.4,    9.4]; shots-ideal   -4.6 [ -14.2,    5.0]; ideal-RBF    5.2 [  -6.7,   17.2]; device-RBF    3.2 [ -15.0,   21.5]; same design as before in 15, largest difference there 0.000 device, 0.0e+00 ideal
+  FakeSherbrooke  ideal 76.4 shots 71.8 device 73.3 (18); device-ideal   -3.1 [ -17.4,   11.2]; shots-ideal   -4.6 [ -14.2,    5.0]; ideal-RBF    5.2 [  -6.7,   17.2]; device-RBF    2.1 [ -18.0,   22.2]; same design as before in 15, largest difference there 0.000 device, 0.0e+00 ideal

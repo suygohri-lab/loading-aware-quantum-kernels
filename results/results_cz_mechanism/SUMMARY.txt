@@ -1,0 +1,137 @@
+WHY DOES THE CZ GAIN DISAPPEAR AT FINITE SHOTS?  Exploratory check, planned after the main results were known.
+520 of 520 dataset-splits done; 26 datasets, 216 pairs of designs, 4320 rows
+Check: 8634 of 8640 exact scores equal the saved ones; largest difference 4.17 points (paper: all but 9 of 8640)
+Differences are with CZ minus without CZ, with 95% t intervals over datasets.
+
+A. ACCURACY (balanced, points): with CZ, without CZ
+  exact kernels (paper: 0.9)                        81.90     81.04  diff     0.86 [    0.45,    1.26]  >0 on 23 of 26
+  1000 shots, as in the paper (-0.7)                78.79     79.51  diff    -0.72 [   -1.63,    0.18]  >0 on 8 of 26
+  10000 shots, as in the paper (-0.2)               80.66     80.85  diff    -0.19 [   -0.81,    0.43]  >0 on 9 of 26
+  100000 shots, as in the paper (0.4)               81.43     81.08  diff     0.35 [   -0.12,    0.81]  >0 on 16 of 26
+  1000 shots, SAME estimator (pairs)                78.79     77.56  diff     1.23 [    0.79,    1.67]  >0 on 25 of 26
+  10000 shots, SAME estimator (pairs)               80.66     79.57  diff     1.09 [    0.68,    1.49]  >0 on 23 of 26
+  100000 shots, SAME estimator (pairs)              81.43     80.65  diff     0.78 [    0.43,    1.12]  >0 on 23 of 26
+
+B. WHERE THE EXTRA LOSS COMES FROM (points lost against the exact kernel)
+  1000: total, cz_pair - no_point                    3.11      1.53  diff     1.58 [    0.68,    2.48]  >0 on 20 of 26
+  1000: circuit part, cz_pair - no_pair              3.11      3.48  diff    -0.37 [   -0.80,    0.05]  >0 on 8 of 26
+  1000: estimator part, no_pair - no_point           3.48      1.53  diff     1.95 [    0.98,    2.93]  >0 on 20 of 26
+  10000: total, cz_pair - no_point                   1.24      0.19  diff     1.05 [    0.53,    1.58]  >0 on 21 of 26
+  10000: circuit part, cz_pair - no_pair             1.24      1.47  diff    -0.23 [   -0.56,    0.11]  >0 on 8 of 26
+  10000: estimator part, no_pair - no_point          1.47      0.19  diff     1.28 [    0.67,    1.89]  >0 on 21 of 26
+  100000: total, cz_pair - no_point                  0.47     -0.04  diff     0.51 [    0.16,    0.87]  >0 on 21 of 26
+  100000: circuit part, cz_pair - no_pair            0.47      0.39  diff     0.08 [   -0.15,    0.31]  >0 on 10 of 26
+  100000: estimator part, no_pair - no_point         0.39     -0.04  diff     0.43 [   -0.01,    0.87]  >0 on 20 of 26
+
+C. EXACT KERNELS, each at its own tuned bandwidth: with CZ, without CZ
+  mean kernel value (off diagonal)                  0.635     0.713  diff   -0.079 [  -0.101,  -0.057]  >0 on 1 of 26
+  SD of kernel values                               0.156     0.132  diff    0.024 [   0.016,   0.033]  >0 on 23 of 26
+  centred effective dimension                      15.448    11.446  diff    4.002 [  -1.236,   9.240]  >0 on 23 of 26
+  centred kernel-target alignment                   0.292     0.287  diff    0.005 [   0.002,   0.008]  >0 on 18 of 26
+  share of the largest eigenvalue                   0.297     0.310  diff   -0.013 [  -0.019,  -0.007]  >0 on 5 of 26
+  share of the 5 largest                            0.667     0.709  diff   -0.041 [  -0.055,  -0.028]  >0 on 1 of 26
+  share of the 20 largest                           0.880     0.913  diff   -0.033 [  -0.052,  -0.015]  >0 on 1 of 26
+  eigenvalues for 90% of the trace                 32.516    23.415  diff    9.101 [   1.276,  16.927]  >0 on 25 of 26
+
+D. EXACT KERNELS, both at the bandwidth of the circuit without CZ (gates alone)
+  mean kernel value (off diagonal)                  0.709     0.713  diff   -0.005 [  -0.011,   0.002]  >0 on 15 of 26
+  SD of kernel values                               0.132     0.132  diff    0.001 [  -0.003,   0.005]  >0 on 13 of 26
+  centred effective dimension                      13.075    11.446  diff    1.629 [  -0.839,   4.098]  >0 on 6 of 26
+  centred kernel-target alignment                   0.288     0.287  diff    0.001 [  -0.004,   0.005]  >0 on 14 of 26
+  share of the largest eigenvalue                   0.321     0.310  diff    0.011 [   0.008,   0.014]  >0 on 23 of 26
+  share of the 5 largest                            0.705     0.709  diff   -0.003 [  -0.008,   0.001]  >0 on 13 of 26
+  share of the 20 largest                           0.905     0.913  diff   -0.009 [  -0.016,  -0.001]  >0 on 9 of 26
+  eigenvalues for 90% of the trace                 26.063    23.415  diff    2.648 [  -0.113,   5.410]  >0 on 15 of 26
+
+E. SAMPLED KERNELS
+ 1000 shots: with CZ, without CZ
+  relative kernel error, paper's estimators         0.185     0.273  diff   -0.088 [  -0.160,  -0.017]  >0 on 1 of 26
+  relative kernel error, both pairs                 0.185     0.215  diff   -0.030 [  -0.045,  -0.015]  >0 on 2 of 26
+  centred effective dimension, paper's estimators   24.039    14.012  diff   10.027 [   4.273,  15.781]  >0 on 24 of 26
+  centred effective dimension, both pairs          24.039    21.640  diff    2.399 [  -2.319,   7.118]  >0 on 10 of 26
+  alignment, paper's estimators                     0.287     0.274  diff    0.013 [   0.008,   0.017]  >0 on 23 of 26
+  alignment, both pairs                             0.287     0.281  diff    0.006 [   0.002,   0.009]  >0 on 18 of 26
+  alignment lost against exact, paper's estimators    0.005     0.013  diff   -0.008 [  -0.011,  -0.004]  >0 on 0 of 26
+  alignment lost against exact, both pairs          0.005     0.006  diff   -0.001 [  -0.001,   0.000]  >0 on 9 of 26
+  eigenvalues above the noise, paper's estimators   39.296    14.302  diff   24.994 [  12.761,  37.226]  >0 on 26 of 26
+  eigenvalues above the noise, both pairs          39.296    28.070  diff   11.226 [   0.795,  21.658]  >0 on 25 of 26
+  hidden label share, paper's estimators            0.375     0.502  diff   -0.126 [  -0.153,  -0.099]  >0 on 0 of 26
+  hidden label share, both pairs                    0.375     0.420  diff   -0.045 [  -0.064,  -0.026]  >0 on 0 of 26
+ 10000 shots: with CZ, without CZ
+  relative kernel error, paper's estimators         0.058     0.072  diff   -0.014 [  -0.022,  -0.006]  >0 on 1 of 26
+  relative kernel error, both pairs                 0.058     0.068  diff   -0.010 [  -0.014,  -0.005]  >0 on 2 of 26
+  centred effective dimension, paper's estimators   17.709    12.262  diff    5.447 [   0.078,  10.816]  >0 on 23 of 26
+  centred effective dimension, both pairs          17.709    14.174  diff    3.535 [  -1.505,   8.575]  >0 on 18 of 26
+  alignment, paper's estimators                     0.291     0.285  diff    0.006 [   0.003,   0.009]  >0 on 19 of 26
+  alignment, both pairs                             0.291     0.286  diff    0.005 [   0.002,   0.008]  >0 on 18 of 26
+  alignment lost against exact, paper's estimators    0.001     0.002  diff   -0.001 [  -0.002,  -0.001]  >0 on 0 of 26
+  alignment lost against exact, both pairs          0.001     0.001  diff   -0.000 [  -0.000,   0.000]  >0 on 16 of 26
+  eigenvalues above the noise, paper's estimators   59.096    27.378  diff   31.718 [  17.830,  45.605]  >0 on 26 of 26
+  eigenvalues above the noise, both pairs          59.096    43.507  diff   15.589 [   4.336,  26.842]  >0 on 25 of 26
+  hidden label share, paper's estimators            0.325     0.427  diff   -0.102 [  -0.129,  -0.075]  >0 on 0 of 26
+  hidden label share, both pairs                    0.325     0.370  diff   -0.045 [  -0.064,  -0.026]  >0 on 0 of 26
+ 100000 shots: with CZ, without CZ
+  relative kernel error, paper's estimators         0.018     0.022  diff   -0.004 [  -0.005,  -0.002]  >0 on 2 of 26
+  relative kernel error, both pairs                 0.018     0.021  diff   -0.003 [  -0.005,  -0.002]  >0 on 2 of 26
+  centred effective dimension, paper's estimators   16.050    11.686  diff    4.364 [  -0.901,   9.629]  >0 on 23 of 26
+  centred effective dimension, both pairs          16.050    12.180  diff    3.871 [  -1.311,   9.053]  >0 on 22 of 26
+  alignment, paper's estimators                     0.292     0.287  diff    0.005 [   0.002,   0.008]  >0 on 18 of 26
+  alignment, both pairs                             0.292     0.287  diff    0.005 [   0.002,   0.008]  >0 on 18 of 26
+  alignment lost against exact, paper's estimators    0.000     0.000  diff   -0.000 [  -0.000,  -0.000]  >0 on 0 of 26
+  alignment lost against exact, both pairs          0.000    -0.000  diff    0.000 [  -0.000,   0.000]  >0 on 22 of 26
+  eigenvalues above the noise, paper's estimators   79.448    42.863  diff   36.585 [  24.602,  48.568]  >0 on 26 of 26
+  eigenvalues above the noise, both pairs          79.448    61.062  diff   18.387 [   9.287,  27.486]  >0 on 25 of 26
+  hidden label share, paper's estimators            0.286     0.374  diff   -0.088 [  -0.111,  -0.066]  >0 on 0 of 26
+  hidden label share, both pairs                    0.286     0.330  diff   -0.044 [  -0.060,  -0.028]  >0 on 0 of 26
+ slope of log error against log shots (-0.5 = shot noise)
+  cz_pair                                                            diff   -0.500 [  -0.500,  -0.500]  >0 on 0 of 26
+  no_point                                                           diff   -0.506 [  -0.508,  -0.504]  >0 on 0 of 26
+  no_pair                                                            diff   -0.500 [  -0.500,  -0.500]  >0 on 0 of 26
+
+F. WHICH DATASETS LOSE MORE WITH CZ?  Spearman correlation over datasets, bootstrap 95% interval
+   (difference in each measure, with CZ minus without, against the difference in accuracy loss)
+    1000 paper's estimators hidden label share          -0.41 [-0.70,-0.03]   <- MAIN TEST (P4)
+    1000 paper's estimators relative kernel error        0.17 [-0.29, 0.57]
+    1000 paper's estimators alignment lost               0.36 [-0.03, 0.66]
+    1000 paper's estimators exact effective dimension   -0.20 [-0.56, 0.20]
+    1000 paper's estimators exact SD of values           0.48 [ 0.12, 0.74]
+    1000 paper's estimators exact alignment              0.13 [-0.29, 0.50]
+    1000 both pairs         hidden label share           0.34 [-0.04, 0.68]
+    1000 both pairs         relative kernel error        0.19 [-0.21, 0.58]
+    1000 both pairs         alignment lost               0.03 [-0.38, 0.44]
+    1000 both pairs         exact effective dimension   -0.14 [-0.54, 0.29]
+    1000 both pairs         exact SD of values          -0.17 [-0.60, 0.27]
+    1000 both pairs         exact alignment             -0.24 [-0.52, 0.09]
+   10000 paper's estimators hidden label share          -0.57 [-0.82,-0.21]
+   10000 paper's estimators relative kernel error       -0.04 [-0.48, 0.42]
+   10000 paper's estimators alignment lost               0.43 [ 0.06, 0.73]
+   10000 paper's estimators exact effective dimension   -0.31 [-0.66, 0.09]
+   10000 paper's estimators exact SD of values           0.56 [ 0.21, 0.80]
+   10000 paper's estimators exact alignment              0.14 [-0.30, 0.52]
+   10000 both pairs         hidden label share           0.35 [-0.06, 0.68]
+   10000 both pairs         relative kernel error        0.20 [-0.17, 0.52]
+   10000 both pairs         alignment lost               0.14 [-0.23, 0.49]
+   10000 both pairs         exact effective dimension   -0.14 [-0.56, 0.30]
+   10000 both pairs         exact SD of values          -0.06 [-0.52, 0.41]
+   10000 both pairs         exact alignment             -0.30 [-0.56, 0.04]
+  100000 paper's estimators hidden label share          -0.50 [-0.75,-0.15]
+  100000 paper's estimators relative kernel error       -0.05 [-0.47, 0.38]
+  100000 paper's estimators alignment lost               0.17 [-0.18, 0.50]
+  100000 paper's estimators exact effective dimension   -0.21 [-0.60, 0.20]
+  100000 paper's estimators exact SD of values           0.42 [ 0.01, 0.74]
+  100000 paper's estimators exact alignment              0.25 [-0.16, 0.60]
+  100000 both pairs         hidden label share           0.13 [-0.25, 0.48]
+  100000 both pairs         relative kernel error        0.46 [ 0.10, 0.72]
+  100000 both pairs         alignment lost               0.10 [-0.29, 0.48]
+  100000 both pairs         exact effective dimension   -0.05 [-0.45, 0.39]
+  100000 both pairs         exact SD of values          -0.23 [-0.62, 0.22]
+  100000 both pairs         exact alignment             -0.13 [-0.51, 0.29]
+
+G. PREDICTIONS WRITTEN BEFORE THE RUN
+  P1 CZ kernel values smaller and closer together         DOES NOT HOLD
+  P2 more dimensions, more label share hidden by noise    DOES NOT HOLD
+  P3 larger relative error with CZ, slope -0.5            DOES NOT HOLD
+  P4 hidden label share predicts the extra loss (main)    DOES NOT HOLD
+  P5 the circuit, not only the estimator, causes loss     DOES NOT HOLD
+  Estimator part of the extra loss at 1000 shots above zero: yes
+  Explanation as a whole: NOT supported as stated; see which parts fail

@@ -1,0 +1,43 @@
+POSITIVE CONTROL, search with and without CZ gates (points)
+
+teacher G41: no CZ gates 26% (q_knee), 16% (q_best); projected 41%
+  oracle   - rbf_best  12.14 [  9.08,  15.20]  datasets as units [  2.71,  21.56]
+  q_best   - rbf_best   2.82 [ -1.09,   6.72]  datasets as units [ -5.23,  10.86]
+  q_knee   - rbf_best   2.38 [ -1.23,   5.99]  datasets as units [ -7.35,  12.10]
+  fixed    - rbf_best  -1.60 [ -4.05,   0.85]  datasets as units [ -6.91,   3.70]
+  fixed    - q_best    -4.42 [ -7.45,  -1.39]  datasets as units [-11.07,   2.23]
+
+teacher G81: no CZ gates 51% (q_knee), 28% (q_best); projected 48%
+  oracle   - rbf_best   6.93 [  4.25,   9.62]  datasets as units [ -0.22,  14.08]
+  q_best   - rbf_best   1.12 [ -1.83,   4.07]  datasets as units [ -1.98,   4.22]
+  q_knee   - rbf_best   0.23 [ -2.72,   3.18]  datasets as units [ -2.52,   2.98]
+  fixed    - rbf_best  -0.73 [ -3.27,   1.82]  datasets as units [ -3.42,   1.97]
+  fixed    - q_best    -1.85 [ -4.58,   0.88]  datasets as units [ -6.06,   2.37]
+
+teacher IQP4: no CZ gates 65% (q_knee), 49% (q_best); projected 51%
+  oracle   - rbf_best  33.08 [ 29.00,  37.16]  datasets as units [ 30.02,  36.13]
+  q_best   - rbf_best   1.08 [ -3.07,   5.23]  datasets as units [ -3.40,   5.56]
+  q_knee   - rbf_best   2.71 [ -2.00,   7.43]  datasets as units [ -4.72,  10.15]
+  fixed    - rbf_best  -0.06 [ -5.50,   5.39]  datasets as units [ -3.35,   3.23]
+  fixed    - q_best    -1.14 [ -6.26,   3.99]  datasets as units [ -4.02,   1.75]
+
+huang G41: no CZ gates 21% (q_knee), 10% (q_best); projected 36%
+  oracle   - rbf_best  17.78 [ 14.14,  21.42]  datasets as units [ -6.08,  41.64]
+  q_best   - rbf_best   9.09 [  4.15,  14.03]  datasets as units [ -3.61,  21.79]
+  q_knee   - rbf_best   9.98 [  6.04,  13.93]  datasets as units [ -4.54,  24.51]
+  fixed    - rbf_best   0.97 [ -2.13,   4.06]  datasets as units [ -3.06,   5.00]
+  fixed    - q_best    -8.12 [-12.03,  -4.21]  datasets as units [-17.34,   1.10]
+
+huang G81: no CZ gates 34% (q_knee), 11% (q_best); projected 52%
+  oracle   - rbf_best  11.93 [  7.18,  16.69]  datasets as units [ -2.47,  26.34]
+  q_best   - rbf_best   4.42 [  0.41,   8.42]  datasets as units [ -1.64,  10.48]
+  q_knee   - rbf_best   3.14 [ -1.00,   7.29]  datasets as units [ -3.82,  10.11]
+  fixed    - rbf_best  -2.28 [ -5.92,   1.37]  datasets as units [ -5.00,   0.45]
+  fixed    - q_best    -6.69 [-10.39,  -2.99]  datasets as units [-13.77,   0.38]
+
+huang IQP4: no CZ gates 56% (q_knee), 39% (q_best); projected 94%
+  oracle   - rbf_best   8.22 [  6.01,  10.44]  datasets as units [ -1.32,  17.76]
+  q_best   - rbf_best   0.22 [ -1.99,   2.43]  datasets as units [ -2.68,   3.12]
+  q_knee   - rbf_best   0.65 [ -1.53,   2.83]  datasets as units [ -2.22,   3.52]
+  fixed    - rbf_best  -4.88 [ -8.16,  -1.61]  datasets as units [-12.35,   2.58]
+  fixed    - q_best    -5.10 [ -7.28,  -2.92]  datasets as units [-14.21,   4.01]

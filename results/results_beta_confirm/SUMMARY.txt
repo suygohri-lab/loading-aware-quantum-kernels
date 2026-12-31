@@ -1,0 +1,63 @@
+CONFIRMATION RUN: load once at s = 0.5, tune beta and C (see PLAN_beta_confirm.md)
+15 datasets, 300 splits, 3 noise draws per split
+steel_plates: used, 500 points, 27 features, 2 classes
+  waveform: used, 500 points, 40 features, 3 classes
+  satimage: used, 500 points, 36 features, 6 classes
+  mfeat_fourier: used, 500 points, 76 features, 10 classes
+  texture: used, 500 points, 40 features, 11 classes
+  wall_robot: used, 500 points, 24 features, 4 classes
+  theorem: used, 500 points, 51 features, 6 classes
+  eeg_eye: used, 500 points, 14 features, 2 classes
+  magic: used, 500 points, 10 features, 2 classes
+  heart_statlog: used, 270 points, 13 features, 2 classes
+  parkinsons: used, 195 points, 22 features, 2 classes
+  har: used, 500 points, 561 features, 6 classes
+  gesture: used, 500 points, 32 features, 5 classes
+  mote_strain: used, 500 points, 84 features, 2 classes
+  strawberry: used, 500 points, 235 features, 2 classes
+
+NO SHOT NOISE: balanced accuracy, minus tune_s over splits, with datasets as units
+  tune_s   76.74    0.00 [  0.00,   0.00]    0.00 [  0.00,   0.00]
+  once     76.64   -0.09 [ -0.82,   0.63]   -0.09 [ -0.64,   0.46]
+  fixed    76.58   -0.16 [ -1.02,   0.70]   -0.16 [ -0.99,   0.68]
+  once - fixed   0.06 [ -0.96,   1.09]
+
+SHOTS: loss to tune_s without noise, points, 95% interval over splits
+  shots                        tune_s                        once                       fixed
+      100      -4.63 [ -5.36,  -3.90]      -9.18 [-10.44,  -7.91]      -9.36 [-10.47,  -8.25]
+      300      -2.63 [ -3.50,  -1.77]      -5.19 [ -6.20,  -4.19]      -5.30 [ -6.31,  -4.28]
+     1000      -1.36 [ -2.13,  -0.59]      -1.95 [ -3.22,  -0.69]      -2.43 [ -3.40,  -1.47]
+     2000      -0.94 [ -1.82,  -0.06]      -1.12 [ -2.14,  -0.09]      -1.70 [ -2.89,  -0.52]
+     5000      -0.55 [ -1.41,   0.31]      -0.47 [ -1.42,   0.48]      -0.71 [ -1.58,   0.17]
+    10000      -0.29 [ -1.05,   0.46]      -0.19 [ -1.07,   0.70]      -0.70 [ -1.63,   0.24]
+    20000      -0.24 [ -0.95,   0.48]      -0.20 [ -1.24,   0.84]      -0.48 [ -1.34,   0.38]
+    50000      -0.07 [ -0.65,   0.51]      -0.16 [ -1.24,   0.92]      -0.30 [ -1.19,   0.58]
+   100000       0.07 [ -0.53,   0.66]      -0.02 [ -0.94,   0.91]      -0.09 [ -0.92,   0.74]
+
+SHOTS NEEDED AND LOADING COST (3 x circuits x shots, geometric mean over splits)
+  tune_s  shots needed 2000; cost 2.95e+07; saving against tune_s 1.00
+  once    shots needed 5000; cost 6.76e+06; saving against tune_s 4.36
+  fixed   shots needed 5000; cost 6.76e+06; saving against tune_s 4.36
+
+NEARLY EQUAL LOADING COST: once at 10 S shots minus tune_s at S shots, over splits, with datasets as units
+  S = 1000:   1.17 [  0.40,   1.95]    1.17 [  0.36,   1.98]
+  S = 2000:   0.74 [  0.01,   1.47]    0.74 [ -0.03,   1.52]
+
+DECISION: A accuracy kept without noise: yes; B saving above 1 with shots counted: yes  ->  CONFIRMED
+
+PER DATASET, no shot noise: n, tune_s, once, difference
+  eeg_eye          4   75.3   76.5    1.15 [ -2.62,   4.92]
+  gesture         12   38.7   37.0   -1.73 [ -4.61,   1.15]
+  har             12   88.1   88.1    0.04 [ -1.88,   1.95]
+  heart_statlog    4   84.0   83.7   -0.29 [ -3.14,   2.56]
+  magic            4   69.8   70.5    0.69 [ -2.02,   3.40]
+  mfeat_fourier   12   73.5   73.1   -0.40 [ -3.05,   2.25]
+  mote_strain     12   93.0   93.5    0.52 [ -1.41,   2.45]
+  parkinsons       8   89.2   90.8    1.62 [ -4.56,   7.80]
+  satimage        12   83.9   83.0   -0.92 [ -3.35,   1.50]
+  steel_plates    12   64.5   65.8    1.27 [ -2.68,   5.21]
+  strawberry      12   96.9   95.8   -1.15 [ -2.84,   0.53]
+  texture         12   97.2   97.4    0.18 [ -0.50,   0.86]
+  theorem         12   31.6   31.1   -0.53 [ -4.80,   3.74]
+  wall_robot      12   78.4   77.1   -1.23 [ -5.79,   3.33]
+  waveform        12   86.9   86.3   -0.61 [ -3.53,   2.31]

@@ -1,0 +1,13 @@
+dataset,n_full,n_used,n_features,n_classes,majority_share
+qsar_biodeg,1055,500,41,2,0.662
+vehicle,846,500,18,4,0.258
+segment,2310,500,16,7,0.144
+climate_crashes,540,500,18,2,0.914
+ozone_8hr,2534,500,72,2,0.936
+madelon,2600,500,500,2,0.5
+kc1,2109,500,21,2,0.846
+pc4,1458,500,37,2,0.878
+gunpoint,200,200,150,2,0.5
+italy_power,1096,500,24,2,0.5
+ecg_fivedays,884,500,136,2,0.5
+two_lead_ecg,1162,500,82,2,0.5

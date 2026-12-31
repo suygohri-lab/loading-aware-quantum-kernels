@@ -1,0 +1,25 @@
+4320 rows, 26 datasets
+  1000 clip      scaled - point  consistency, point-sized          2.36 [ 1.23, 3.48] >0 on 21
+  1000 clip      pair - sized    consistency, pair-sized           2.36 [ 1.36, 3.36] >0 on 20
+  1000 clip      fresh - point   training points measured again    3.41 [ 2.37, 4.45] >0 on 24
+  1000 clip      pair - point    as measured                       2.07 [ 1.09, 3.05] >0 on 19
+  1000 none      scaled - point  consistency, point-sized          1.26 [ 0.49, 2.04] >0 on 21
+  1000 none      pair - sized    consistency, pair-sized           1.01 [ 0.39, 1.63] >0 on 18
+  1000 none      fresh - point   training points measured again    3.53 [ 2.36, 4.70] >0 on 24
+  1000 none      pair - point    as measured                       0.82 [ 0.16, 1.49] >0 on 16
+  1000 clip_both scaled - point  consistency, point-sized          0.63 [-0.15, 1.41] >0 on 14
+  1000 clip_both pair - sized    consistency, pair-sized           0.84 [ 0.09, 1.59] >0 on 17
+  1000 clip_both fresh - point   training points measured again    3.08 [ 1.93, 4.24] >0 on 24
+  1000 clip_both pair - point    as measured                       0.59 [-0.20, 1.39] >0 on 16
+ 10000 clip      scaled - point  consistency, point-sized          1.48 [ 0.81, 2.15] >0 on 23
+ 10000 clip      pair - sized    consistency, pair-sized           1.26 [ 0.55, 1.97] >0 on 21
+ 10000 clip      fresh - point   training points measured again    2.19 [ 1.29, 3.09] >0 on 24
+ 10000 clip      pair - point    as measured                       1.40 [ 0.69, 2.11] >0 on 23
+ 10000 none      scaled - point  consistency, point-sized          0.69 [ 0.27, 1.11] >0 on 20
+ 10000 none      pair - sized    consistency, pair-sized           0.66 [ 0.21, 1.12] >0 on 19
+ 10000 none      fresh - point   training points measured again    2.10 [ 1.21, 2.98] >0 on 24
+ 10000 none      pair - point    as measured                       0.67 [ 0.22, 1.12] >0 on 20
+ 10000 clip_both scaled - point  consistency, point-sized          0.51 [-0.01, 1.02] >0 on 20
+ 10000 clip_both pair - sized    consistency, pair-sized           0.48 [-0.11, 1.08] >0 on 20
+ 10000 clip_both fresh - point   training points measured again    1.62 [ 0.85, 2.39] >0 on 23
+ 10000 clip_both pair - point    as measured                       0.63 [ 0.06, 1.20] >0 on 20

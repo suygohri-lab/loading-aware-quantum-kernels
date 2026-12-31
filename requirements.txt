@@ -8,3 +8,5 @@ qiskit-aer
 qiskit-ibm-runtime
 joblib
 pennylane
+pylatexenc
+medmnist

@@ -1,0 +1,131 @@
+ACCURACY (points of balanced accuracy, 95% intervals)
+  q_best    - q_default   3.91 [  2.70,   5.12]  datasets as units [  2.15,   5.67]
+  q_knee    - q_default   3.62 [  2.20,   5.04]  datasets as units [  1.64,   5.61]
+  fixed     - q_default   4.17 [  3.26,   5.09]  datasets as units [  2.27,   6.07]
+  q_knee    - q_best     -0.29 [ -1.25,   0.68]  datasets as units [ -1.02,   0.44]
+  q_knee    - q_exact    -0.27 [ -1.41,   0.87]  datasets as units [ -1.37,   0.84]
+  q_knee    - cz_q_knee  -0.33 [ -1.16,   0.50]  datasets as units [ -0.99,   0.33]
+  q_best    - cz_q_best  -0.06 [ -0.60,   0.48]  datasets as units [ -0.28,   0.16]
+  fixed     - q_knee      0.55 [ -0.78,   1.88]  datasets as units [ -0.33,   1.43]
+  fixed     - q_best      0.26 [ -1.08,   1.60]  datasets as units [ -0.29,   0.82]
+  fixed     - q_exact     0.29 [ -1.13,   1.70]  datasets as units [ -0.38,   0.95]
+  fixed     - cz_q_exact   0.22 [ -1.17,   1.62]  datasets as units [ -0.52,   0.96]
+  fixed     - fixed_cz   -0.04 [ -0.86,   0.77]  datasets as units [ -0.50,   0.41]
+  fixed_cz  - q_knee      0.60 [ -0.52,   1.71]  datasets as units [ -0.54,   1.73]
+  q_best    - rbf_best   -0.94 [ -2.10,   0.22]  datasets as units [ -1.76,  -0.12]
+  q_knee    - rbf_best   -1.23 [ -2.69,   0.23]  datasets as units [ -2.27,  -0.19]
+  fixed     - rbf_best   -0.68 [ -1.97,   0.61]  datasets as units [ -1.25,  -0.12]
+  fixed_cz  - rbf_best   -0.64 [ -1.83,   0.55]  datasets as units [ -1.34,   0.06]
+  fixed     - rbf_all    -0.83 [ -2.15,   0.50]  datasets as units [ -1.48,  -0.18]
+  loo       - rbf_best   -0.64 [ -1.83,   0.55]  datasets as units [ -1.34,   0.06]
+  loo       - q_knee      0.60 [ -0.52,   1.71]  datasets as units [ -0.54,   1.73]
+  f_best    - rbf_best   -0.95 [ -1.94,   0.03]  datasets as units [ -1.81,  -0.10]
+  f_knee    - rbf_best   -1.34 [ -2.36,  -0.31]  datasets as units [ -2.33,  -0.34]
+  cz_q_knee - rbf_best   -0.90 [ -2.22,   0.41]  datasets as units [ -1.57,  -0.24]
+  q_sh      - q_best      0.12 [ -0.38,   0.61]  datasets as units [ -0.25,   0.49]
+  q_sh      - rbf_best   -0.83 [ -2.08,   0.43]  datasets as units [ -1.76,   0.10]
+
+OTHER METRICS, minus rbf_best
+  q_best  test_acc   -0.85 [ -1.84,   0.14]  datasets as units [ -1.54,  -0.17]
+  q_knee  test_acc   -1.20 [ -2.33,  -0.07]  datasets as units [ -2.17,  -0.22]
+  fixed   test_acc   -0.68 [ -1.66,   0.31]  datasets as units [ -1.31,  -0.04]
+  q_best  test_prec  -1.05 [ -2.10,   0.01]  datasets as units [ -1.92,  -0.17]
+  q_knee  test_prec  -1.28 [ -2.57,   0.02]  datasets as units [ -2.43,  -0.13]
+  fixed   test_prec  -0.61 [ -1.77,   0.55]  datasets as units [ -1.27,   0.05]
+  q_best  test_f1    -0.99 [ -2.13,   0.16]  datasets as units [ -1.84,  -0.14]
+  q_knee  test_f1    -1.28 [ -2.75,   0.18]  datasets as units [ -2.37,  -0.19]
+  fixed   test_f1    -0.65 [ -1.92,   0.62]  datasets as units [ -1.20,  -0.11]
+  q_best  test_auc   -0.87 [ -1.80,   0.07]  datasets as units [ -1.72,  -0.01]
+  q_knee  test_auc   -1.01 [ -1.86,  -0.15]  datasets as units [ -1.98,  -0.03]
+  fixed   test_auc   -0.82 [ -1.73,   0.08]  datasets as units [ -1.67,   0.03]
+
+COST: ratio of all gates, geometric mean
+  q_exact    / q_knee     68.4 [47.6, 98.3]  datasets as units [35.3, 132.3]
+  cz_q_exact / q_knee     76.2 [52.7, 110.3]  datasets as units [38.6, 150.5]
+  q_exact    / fixed      142.5 [128.2, 158.3]  datasets as units [95.9, 211.7]
+  cz_q_exact / fixed      158.9 [142.9, 176.6]  datasets as units [107.4, 234.9]
+  cz_q_exact / fixed_cz   130.2 [117.1, 144.7]  datasets as units [87.8, 193.1]
+  q_best     / q_knee     5.0 [3.2, 7.9]  datasets as units [3.0, 8.3]
+  q_exact    / f_knee     4.0 [3.4, 4.6]  datasets as units [2.8, 5.7]
+  q_knee     / fixed      2.1 [1.5, 2.9]  datasets as units [1.0, 4.4]
+  cz_q_exact / cz_q_knee  69.0 [51.1, 93.0]  datasets as units [32.1, 148.3]
+COST: ratio of two-qubit gates (circuits with CZ gates only)
+  cz_q_exact / cz_q_knee  73.3 [54.2, 99.3]  datasets as units [34.0, 158.3]
+  cz_q_exact / fixed_cz   131.4 [116.2, 148.5]  datasets as units [86.2, 200.3]
+  cz_q_exact / cz_f_knee  4.5 [4.0, 5.1]  datasets as units [3.1, 6.7]
+
+WHERE THE SAVING COMES FROM (all gates; same circuit and features, other kernel construction)
+  q_exact -> its projected kernel: 106.6 [105.6, 107.6]  datasets as units [85.8, 132.4]; accuracy   0.09 [ -1.00,   1.18]  datasets as units [ -0.72,   0.89]
+     projected kernel - rbf_best  -0.88 [ -2.00,   0.24]  datasets as units [ -1.87,   0.10]
+  q_exact -> its Nystroem kernel, 50 landmarks: 3.5 [3.5, 3.5]  datasets as units [2.9, 4.2]; accuracy  -0.57 [ -1.16,   0.02]  datasets as units [ -1.46,   0.32]
+  cz_q_exact -> its projected kernel: 106.4 [105.4, 107.4]  datasets as units [85.8, 132.0]; accuracy   0.17 [ -0.90,   1.24]  datasets as units [ -0.51,   0.86]
+     projected kernel - rbf_best  -0.73 [ -1.72,   0.26]  datasets as units [ -1.68,   0.22]
+  cz_q_exact -> its Nystroem kernel, 50 landmarks: 3.5 [3.4, 3.5]  datasets as units [2.9, 4.2]; accuracy  -0.72 [ -1.41,  -0.03]  datasets as units [ -1.74,   0.30]
+  every PCA circuit, exact / projected: 112.0 [112.0, 112.1]  datasets as units [89.9, 139.7]
+  by N (one test point for nine training points): 100: 33, 200: 67, 450: 151, 1000: 336, 2000: 672, 5000: 1682
+
+WHAT WAS SELECTED
+  q_best: no CZ gates 46%, projected 49%, one block 81%, PCA 62%, qubits 4/8/12 48%/28%/24%
+     classical closed form (projected, and one block or no CZ gates): 47%; product state (no CZ gates) or closed form: 61%
+     pca_n4_B1_nocz|proj x33, pls_n4_B1_nocz|proj x26, pls_n4_B1|proj x16, pca_n12_B1_nocz|proj x14, pca_n12_B1|proj x11, pca_n12_B1|full x10
+  q_knee: no CZ gates 82%, projected 79%, one block 92%, PCA 75%, qubits 4/8/12 57%/22%/21%
+     classical closed form (projected, and one block or no CZ gates): 78%; product state (no CZ gates) or closed form: 91%
+     pca_n4_B1_nocz|proj x93, pls_n4_B1_nocz|proj x33, pca_n8_B1_nocz|proj x28, pca_n12_B1_nocz|proj x25, pls_n4_B1|proj x9, pca_n12_B1|proj x7
+  f_knee: no CZ gates 78%, projected 0%, one block 90%, PCA 78%, qubits 4/8/12 58%/21%/21%
+     classical closed form (projected, and one block or no CZ gates): 0%; product state (no CZ gates) or closed form: 78%
+     pca_n4_B1_nocz|50 x93, pls_n4_B1_nocz|50 x31, pca_n12_B1_nocz|50 x16, pca_n8_B1_nocz|50 x11, pca_n4_B1_nocz|100 x10, pca_n12_B1_nocz|100 x10
+  q_exact: no CZ gates 45%, projected 0%, one block 79%, PCA 58%, qubits 4/8/12 51%/29%/20%
+     classical closed form (projected, and one block or no CZ gates): 0%; product state (no CZ gates) or closed form: 45%
+     pls_n4_B1_nocz|full x42, pca_n4_B1_nocz|full x38, pls_n4_B1|full x31, pca_n12_B1|full x29, pca_n8_B2|full x25, pca_n8_B1|full x20
+  cz_q_knee: no CZ gates 0%, projected 79%, one block 94%, PCA 74%, qubits 4/8/12 61%/20%/19%
+     classical closed form (projected, and one block or no CZ gates): 76%; product state (no CZ gates) or closed form: 76%
+     pca_n4_B1|proj x103, pls_n4_B1|proj x52, pca_n8_B1|proj x32, pca_n12_B1|proj x17, pca_n12_B1|full x9, pls_n12_B1|proj x8
+  q_knee without CZ gates, by dataset: breast_cancer 100%, breast_us 60%, digits17 100%, digits38 100%, digits49 100%, ecg200 65%, forda 60%, ilpd 35%, ionosphere 90%, pima 85%, pneumonia 100%, sonar 60%, spambase 95%, wine 95%
+  q_knee is q_best in 32% of splits; candidates per split, quantum: breast_cancer 80, breast_us 100, digits17 100, digits38 100, digits49 100, ecg200 80, forda 100, ilpd 20, ionosphere 100, pima 20, pneumonia 100, sonar 80, spambase 100, wine 16
+  candidates per split, RBF: breast_cancer 25, breast_us 33, digits17 33, digits38 33, digits49 33, ecg200 25, forda 33, ilpd 9, ionosphere 33, pima 9, pneumonia 33, sonar 25, spambase 33, wine 7
+  tuned s, median and quartiles: q_knee 0.5 [0.25, 1]; q_best 0.5 [0.25, 1]; fixed 0.5 [0.25, 0.5]
+  one gate-count check: q_knee and q_best within 0.01 on the test part, mean per dataset: 79% of datasets
+
+COST OF THE SEARCH (all gates, median over splits)
+  search / selected design 7505; search / fixed 10204; search / best exact design 65.6
+  circuits with CZ only, two-qubit gates: search / selected 4023
+  successive halving: same design 74%, circuits saved 40%
+
+FIXED RULES (no search; mean inner-CV accuracy; accuracy minus rbf_best; minus q_knee; saving in all gates over q_exact)
+  pca up to  4 qubits, CZ: cv 85.63;  -2.50 [ -3.70,  -1.30]  datasets as units [ -3.87,  -1.13];  -1.27 [ -2.57,   0.04]  datasets as units [ -2.61,   0.08]; 284.5 [256.0, 316.1]  datasets as units [191.7, 422.1]
+  pca up to  4 qubits, no CZ: cv 85.54;  -2.00 [ -3.03,  -0.96]  datasets as units [ -3.13,  -0.87];  -0.76 [ -2.16,   0.64]  datasets as units [ -2.00,   0.47]; 337.8 [304.0, 375.4]  datasets as units [227.6, 501.3]
+  pca up to  8 qubits, CZ: cv 86.39;  -1.49 [ -2.81,  -0.17]  datasets as units [ -2.47,  -0.51];  -0.26 [ -1.49,   0.97]  datasets as units [ -1.27,   0.75]; 161.7 [145.5, 179.7]  datasets as units [111.2, 235.1]
+  pca up to  8 qubits, no CZ: cv 86.24;  -1.25 [ -2.58,   0.08]  datasets as units [ -2.27,  -0.23];  -0.02 [ -1.53,   1.49]  datasets as units [ -0.84,   0.80]; 195.9 [176.3, 217.7]  datasets as units [134.9, 284.7]
+  pca up to 12 qubits, CZ: cv 86.78;  -0.64 [ -1.83,   0.55]  datasets as units [ -1.34,   0.06];   0.60 [ -0.52,   1.71]  datasets as units [ -0.54,   1.73]; 116.8 [105.1, 129.8]  datasets as units [78.3, 174.1]
+  pca up to 12 qubits, no CZ: cv 86.66;  -0.68 [ -1.97,   0.61]  datasets as units [ -1.25,  -0.12];   0.55 [ -0.78,   1.88]  datasets as units [ -0.33,   1.43]; 142.5 [128.2, 158.3]  datasets as units [95.9, 211.7]
+  pls up to  4 qubits, CZ: cv 85.32;  -2.36 [ -3.51,  -1.21]  datasets as units [ -5.19,   0.47];  -1.13 [ -2.72,   0.46]  datasets as units [ -3.34,   1.08]; 92.8 [83.5, 103.2]  datasets as units [62.6, 137.8]
+  pls up to  4 qubits, no CZ: cv 85.11;  -2.54 [ -3.97,  -1.10]  datasets as units [ -5.08,   0.01];  -1.31 [ -3.10,   0.49]  datasets as units [ -3.16,   0.54]; 110.2 [99.2, 122.5]  datasets as units [74.3, 163.6]
+  pls up to  8 qubits, CZ: cv 85.61;  -1.82 [ -3.03,  -0.62]  datasets as units [ -3.87,   0.22];  -0.59 [ -2.12,   0.94]  datasets as units [ -2.01,   0.83]; 52.8 [47.5, 58.6]  datasets as units [36.3, 76.7]
+  pls up to  8 qubits, no CZ: cv 85.41;  -2.20 [ -3.37,  -1.02]  datasets as units [ -4.27,  -0.13];  -0.96 [ -2.31,   0.38]  datasets as units [ -2.31,   0.38]; 63.9 [57.5, 71.1]  datasets as units [44.0, 92.9]
+  pls up to 12 qubits, CZ: cv 85.77;  -1.81 [ -3.12,  -0.51]  datasets as units [ -3.70,   0.07];  -0.58 [ -2.23,   1.07]  datasets as units [ -1.77,   0.61]; 38.1 [34.3, 42.4]  datasets as units [25.6, 56.8]
+  pls up to 12 qubits, no CZ: cv 85.40;  -1.77 [ -2.74,  -0.80]  datasets as units [ -3.50,  -0.03];  -0.53 [ -1.84,   0.77]  datasets as units [ -1.56,   0.49]; 46.5 [41.8, 51.7]  datasets as units [31.3, 69.1]
+  chosen by leave-one-dataset-out: pca 12 CZ x14
+  the same among the rules without CZ gates: ('pca', np.int64(12), np.False_) x14
+
+MARGIN EPS (all gates over q_exact; no CZ gates; minus rbf_best)
+  0.000: 13.9 [8.8, 21.8]  datasets as units [6.9, 27.8]; 46%;  -0.95 [ -2.13,   0.22]  datasets as units [ -1.77,  -0.14]
+  0.005: 34.1 [21.8, 53.4]  datasets as units [17.2, 67.7]; 69%;  -1.01 [ -2.24,   0.22]  datasets as units [ -1.92,  -0.10]
+  0.010: 68.4 [47.6, 98.3]  datasets as units [35.3, 132.3]; 82%;  -1.23 [ -2.69,   0.23]  datasets as units [ -2.27,  -0.19]
+  0.020: 138.5 [100.1, 191.7]  datasets as units [86.6, 221.6]; 93%;  -1.57 [ -2.78,  -0.36]  datasets as units [ -2.47,  -0.68]
+  0.030: 206.1 [166.4, 255.1]  datasets as units [138.8, 305.8]; 98%;  -1.59 [ -2.79,  -0.39]  datasets as units [ -2.33,  -0.85]
+
+PER DATASET, minus rbf_best
+  pima           q_best  -1.1 [ -6.2,   4.0] | q_knee   0.2 [ -3.9,   4.2] | fixed  -1.6 [ -6.9,   3.8]
+  ilpd           q_best  -3.7 [-10.1,   2.7] | q_knee  -2.9 [-10.4,   4.7] | fixed  -1.3 [ -9.3,   6.6]
+  wine           q_best  -0.1 [ -2.8,   2.6] | q_knee  -0.6 [ -3.0,   1.8] | fixed   0.3 [ -1.6,   2.2]
+  breast_cancer  q_best  -0.5 [ -2.3,   1.3] | q_knee  -0.0 [ -2.1,   2.1] | fixed   0.0 [ -1.5,   1.6]
+  ionosphere     q_best  -1.8 [ -5.2,   1.5] | q_knee  -2.3 [ -6.5,   1.9] | fixed  -1.9 [ -5.9,   2.1]
+  sonar          q_best   0.8 [ -7.2,   8.8] | q_knee  -2.7 [ -9.5,   4.2] | fixed   0.9 [ -6.0,   7.8]
+  spambase       q_best  -1.2 [ -3.8,   1.5] | q_knee  -1.4 [ -4.1,   1.3] | fixed  -1.2 [ -3.4,   0.9]
+  digits17       q_best   0.0 [  0.0,   0.0] | q_knee   0.0 [  0.0,   0.0] | fixed  -0.1 [ -0.7,   0.4]
+  digits38       q_best   0.0 [ -1.1,   1.1] | q_knee  -1.0 [ -2.7,   0.8] | fixed  -0.3 [ -1.4,   0.8]
+  digits49       q_best  -0.3 [ -1.0,   0.4] | q_knee  -0.8 [ -2.2,   0.5] | fixed  -0.8 [ -2.2,   0.5]
+  pneumonia      q_best   1.0 [ -3.0,   5.0] | q_knee   2.2 [ -1.7,   6.2] | fixed   0.2 [ -3.6,   3.9]
+  breast_us      q_best  -0.8 [ -5.8,   4.2] | q_knee   0.2 [ -4.9,   5.3] | fixed   0.2 [ -6.5,   6.9]
+  ecg200         q_best  -3.5 [-12.2,   5.2] | q_knee  -4.6 [-13.6,   4.5] | fixed  -1.4 [ -7.5,   4.8]
+  forda          q_best  -2.0 [ -7.8,   3.7] | q_knee  -3.6 [ -8.9,   1.7] | fixed  -2.5 [ -8.1,   3.2]

@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+data_cache/
+/figures/
+code/results_*/
+results/results_later_checks_rerun/

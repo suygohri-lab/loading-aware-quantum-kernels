@@ -1,0 +1,45 @@
+MAIN TESTS, datasets as units (14), Holm correction over the six tests; points of balanced accuracy
+  eps-optimal       - q_exact   -0.27 [-1.37,  0.84]; equivalence: p 0.0024, Holm 0.0097; hierarchical -0.14 [-0.80, 0.52], sd between datasets 0.00; splits -0.27 [-1.41, 0.87]
+  maximum accuracy  - q_exact    0.02 [-0.59,  0.64]; equivalence: p 5.1e-06, Holm 3e-05; hierarchical 0.05 [-0.45, 0.55], sd between datasets 0.00; splits 0.02 [-0.87, 0.91]
+  fixed design      - q_exact    0.29 [-0.38,  0.95]; equivalence: p 4.8e-05, Holm 0.00024; hierarchical -0.09 [-0.52, 0.34], sd between datasets 0.00; splits 0.29 [-1.13, 1.70]
+  eps-optimal       - rbf_best  -1.23 [-2.27, -0.19]; difference: p 0.024, Holm 0.065; hierarchical -0.59 [-1.27, 0.10], sd between datasets 0.00; splits -1.23 [-2.69, 0.23]
+  maximum accuracy  - rbf_best  -0.94 [-1.76, -0.12]; difference: p 0.027, Holm 0.065; hierarchical -0.22 [-0.65, 0.22], sd between datasets 0.00; splits -0.94 [-2.10, 0.22]
+  fixed design      - rbf_best  -0.68 [-1.25, -0.12]; difference: p 0.022, Holm 0.065; hierarchical -0.26 [-0.68, 0.15], sd between datasets 0.00; splits -0.68 [-1.97, 0.61]
+  equivalence to RBF within 2 points, uncorrected: eps-optimal p 0.067
+  equivalence to RBF within 2 points, uncorrected: maximum accuracy p 0.0077
+  equivalence to RBF within 2 points, uncorrected: fixed design p 0.00011
+
+ALL ROWS OF THE DESIGN TABLE, datasets as units: minus best exact; minus RBF
+  q_exact     0.00 [ 0.00,  0.00]; -0.97 [-1.83, -0.10]
+  f_knee     -0.37 [-1.17,  0.42]; -1.34 [-2.33, -0.34]
+  q_knee     -0.27 [-1.37,  0.84]; -1.23 [-2.27, -0.19]
+  q_best      0.02 [-0.59,  0.64]; -0.94 [-1.76, -0.12]
+  fixed       0.29 [-0.38,  0.95]; -0.68 [-1.25, -0.12]
+  fixed_cz    0.33 [-0.34,  1.00]; -0.64 [-1.34,  0.06]
+  q_default  -3.89 [-5.74, -2.03]; -4.85 [-6.91, -2.80]
+
+SAVING OF THE FIXED DESIGN (all gates) AGAINST OTHER QUANTUM BASELINES; accuracy fixed - baseline
+  best projected design with CZ gates: 1.4 [1.3, 1.6]  datasets as units [1.0, 2.0];   0.04 [ -1.23,   1.31]  datasets as units [ -0.50,   0.58]
+  best projected design: 1.3 [1.1, 1.4]  datasets as units [0.9, 1.8];   0.14 [ -1.10,   1.39]  datasets as units [ -0.64,   0.93]
+  best Nystroem design: 60.5 [51.6, 70.9]  datasets as units [39.3, 93.0];   0.30 [ -1.20,   1.80]  datasets as units [ -0.29,   0.89]
+  fixed design with CZ chain: all gates 1.2 [1.2, 1.2]  datasets as units [1.2, 1.2]; two-qubit gates 1.01e+05 against 0
+  gates per shot, geometric mean: best exact 6.56e+07, fixed 4.6e+05; best exact design without two-qubit gates in 45% of splits; two-qubit gates where present, median 2.01e+07
+  split of the saving 142: circuits 85.1 [78.9, 91.8]  datasets as units [62.7, 115.4]; gates per circuit 1.7 [1.5, 1.9]  datasets as units [1.3, 2.1]
+  settings tried per split (designs x 12 bandwidths x 4 C): quantum 768 to 4800, RBF 336 to 1584
+
+WIDTH OF THE PROJECTED KERNEL (fixed design, everything re-tuned): minus published width; minus RBF; minus best exact
+  beta x 0.25:  -0.45 [ -1.43,   0.53]  datasets as units [ -1.17,   0.28] |  -1.13 [ -2.32,   0.06]  datasets as units [ -1.87,  -0.39] |  -0.16 [ -1.47,   1.15]  datasets as units [ -0.80,   0.48]
+  beta x 0.5 :  -0.22 [ -1.07,   0.64]  datasets as units [ -0.89,   0.46] |  -0.90 [ -2.15,   0.35]  datasets as units [ -1.55,  -0.25] |   0.07 [ -1.31,   1.44]  datasets as units [ -0.71,   0.85]
+  beta x 2.0 :   0.05 [ -0.95,   1.05]  datasets as units [ -0.42,   0.52] |  -0.63 [ -1.69,   0.43]  datasets as units [ -1.37,   0.11] |   0.33 [ -0.84,   1.51]  datasets as units [ -0.32,   0.99]
+  beta x 4.0 :   0.65 [ -0.11,   1.41]  datasets as units [ -0.02,   1.31] |  -0.03 [ -1.27,   1.20]  datasets as units [ -0.73,   0.66] |   0.93 [ -0.42,   2.28]  datasets as units [  0.01,   1.85]
+
+DEVICE TABLE ON THE COMMON PAIRS (40 training points): noise-free, shots, then the devices; %
+  31 pairs; per dataset {'breast_cancer': 7, 'digits17': 10, 'ionosphere': 4, 'wine': 10}
+  fixed       93.7 91.5 FakeCusco 66.5 FakeFez 92.5 FakeSherbrooke 91.4
+  q_knee      94.3 90.9 FakeCusco 65.5 FakeFez 91.0 FakeSherbrooke 90.8
+  knee_nys    94.1 88.9 FakeCusco 51.7 FakeFez 84.0 FakeSherbrooke 77.8
+  knee_exact  95.0 92.2 FakeCusco 64.3 FakeFez 90.7 FakeSherbrooke 85.5
+  best_exact  94.5 93.2 FakeCusco 61.6 FakeFez 89.3 FakeSherbrooke 81.4
+  angle_pca4  93.1 91.5 FakeCusco 56.7 FakeFez 88.5 FakeSherbrooke 87.4
+
+MAIN COMPARISON: dataset, resample, kernel, s_star, C_star, cv_acc, test_acc, test_bacc, test_f1, at_lower_edge, at_upper_edge, offdiag_mean, offdiag_sd, n_qubits

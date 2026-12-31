@@ -1,0 +1,15 @@
+  steel_plates: used, 500 points, 27 features, 2 classes
+  waveform: used, 500 points, 40 features, 3 classes
+  satimage: used, 500 points, 36 features, 6 classes
+  mfeat_fourier: used, 500 points, 76 features, 10 classes
+  texture: used, 500 points, 40 features, 11 classes
+  wall_robot: used, 500 points, 24 features, 4 classes
+  theorem: used, 500 points, 51 features, 6 classes
+  eeg_eye: used, 500 points, 14 features, 2 classes
+  magic: used, 500 points, 10 features, 2 classes
+  heart_statlog: used, 270 points, 13 features, 2 classes
+  parkinsons: used, 195 points, 22 features, 2 classes
+  har: used, 500 points, 561 features, 6 classes
+  gesture: used, 500 points, 32 features, 5 classes
+  mote_strain: used, 500 points, 84 features, 2 classes
+  strawberry: used, 500 points, 235 features, 2 classes

@@ -1,0 +1,49 @@
+POSITIVE CONTROL, rules with the corrected costs (points)
+
+teacher G41: no CZ gates 26% (q_knee), 16% (q_best); projected 38%
+  q_best: same circuit as before 100%, also same construction 100%; new minus old   0.00 [  0.00,   0.00]  datasets as units [  0.00,   0.00]
+  q_knee: same circuit as before 99%, also same construction 96%; new minus old  -0.14 [ -0.72,   0.43]  datasets as units [ -0.86,   0.57]
+  oracle   - rbf_best  12.14 [  9.08,  15.20]  datasets as units [  2.71,  21.56]
+  q_best   - rbf_best   2.82 [ -1.09,   6.72]  datasets as units [ -5.23,  10.86]
+  q_knee   - rbf_best   2.23 [ -1.17,   5.64]  datasets as units [ -7.55,  12.02]
+  fixed    - rbf_best  -1.60 [ -4.05,   0.85]  datasets as units [ -6.91,   3.70]
+
+teacher G81: no CZ gates 51% (q_knee), 28% (q_best); projected 34%
+  q_best: same circuit as before 99%, also same construction 98%; new minus old   0.00 [  0.00,   0.00]  datasets as units [  0.00,   0.00]
+  q_knee: same circuit as before 94%, also same construction 80%; new minus old   0.30 [ -0.88,   1.49]  datasets as units [ -0.60,   1.20]
+  oracle   - rbf_best   6.93 [  4.25,   9.62]  datasets as units [ -0.22,  14.08]
+  q_best   - rbf_best   1.12 [ -1.83,   4.07]  datasets as units [ -1.98,   4.22]
+  q_knee   - rbf_best   0.53 [ -2.55,   3.61]  datasets as units [ -1.61,   2.68]
+  fixed    - rbf_best  -0.73 [ -3.27,   1.82]  datasets as units [ -3.42,   1.97]
+
+teacher IQP4: no CZ gates 65% (q_knee), 49% (q_best); projected 38%
+  q_best: same circuit as before 100%, also same construction 100%; new minus old   0.00 [  0.00,   0.00]  datasets as units [  0.00,   0.00]
+  q_knee: same circuit as before 91%, also same construction 81%; new minus old  -0.40 [ -3.26,   2.45]  datasets as units [ -3.17,   2.36]
+  oracle   - rbf_best  33.08 [ 29.00,  37.16]  datasets as units [ 30.02,  36.13]
+  q_best   - rbf_best   1.08 [ -3.07,   5.23]  datasets as units [ -3.40,   5.56]
+  q_knee   - rbf_best   2.31 [ -2.31,   6.93]  datasets as units [ -3.50,   8.12]
+  fixed    - rbf_best  -0.06 [ -5.50,   5.39]  datasets as units [ -3.35,   3.23]
+
+huang G41: no CZ gates 21% (q_knee), 10% (q_best); projected 35%
+  q_best: same circuit as before 96%, also same construction 96%; new minus old   0.03 [ -0.46,   0.51]  datasets as units [ -0.05,   0.10]
+  q_knee: same circuit as before 99%, also same construction 99%; new minus old   0.00 [  0.00,   0.00]  datasets as units [  0.00,   0.00]
+  oracle   - rbf_best  17.78 [ 14.14,  21.42]  datasets as units [ -6.08,  41.64]
+  q_best   - rbf_best   9.11 [  4.18,  14.05]  datasets as units [ -3.53,  21.76]
+  q_knee   - rbf_best   9.98 [  6.04,  13.93]  datasets as units [ -4.54,  24.51]
+  fixed    - rbf_best   0.97 [ -2.13,   4.06]  datasets as units [ -3.06,   5.00]
+
+huang G81: no CZ gates 34% (q_knee), 11% (q_best); projected 44%
+  q_best: same circuit as before 99%, also same construction 96%; new minus old  -0.13 [ -0.39,   0.14]  datasets as units [ -0.52,   0.27]
+  q_knee: same circuit as before 99%, also same construction 91%; new minus old   0.00 [ -0.43,   0.43]  datasets as units [  0.00,   0.00]
+  oracle   - rbf_best  11.93 [  7.18,  16.69]  datasets as units [ -2.47,  26.34]
+  q_best   - rbf_best   4.29 [  0.31,   8.27]  datasets as units [ -2.11,  10.70]
+  q_knee   - rbf_best   3.14 [ -1.13,   7.41]  datasets as units [ -3.82,  10.11]
+  fixed    - rbf_best  -2.28 [ -5.92,   1.37]  datasets as units [ -5.00,   0.45]
+
+huang IQP4: no CZ gates 56% (q_knee), 39% (q_best); projected 92%
+  q_best: same circuit as before 99%, also same construction 99%; new minus old   0.05 [ -0.14,   0.24]  datasets as units [ -0.11,   0.21]
+  q_knee: same circuit as before 100%, also same construction 99%; new minus old   0.03 [ -0.07,   0.12]  datasets as units [ -0.05,   0.10]
+  oracle   - rbf_best   8.22 [  6.01,  10.44]  datasets as units [ -1.32,  17.76]
+  q_best   - rbf_best   0.27 [ -1.97,   2.50]  datasets as units [ -2.53,   3.07]
+  q_knee   - rbf_best   0.68 [ -1.52,   2.87]  datasets as units [ -2.13,   3.49]
+  fixed    - rbf_best  -4.88 [ -8.16,  -1.61]  datasets as units [-12.35,   2.58]
